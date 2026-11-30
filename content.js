@@ -8,6 +8,20 @@ const SITE = {
   brand: "OWS Solutions",
   product: "OWS Intelligence",
   locales: ["en", "ar"],
+
+  // Company social links shown at the very bottom right of the footer.
+  // Once the SaaS is deployed, set socialApiUrl to the public endpoint that
+  // serves these links from AI Business OS settings; the site then reads them
+  // live. Until then this static list is used. An entry is { name, url } with
+  // name one of: x, instagram, linkedin, facebook, tiktok, youtube.
+  social: [],
+  socialApiUrl: "",
+
+  // SaaS self-service signup. While empty, the header button keeps pointing to
+  // the contact page. After deployment, set this to the SaaS signup URL so
+  // visitors can create their own company from the website.
+  saasSignupUrl: "",
+  ctaSignup: { en: "Create your company", ar: "أنشئ شركتك" },
   nav: [
     { id: "home", en: "Home", ar: "الرئيسية" },
     { id: "platform", en: "Platform", ar: "المنصة" },
