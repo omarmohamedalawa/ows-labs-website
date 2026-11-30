@@ -48,7 +48,7 @@ img { max-width: 100%; }
   box-shadow: 0 2px 12px rgba(13,17,23,.04);
 }
 .header-inner { display: flex; align-items: center; gap: 18px; height: 64px; }
-.brand { display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.brand { display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; font-family: var(--font-en); }
 .brand-mark {
   background: var(--ink); color: #fff; border-radius: 8px;
   padding: 2px 8px; font-size: 15px; letter-spacing: .02em;
@@ -241,9 +241,10 @@ html[dir="rtl"] .cta-band h2 { letter-spacing: 0; }
 /* Footer */
 .site-footer { background: var(--dark); color: var(--on-dark-muted); }
 .footer-grid {
-  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  display: grid; grid-template-columns: 1fr 1fr;
   gap: 32px; padding: 64px 0 40px;
 }
+.footer-brand { grid-column: 1 / -1; }
 .footer-brand .brand-mark { background: #fff; color: var(--dark); }
 .footer-brand .brand-name { color: #fff; }
 .footer-brand p { margin-top: 14px; font-size: 14px; max-width: 30ch; }
@@ -276,7 +277,7 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
 }
 @media (max-width: 900px) {
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
   .hero { padding: 64px 0 48px; }

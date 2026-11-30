@@ -5,7 +5,7 @@
    in English in both languages, per the guide's localization rules. */
 
 const SITE = {
-  brand: "OWS Labs",
+  brand: "OWS Solutions",
   product: "OWS Intelligence",
   locales: ["en", "ar"],
   nav: [
@@ -365,7 +365,7 @@ const SITE = {
     about: {
       en: {
         heroTitle: "Building Intelligent Software for Real Business Needs.",
-        heroBody: "OWS Labs is a technology company focused on developing software products that connect artificial intelligence, business operations, automation, and data intelligence.",
+        heroBody: "OWS Solutions is a technology company focused on developing software products that connect artificial intelligence, business operations, automation, and data intelligence.",
         belief: "We believe technology should simplify the way businesses work — not add more complexity.",
         approachTitle: "Our approach is based on three principles:",
         principles: [
@@ -380,7 +380,7 @@ const SITE = {
       },
       ar: {
         heroTitle: "نبني برمجيات ذكية لاحتياجات أعمال حقيقية.",
-        heroBody: "OWS Labs شركة تقنية تركز على تطوير منتجات برمجية تربط الذكاء الاصطناعي وعمليات الأعمال والأتمتة وذكاء البيانات.",
+        heroBody: "OWS Solutions شركة تقنية تركز على تطوير منتجات برمجية تربط الذكاء الاصطناعي وعمليات الأعمال والأتمتة وذكاء البيانات.",
         belief: "نؤمن بأن التقنية يجب أن تبسّط طريقة عمل الشركات، لا أن تضيف مزيدًا من التعقيد.",
         approachTitle: "نهجنا قائم على ثلاثة مبادئ:",
         principles: [
@@ -473,7 +473,7 @@ const SITE = {
       companyLinks: [{ label: "About", route: "about" }, { label: "Contact", route: "contact" }, { label: "Careers", route: "soon" }],
       resourceLinks: [{ label: "Documentation", route: "soon" }, { label: "Help Center", route: "soon" }, { label: "Blog", route: "soon" }, { label: "System Status", route: "soon" }],
       legalLinks: [{ label: "Privacy Policy", route: "soon" }, { label: "Terms of Service", route: "soon" }, { label: "Cookie Policy", route: "soon" }],
-      rights: "© OWS Labs. All rights reserved.",
+      rights: "© OWS Solutions. All rights reserved.",
     },
     ar: {
       tagline: "نبني برمجيات ذكية لأعمال مترابطة.",
@@ -484,7 +484,7 @@ const SITE = {
       companyLinks: [{ label: "من نحن", route: "about" }, { label: "تواصل معنا", route: "contact" }, { label: "الوظائف", route: "soon" }],
       resourceLinks: [{ label: "التوثيق", route: "soon" }, { label: "مركز المساعدة", route: "soon" }, { label: "المدونة", route: "soon" }, { label: "حالة النظام", route: "soon" }],
       legalLinks: [{ label: "سياسة الخصوصية", route: "soon" }, { label: "شروط الخدمة", route: "soon" }, { label: "سياسة ملفات تعريف الارتباط", route: "soon" }],
-      rights: "© OWS Labs. جميع الحقوق محفوظة.",
+      rights: "© OWS Solutions. جميع الحقوق محفوظة.",
     },
   },
 };

@@ -254,7 +254,7 @@
       .map(function (n) { return { label: n[lang], route: n.id }; });
     footer.innerHTML =
       '<div class="wrap"><div class="footer-grid">' +
-        '<div class="footer-brand"><a href="#/home" class="brand"><span class="brand-mark">OWS</span><span class="brand-name">Labs</span></a>' +
+        '<div class="footer-brand"><a href="#/home" class="brand"><span class="brand-mark">OWS</span><span class="brand-name">Solutions</span></a>' +
         "<p>" + esc(f.tagline) + "</p></div>" +
         col(f.explore, exploreLinks) +
         col(f.company, f.companyLinks) +
