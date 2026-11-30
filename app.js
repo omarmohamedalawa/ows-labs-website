@@ -11,7 +11,11 @@
   var navCta = document.getElementById("navCta");
 
   function getLang() {
-    try { return localStorage.getItem("ows-lang") || "en"; } catch (e) { return "en"; }
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "ar" || q === "en") return q;
+      return localStorage.getItem("ows-lang") || "en";
+    } catch (e) { return "en"; }
   }
   function setLang(l) {
     try { localStorage.setItem("ows-lang", l); } catch (e) {}
