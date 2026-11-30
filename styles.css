@@ -62,7 +62,7 @@ img { max-width: 100%; }
 }
 .main-nav a:hover { color: var(--ink); background: var(--bg-alt); }
 .main-nav a.active { color: var(--ink); font-weight: 600; }
-.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-actions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .lang-toggle {
   border: 1px solid var(--line); background: #fff; border-radius: 8px;
   font-size: 13px; font-weight: 600; padding: 7px 12px; cursor: pointer;
