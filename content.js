@@ -148,6 +148,7 @@ const SITE = {
     },
     platform: {
       en: {
+        heroKicker: "OWS Intelligence",
         heroTitle: "Start. Run. Grow.",
         heroLead: "Two journeys, one platform: start your business from idea to first sale, or bring your running operations into one connected workspace.",
         journeys: [
@@ -167,6 +168,7 @@ const SITE = {
         cta: "Explore OWS Intelligence",
       },
       ar: {
+        heroKicker: "OWS Intelligence",
         heroTitle: "ابدأ. شغّل. كبّر.",
         heroLead: "طريقان ومنصة واحدة: ابدأ مشروعك من الفكرة لأول عملية بيع، أو وحّد عملياتك القائمة في مساحة عمل واحدة مترابطة.",
         journeys: [
@@ -198,7 +200,7 @@ const SITE = {
           "Support order-related inquiries where connected data is available.",
           "Assist with lead qualification and follow-up workflows.",
           "Escalate conversations to human team members.",
-          "Operate through supported messaging channels.",
+          "Operate across your sales channels.",
         ],
         controlsTitle: "Built With Business Controls",
         controlsLead: "Your AI agents should operate within clear boundaries.",
@@ -223,7 +225,7 @@ const SITE = {
           "دعم الاستفسارات المتعلقة بالطلبات عند توفر البيانات المتصلة.",
           "المساعدة في تأهيل العملاء المحتملين وسير عمل المتابعة.",
           "تصعيد المحادثات إلى أعضاء الفريق البشري.",
-          "العمل عبر قنوات المراسلة المدعومة.",
+          "العمل عبر قنوات البيع الخاصة بك.",
         ],
         controlsTitle: "مصمم بضوابط للأعمال",
         controlsLead: "يجب أن يعمل وكلاء الذكاء الاصطناعي ضمن حدود واضحة.",
@@ -355,7 +357,7 @@ const SITE = {
         capTitle: "Integration Capabilities",
         caps: [
           "E-commerce platforms.",
-          "Messaging channels.",
+          "Sales channels.",
           "Payment providers.",
           "Shipping providers.",
           "ERP and business systems.",
@@ -380,7 +382,7 @@ const SITE = {
         capTitle: "قدرات التكامل",
         caps: [
           "منصات التجارة الإلكترونية.",
-          "قنوات المراسلة.",
+          "قنوات البيع.",
           "مزودو الدفع.",
           "مزودو الشحن.",
           "أنظمة ERP وأنظمة الأعمال.",

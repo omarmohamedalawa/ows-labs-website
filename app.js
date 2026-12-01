@@ -30,7 +30,7 @@
   function t(page, lang) { return SITE.pages[page][lang]; }
 
   function pageHero(p) {
-    var s = '<section class="page-hero"><div class="wrap"><h1>' + esc(p.heroTitle) + "</h1>";
+    var s = '<section class="page-hero"><div class="wrap">' + (p.heroKicker ? '<span class="hero-kicker">' + esc(p.heroKicker) + "</span>" : "") + "<h1>" + esc(p.heroTitle) + "</h1>";
     if (p.heroLead) s += '<p class="lead">' + esc(p.heroLead) + "</p>";
     if (p.heroBody) s += '<p class="body-text">' + esc(p.heroBody) + "</p>";
     return s + "</div></section>";
