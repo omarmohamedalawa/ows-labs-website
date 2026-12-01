@@ -23,8 +23,8 @@ const SITE = {
   saasSignupUrl: "",
   ctaSignup: { en: "Create your company", ar: "أنشئ شركتك" },
   meta: {
-    en: { title: "OWS Solutions - OWS Intelligence: Start. Run. Grow.", desc: "The all-in-one AI Business OS for modern entrepreneurs. Launch your online store and manage orders, inventory, customers and insights in one connected platform." },
-    ar: { title: "OWS Solutions - OWS Intelligence: ابدأ. شغّل. كبّر.", desc: "نظام تشغيل الأعمال بالذكاء الاصطناعي للمشاريع الحديثة: أطلق متجرك الإلكتروني، وأدر الطلبات والمخزون والعملاء والتقارير من منصة واحدة مترابطة." },
+    en: { title: "OWS Solutions - OWS Intelligence: Start. Run. Grow.", desc: "The AI-powered Business OS for modern entrepreneurs. Launch your online store, automate repetitive work and manage orders, inventory, customers and insights in one connected platform." },
+    ar: { title: "OWS Solutions - OWS Intelligence: ابدأ. شغّل. كبّر.", desc: "نظام تشغيل الأعمال بالذكاء الاصطناعي للمشاريع الحديثة: أطلق متجرك الإلكتروني، وأتمت الشغل المتكرر، وأدر الطلبات والمخزون والعملاء والتقارير من منصة واحدة مترابطة." },
   },
   nav: [
     { id: "home", en: "Home", ar: "الرئيسية" },
@@ -42,16 +42,26 @@ const SITE = {
   pages: {
     home: {
       en: {
+        heroKicker: "OWS Intelligence, the AI Business OS",
         heroTitle: "Start. Run. Grow.",
-        heroLead: "From business idea to business growth: launch your online store and manage orders, inventory, customers and insights in one intelligent platform.",
+        heroSupport: "Not just a website. A complete place to run your business, with AI, automation and an AI sales agent built in.",
+        heroLead: "OWS Intelligence is an AI-powered business platform. Launch your online store, manage orders, inventory and customers, automate repetitive work, and get clear reports, all in one place.",
         ctaPrimary: "Book a Demo",
         ctaSecondary: "Explore the Platform",
-        trust: ["One Connected Platform", "Built for Growing Businesses", "Arabic & English", "Real-Time Business Visibility"],
+        trust: ["One Connected Platform", "AI-Powered Business Tools", "Built-in Automation", "Arabic & English"],
         pathsTitle: "Choose Your Path",
         paths: [
           { name: "Your Business Starts Here", text: "Have an idea? Set up your store, products, prices, orders and customers in one place, no technical experience needed.", cta: "Start Your Journey" },
           { name: "Run Smarter. Grow Further.", text: "Already selling? Bring your orders, inventory, customers and reports into one connected workspace, and see what is really happening in your business.", cta: "Grow Your Business" },
         ],
+        aiTitle: "More Than a Website. A Place to Run Your Business.",
+        aiLead: "Your store is only the start. OWS Intelligence puts three kinds of intelligence to work behind it.",
+        aiCards: [
+          { name: "AI built into the platform.", text: "Product, order and customer data live in one connected workspace, so AI tools work from your real business data and not from guesses." },
+          { name: "Built-in automation.", text: "Set rules and workflows for the routine work: order status updates, low-stock alerts, follow-up reminders and scheduled reports. You choose what runs, and the owner stays in control." },
+          { name: "An AI sales agent.", text: "Our AI sales agent answers customers from your real catalog, suggests alternatives and helps complete the order, so you do not lose a sale while you are busy." },
+        ],
+        aiNote: "",
         startTitle: "From Idea to Launch in Five Steps",
         startSteps: [
           { name: "Define Your Business", text: "Idea, activity type, target customer." },
@@ -80,16 +90,26 @@ const SITE = {
         finalSecondary: "Explore the Platform",
       },
       ar: {
+        heroKicker: "OWS Intelligence، نظام تشغيل الأعمال بالذكاء الاصطناعي",
         heroTitle: "ابدأ مشروعك. شغّله. كبّره.",
-        heroLead: "من فكرة المشروع إلى نموه: أطلق متجرك الإلكتروني، وأدر الطلبات والمخزون والعملاء والتقارير من منصة ذكية واحدة.",
+        heroSupport: "مش مجرد موقع. مكان كامل لإدارة شغلك، فيه ذكاء اصطناعي وأتمتة ووكيل مبيعات ذكي.",
+        heroLead: "OWS Intelligence منصة أعمال مدعومة بالذكاء الاصطناعي. أطلق متجرك الإلكتروني، وأدر الطلبات والمخزون والعملاء، وأتمت الشغل المتكرر، وتابع تقارير واضحة، كل ده في مكان واحد.",
         ctaPrimary: "احجز عرضًا توضيحيًا",
         ctaSecondary: "استكشف المنصة",
-        trust: ["منصة واحدة مترابطة", "مصممة للمشاريع المتنامية", "عربي وإنجليزي", "رؤية لحظية لأداء عملك"],
+        trust: ["منصة واحدة مترابطة", "أدوات أعمال بالذكاء الاصطناعي", "أتمتة مدمجة", "عربي وإنجليزي"],
         pathsTitle: "اختار طريقك",
         paths: [
           { name: "مشروعك يبدأ من هنا", text: "عندك فكرة؟ جهّز متجرك ومنتجاتك وأسعارك وطلباتك وعملاءك من مكان واحد، من غير خبرة تقنية.", cta: "ابدأ رحلتك" },
           { name: "اشتغل أذكى. وكبّر أكتر.", text: "بتبيع بالفعل؟ وحّد طلباتك ومخزونك وعملاءك وتقاريرك في مساحة عمل واحدة مترابطة، واعرف إيه اللي بيحصل في بيزنسك فعلًا.", cta: "طوّر مشروعك" },
         ],
+        aiTitle: "أكتر من مجرد موقع. مكان تدير فيه شغلك.",
+        aiLead: "متجرك هو البداية بس. OWS Intelligence بتشغّل ثلاث طبقات من الذكاء وراه.",
+        aiCards: [
+          { name: "ذكاء اصطناعي جوه المنصة.", text: "بيانات المنتجات والطلبات والعملاء في مساحة عمل واحدة مترابطة، فأدوات الذكاء الاصطناعي بتشتغل على بيانات شغلك الحقيقية مش على تخمين." },
+          { name: "أتمتة مدمجة.", text: "حدد قواعد وسير عمل للشغل الروتيني: تحديث حالة الطلبات، وتنبيهات نفاد المخزون، وتذكيرات المتابعة، وتقارير مجدولة. إنت اللي بتختار إيه اللي يشتغل، وصاحب الشغل هو اللي بيتحكم." },
+          { name: "وكيل مبيعات ذكي.", text: "وكيل المبيعات الذكي بيرد على عملائك من كتالوجك الحقيقي، ويقترح بدائل، ويساعد في إتمام الطلب، فمتخسرش بيعة وإنت مشغول." },
+        ],
+        aiNote: "",
         startTitle: "من الفكرة للانطلاق في خمس خطوات",
         startSteps: [
           { name: "عرّف مشروعك", text: "الفكرة ونوع النشاط والعميل المستهدف." },
@@ -120,8 +140,12 @@ const SITE = {
     },
     platform: {
       en: {
-        heroTitle: "One Connected Business Platform.",
-        heroLead: "OWS Intelligence combines the tools businesses need to operate, automate, and understand their daily activities.",
+        heroTitle: "Start. Run. Grow.",
+        heroLead: "Two journeys, one platform: start your business from idea to first sale, or bring your running operations into one connected workspace.",
+        journeys: [
+          { name: "Your Business Starts Here", text: "From idea to launch in five steps.", cta: "See the Start Path", route: "start" },
+          { name: "Run Smarter. Grow Further.", text: "From scattered operations to one connected business.", cta: "See the Grow Path", route: "grow" },
+        ],
         features: [
           { name: "Commerce & Store Management", text: "Manage your online presence, product catalog, variants, orders, and customer experience." },
           { name: "AI Agents & Customer Engagement", text: "Create AI-powered agents that assist with customer inquiries and supported business workflows." },
@@ -135,8 +159,12 @@ const SITE = {
         cta: "Explore the Platform",
       },
       ar: {
-        heroTitle: "منصة أعمال واحدة مترابطة.",
-        heroLead: "يجمع OWS Intelligence الأدوات التي تحتاجها الشركات لإدارة أنشطتها اليومية وأتمتتها وفهمها.",
+        heroTitle: "ابدأ. شغّل. كبّر.",
+        heroLead: "طريقان ومنصة واحدة: ابدأ مشروعك من الفكرة لأول عملية بيع، أو وحّد عملياتك القائمة في مساحة عمل واحدة مترابطة.",
+        journeys: [
+          { name: "مشروعك يبدأ من هنا", text: "من الفكرة للانطلاق في خمس خطوات.", cta: "شوف طريق البداية", route: "start" },
+          { name: "اشتغل أذكى. وكبّر أكتر.", text: "من إدارة مشتتة لبيزنس واحد مترابط.", cta: "شوف طريق النمو", route: "grow" },
+        ],
         features: [
           { name: "التجارة وإدارة المتجر", text: "إدارة حضورك على الإنترنت وكتالوج المنتجات والمتغيرات والطلبات وتجربة العملاء." },
           { name: "وكلاء الذكاء الاصطناعي وتفاعل العملاء", text: "أنشئ وكلاء مدعومين بالذكاء الاصطناعي يساعدون في استفسارات العملاء وسير العمل المعتمد." },
@@ -254,7 +282,7 @@ const SITE = {
           "Supported external store integrations.",
         ],
         moreTitle: "More Than an Online Store",
-        moreBody: "Connect your storefront to customer engagement, automation, inventory, and business intelligence.",
+        moreBody: "Connect your storefront to customer engagement, automation, inventory, and business intelligence. This is the commerce core of the Start journey: your first product, your first order, your daily operations.",
         cta: "Explore Commerce",
       },
       ar: {
@@ -272,7 +300,7 @@ const SITE = {
           "تكاملات المتاجر الخارجية المدعومة.",
         ],
         moreTitle: "أكثر من مجرد متجر إلكتروني",
-        moreBody: "اربط متجرك بتفاعل العملاء والأتمتة والمخزون وذكاء الأعمال.",
+        moreBody: "اربط متجرك بتفاعل العملاء والأتمتة والمخزون وذكاء الأعمال. دي نواة التجارة في رحلة البداية: أول منتج، أول طلب، وعملياتك اليومية.",
         cta: "اكتشف التجارة",
       },
     },
@@ -291,7 +319,7 @@ const SITE = {
           "Business KPIs.",
         ],
         actionTitle: "From Data to Action",
-        actionBody: "Bring business information closer to the people who need it, helping teams understand performance and identify opportunities.",
+        actionBody: "Bring business information closer to the people who need it, helping teams understand performance and identify opportunities. This is the analysis step of the Grow journey: see what sells, what stalls, and where to act next.",
         cta: "Discover Business Intelligence",
       },
       ar: {
@@ -308,7 +336,7 @@ const SITE = {
           "مؤشرات الأداء الرئيسية.",
         ],
         actionTitle: "من البيانات إلى التنفيذ",
-        actionBody: "قرّب معلومات العمل من الأشخاص الذين يحتاجونها، لمساعدة الفرق على فهم الأداء وتحديد الفرص.",
+        actionBody: "قرّب معلومات العمل من الأشخاص الذين يحتاجونها، لمساعدة الفرق على فهم الأداء وتحديد الفرص. دي خطوة التحليل في رحلة النمو: اعرف إيه اللي بيبيع، وإيه اللي واقف، وفين تتحرك بعد كده.",
         cta: "اكتشف ذكاء الأعمال",
       },
     },
@@ -325,7 +353,7 @@ const SITE = {
           "ERP and business systems.",
           "External APIs and webhooks.",
         ],
-        statusLabel: "Available on request",
+        statusLabel: "Planned / on request",
         principlesTitle: "Integration Principles",
         principles: [
           "Secure credential management.",
@@ -350,7 +378,7 @@ const SITE = {
           "أنظمة ERP وأنظمة الأعمال.",
           "واجهات برمجة التطبيقات الخارجية والـ webhooks.",
         ],
-        statusLabel: "متاح عند الطلب",
+        statusLabel: "مخطط / عند الطلب",
         principlesTitle: "مبادئ التكامل",
         principles: [
           "إدارة آمنة لبيانات الاعتماد.",
@@ -368,7 +396,8 @@ const SITE = {
       en: {
         heroTitle: "Business Technology That Adapts to Your Needs.",
         cards: [
-          { name: "E-commerce Businesses", text: "Connect products, orders, customers, AI sales assistance, and automation." },
+          { name: "Aspiring Entrepreneurs", text: "Go from idea to a working online business: store, products, prices, orders and customers in one place." },
+          { name: "E-commerce Businesses", text: "Connect products, orders, customers, sales channels, and automation." },
           { name: "Retail Businesses", text: "Improve visibility across products, branches, inventory, and customer activity." },
           { name: "Growing SMEs", text: "Reduce disconnected tools and establish a connected operating environment." },
           { name: "Multi-Channel Businesses", text: "Bring supported customer communication and commerce workflows together." },
@@ -378,7 +407,8 @@ const SITE = {
       ar: {
         heroTitle: "تقنية أعمال تتكيف مع احتياجاتك.",
         cards: [
-          { name: "شركات التجارة الإلكترونية", text: "اربط المنتجات والطلبات والعملاء والمساعدة في البيع بالذكاء الاصطناعي والأتمتة." },
+          { name: "رواد الأعمال الطموحين", text: "من الفكرة لمشروع شغال أونلاين: المتجر والمنتجات والأسعار والطلبات والعملاء في مكان واحد." },
+          { name: "شركات التجارة الإلكترونية", text: "اربط المنتجات والطلبات والعملاء وقنوات البيع والأتمتة." },
           { name: "شركات التجزئة", text: "حسّن الرؤية عبر المنتجات والفروع والمخزون ونشاط العملاء." },
           { name: "الشركات الصغيرة والمتوسطة النامية", text: "قلّل الأدوات المنفصلة وأنشئ بيئة تشغيل مترابطة." },
           { name: "الشركات متعددة القنوات", text: "اجمع قنوات التواصل المدعومة مع العملاء وسير عمل التجارة في مكان واحد." },
@@ -389,7 +419,7 @@ const SITE = {
     about: {
       en: {
         heroTitle: "Building Intelligent Software for Real Business Needs.",
-        heroBody: "OWS Solutions is a technology company focused on developing software products that connect artificial intelligence, business operations, automation, and data intelligence.",
+        heroBody: "OWS Solutions is a technology company focused on developing software products that connect artificial intelligence, business operations, automation, and data intelligence. One direction guides everything we build: Start. Run. Grow.",
         belief: "We believe technology should simplify the way businesses work — not add more complexity.",
         approachTitle: "Our approach is based on three principles:",
         principles: [
@@ -404,7 +434,7 @@ const SITE = {
       },
       ar: {
         heroTitle: "نبني برمجيات ذكية لاحتياجات أعمال حقيقية.",
-        heroBody: "OWS Solutions شركة تقنية تركز على تطوير منتجات برمجية تربط الذكاء الاصطناعي وعمليات الأعمال والأتمتة وذكاء البيانات.",
+        heroBody: "OWS Solutions شركة تقنية تركز على تطوير منتجات برمجية تربط الذكاء الاصطناعي وعمليات الأعمال والأتمتة وذكاء البيانات. واتجاه واحد يقود كل ما نبنيه: ابدأ. شغّل. كبّر.",
         belief: "نؤمن بأن التقنية يجب أن تبسّط طريقة عمل الشركات، لا أن تضيف مزيدًا من التعقيد.",
         approachTitle: "نهجنا قائم على ثلاثة مبادئ:",
         principles: [
@@ -480,6 +510,86 @@ const SITE = {
         types: ["تجارة إلكترونية", "تجزئة", "شركة صغيرة أو متوسطة نامية", "شركة متعددة القنوات", "أخرى"],
         submit: "أرسل الاستفسار",
         success: "شكرًا لك. تم استلام استفسارك وسيتواصل معك فريقنا قريبًا.",
+      },
+    },
+    start: {
+      en: {
+        heroTitle: "From Idea to Launch in Five Steps",
+        heroLead: "The Start journey: everything you need to open your online business, in one connected platform.",
+        steps: [
+          { name: "Define Your Business", text: "Idea, activity type, target customer." },
+          { name: "Build Your Business", text: "Products, prices, catalog, store." },
+          { name: "Set Up Operations", text: "Orders, inventory, customers, payment and shipping methods." },
+          { name: "Launch Your Sales", text: "Sales channels ready to receive customers." },
+          { name: "Manage Your Business", text: "Sales, orders, performance from one dashboard." },
+        ],
+        outsideTitle: "What Happens Outside the Platform",
+        outsidePoints: [
+          "Feasibility study and business planning.",
+          "Supplier and sourcing agreements.",
+          "Licensing and legal registration.",
+        ],
+        note: "Some setup steps, such as feasibility studies, suppliers and licensing, happen outside the platform. We help you understand what you need at each step.",
+        cta: "Start Your Journey",
+      },
+      ar: {
+        heroTitle: "من الفكرة للانطلاق في خمس خطوات",
+        heroLead: "رحلة البداية: كل اللي محتاجه عشان تفتح مشروعك الأونلاين، في منصة واحدة مترابطة.",
+        steps: [
+          { name: "عرّف مشروعك", text: "الفكرة ونوع النشاط والعميل المستهدف." },
+          { name: "ابنِ مشروعك", text: "المنتجات والأسعار والكتالوج والمتجر." },
+          { name: "جهّز عملياتك", text: "الطلبات والمخزون والعملاء ووسائل الدفع والشحن." },
+          { name: "أطلق مبيعاتك", text: "قنوات البيع جاهزة لاستقبال عملائك." },
+          { name: "أدر مشروعك", text: "المبيعات والطلبات والأداء من لوحة واحدة." },
+        ],
+        outsideTitle: "اللي بيحصل خارج المنصة",
+        outsidePoints: [
+          "دراسة الجدوى وتخطيط المشروع.",
+          "الاتفاقات مع الموردين وتوفير البضاعة.",
+          "التراخيص والتسجيل القانوني.",
+        ],
+        note: "بعض خطوات التأسيس، زي دراسة الجدوى والموردين والتراخيص، بتتم خارج المنصة. إحنا بنساعدك تعرف محتاج إيه في كل خطوة.",
+        cta: "ابدأ رحلتك",
+      },
+    },
+    grow: {
+      en: {
+        heroTitle: "Run Smarter. Grow Further.",
+        heroLead: "The Grow journey: from scattered operations to one connected business.",
+        problemsTitle: "What Scattered Operations Cost You",
+        problems: [
+          { name: "Never Lose a Customer to a Missed Order", text: "Every order and customer conversation lands in one place, so nothing gets lost between apps and notebooks." },
+          { name: "Run Your Business in One Place", text: "Products, inventory, orders and customers, connected in a single workspace instead of five separate tools." },
+          { name: "Know What Is Really Happening", text: "Sales, product and customer reports show you what sells, what stalls, and where to act next." },
+        ],
+        pathTitle: "The Path Forward",
+        path: [
+          { name: "Connect your channels and data.", text: "" },
+          { name: "Centralize products, customers and orders.", text: "" },
+          { name: "Automate repetitive work.", text: "" },
+          { name: "Analyze performance and spot opportunities.", text: "" },
+          { name: "Grow based on data.", text: "" },
+        ],
+        cta: "Grow Your Business",
+      },
+      ar: {
+        heroTitle: "اشتغل أذكى. وكبّر أكتر.",
+        heroLead: "رحلة النمو: من إدارة مشتتة لبيزنس واحد مترابط.",
+        problemsTitle: "الإدارة المشتتة بتكلّفك إيه",
+        problems: [
+          { name: "متخسرش عميل بسبب طلب ضايع", text: "كل طلباتك ومحادثات عملائك في مكان واحد، فمفيش حاجة تضيع بين التطبيقات والكراسات." },
+          { name: "كل شغلك من مكان واحد", text: "المنتجات والمخزون والطلبات والعملاء في مساحة عمل واحدة، بدل خمس أدوات متفرقة." },
+          { name: "اعرف إيه اللي بيحصل فعلًا", text: "تقارير المبيعات والمنتجات والعملاء بتوريك إيه اللي بيبيع، وإيه اللي واقف، وفين تتحرك بعد كده." },
+        ],
+        pathTitle: "الطريق قدّام",
+        path: [
+          { name: "اربط قنواتك وبياناتك.", text: "" },
+          { name: "وحّد المنتجات والعملاء والطلبات.", text: "" },
+          { name: "أتمت الشغل المتكرر.", text: "" },
+          { name: "حلّل الأداء واكتشف الفرص.", text: "" },
+          { name: "كبّر على أساس البيانات.", text: "" },
+        ],
+        cta: "طوّر مشروعك",
       },
     },
     soon: {

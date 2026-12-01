@@ -61,8 +61,9 @@
       }
       return '' +
         '<section class="hero"><div class="wrap">' +
-          '<span class="hero-kicker">' + SITE.product + "</span>" +
+          '<span class="hero-kicker">' + esc(p.heroKicker || SITE.product) + "</span>" +
           "<h1>" + esc(p.heroTitle) + "</h1>" +
+          '<p class="lead" style="font-weight:600;color:var(--ink)">' + esc(p.heroSupport) + "</p>" +
           '<p class="lead">' + esc(p.heroLead) + "</p>" +
           '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "contact", "btn-primary") + ctaButton(p.ctaSecondary, "platform", "btn-ghost") + "</div>" +
         "</div></section>" +
@@ -72,22 +73,28 @@
         '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.pathsTitle) + "</h2></div>" +
           '<div class="grid grid-2">' +
-            p.paths.map(function (c) {
+            p.paths.map(function (c, i) {
               return '<div class="card"><h3>' + esc(c.name) + "</h3><p>" + esc(c.text) + "</p>" +
-                '<div style="margin-top:18px">' + ctaButton(c.cta, "contact", "btn-primary") + "</div></div>";
+                '<div style="margin-top:18px">' + ctaButton(c.cta, i === 0 ? "start" : "grow", "btn-primary") + "</div></div>";
             }).join("") +
           "</div>" +
         "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
+          '<div class="section-head"><h2>' + esc(p.aiTitle) + "</h2>" +
+          '<p class="lead">' + esc(p.aiLead) + "</p></div>" +
+          gridCards(p.aiCards, 3, false) +
+          (p.aiNote ? '<div class="note-box" style="margin-top:28px">' + esc(p.aiNote) + "</div>" : "") +
+        "</div></section>" +
+        '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.startTitle) + "</h2></div>" +
           stepCards(p.startSteps) +
           '<div class="note-box" style="margin-top:28px">' + esc(p.startNote) + "</div>" +
         "</div></section>" +
-        '<section class="section"><div class="wrap">' +
+        '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.growTitle) + "</h2></div>" +
           stepCards(p.growSteps) +
         "</div></section>" +
-        '<section class="section alt"><div class="wrap">' +
+        '<section class="section"><div class="wrap">' +
           gridCards(p.problems, 3, false) +
         "</div></section>" +
         '<section class="cta-band"><div class="wrap">' +
@@ -100,6 +107,12 @@
 
     platform: function (p) {
       return pageHero(p) +
+        '<section class="section"><div class="wrap"><div class="grid grid-2">' +
+          p.journeys.map(function (j) {
+            return '<div class="card"><h3>' + esc(j.name) + "</h3><p>" + esc(j.text) + "</p>" +
+              '<div style="margin-top:18px">' + ctaButton(j.cta, j.route, "btn-primary") + "</div></div>";
+          }).join("") +
+        "</div></div></section>" +
         '<section class="section"><div class="wrap">' + gridCards(p.features, 3, true) + "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.dataTitle) + "</h2>" +
@@ -247,6 +260,38 @@
             '<div style="margin-top:22px"><button class="btn btn-primary" type="submit">' + esc(p.submit) + "</button></div>" +
             '<div class="form-success" id="formSuccess">' + esc(p.success) + "</div>" +
           "</form>" +
+        "</div></section>";
+    },
+
+    start: function (p) {
+      return pageHero(p) +
+        '<section class="section"><div class="wrap"><div class="grid grid-3">' +
+          p.steps.map(function (c, i) {
+            return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p></div>";
+          }).join("") +
+        "</div></div></section>" +
+        '<section class="section alt"><div class="wrap">' +
+          '<div class="section-head"><h2>' + esc(p.outsideTitle) + "</h2></div>" +
+          tickList(p.outsidePoints) +
+          '<div class="note-box" style="margin-top:28px">' + esc(p.note) + "</div>" +
+          '<div style="margin-top:32px">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
+        "</div></section>";
+    },
+
+    grow: function (p) {
+      return pageHero(p) +
+        '<section class="section"><div class="wrap">' +
+          '<div class="section-head"><h2>' + esc(p.problemsTitle) + "</h2></div>" +
+          gridCards(p.problems, 3, false) +
+        "</div></section>" +
+        '<section class="section alt"><div class="wrap">' +
+          '<div class="section-head"><h2>' + esc(p.pathTitle) + "</h2></div>" +
+          '<div class="grid grid-3">' +
+            p.path.map(function (c, i) {
+              return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3></div>";
+            }).join("") +
+          "</div>" +
+          '<div style="margin-top:32px">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
         "</div></section>";
     },
 
