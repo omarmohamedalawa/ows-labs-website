@@ -305,7 +305,19 @@
     soon: function (p) {
       return pageHero({ heroTitle: p.title, heroLead: p.body });
     },
+
+    doc: function (p) {
+      return pageHero(p) +
+        '<section class="section"><div class="wrap doc-body">' +
+        p.sections.map(function (s) {
+          return '<div class="doc-sec"><h3>' + esc(s.title) + "</h3>" +
+            (s.body ? "<p>" + esc(s.body) + "</p>" : "") +
+            (s.points ? tickList(s.points) : "") + "</div>";
+        }).join("") +
+        "</div></section>";
+    },
   };
+  ["careers", "docs", "help", "blog", "status", "privacy", "terms", "cookies"].forEach(function (r) { renderers[r] = renderers.doc; });
 
   var SOCIAL_ICONS = {
     x: "M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z",
@@ -350,8 +362,8 @@
         '<div class="footer-brand"><a href="#/home" class="brand"><span class="brand-mark">OWS</span><span class="brand-name">Solutions</span></a>' +
         "<p>" + esc(f.tagline) + "</p></div>" +
         col(f.explore, exploreLinks) +
-        col(f.resources, f.resourceLinks) +
-        '<div class="footer-col-stack">' + col(f.company, f.companyLinks) + col(f.legal, f.legalLinks) + "</div>" +
+        col(f.paths, f.pathLinks) +
+        '<div class="footer-col-stack">' + col(f.company, f.companyLinks) + col(f.legal, f.legalLinks) + col(f.resources, f.resourceLinks) + "</div>" +
       "</div>" +
       '<div class="footer-bottom"><span>' + esc(f.rights) + '</span><div class="footer-social" id="footerSocial"></div></div></div>';
     loadSocial();

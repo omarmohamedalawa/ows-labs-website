@@ -340,3 +340,10 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
   display: inline-flex; align-items: center; justify-content: center; font-family: inherit;
 }
 .theme-toggle:hover { background: var(--bg-alt); }
+
+/* Doc pages (careers, docs, help, blog, status, legal) */
+.doc-body { max-width: 760px; }
+.doc-sec { margin-bottom: 34px; }
+.doc-sec h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+.doc-sec p { color: var(--muted); font-size: 15.5px; }
+.doc-sec .tick-list { margin-top: 12px; }

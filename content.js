@@ -608,28 +608,358 @@ const SITE = {
       en: { title: "Coming soon", body: "This page is being prepared." },
       ar: { title: "قريبًا", body: "هذه الصفحة قيد الإعداد." },
     },
+  careers: {
+  "en": {
+    "heroTitle": "Careers at OWS Solutions",
+    "heroLead": "We build intelligent business software for the Middle East and North Africa.",
+    "sections": [
+      {
+        "title": "How we work",
+        "body": "We are a small, focused team. We value clear writing, honest testing and software that respects the people who use it."
+      },
+      {
+        "title": "Open roles",
+        "body": "There are no open roles listed right now. When we hire, new roles are published on this page."
+      },
+      {
+        "title": "Reach out",
+        "body": "If you believe your work fits what we build, send us a note through the contact page and tell us what you would like to work on."
+      }
+    ]
+  },
+  "ar": {
+    "heroTitle": "الوظائف في OWS Solutions",
+    "heroLead": "نبني برمجيات أعمال ذكية لمنطقة الشرق الأوسط وشمال أفريقيا.",
+    "sections": [
+      {
+        "title": "طريقة عملنا",
+        "body": "فريق صغير ومركّز. نقدّر الكتابة الواضحة والاختبار الصادق والبرمجيات التي تحترم مستخدميها."
+      },
+      {
+        "title": "الوظائف المتاحة",
+        "body": "لا توجد وظائف معلنة حاليًا. عندما نوظّف، تُنشر الأدوار الجديدة على هذه الصفحة."
+      },
+      {
+        "title": "تواصل معنا",
+        "body": "إذا كنت ترى أن عملك يناسب ما نبنيه، أرسل لنا رسالة عبر صفحة التواصل وأخبرنا بما تحب أن تعمل عليه."
+      }
+    ]
+  }
+},
+  docs: {
+  "en": {
+    "heroTitle": "Documentation",
+    "heroLead": "Guides for setting up and running your business on OWS Intelligence.",
+    "sections": [
+      {
+        "title": "What the documentation covers",
+        "points": [
+          "Getting started: your store, products, prices and first order.",
+          "Daily operations: orders, inventory, customers and reports.",
+          "Automation: rules, notifications and scheduled reports.",
+          "AI agents: setup, controls and handoff to your team.",
+          "Integrations: connecting supported external platforms."
+        ]
+      },
+      {
+        "title": "Availability",
+        "body": "The full documentation library is published with the general availability of OWS Intelligence. Until then, book a demo and we will walk you through any workflow directly."
+      }
+    ]
+  },
+  "ar": {
+    "heroTitle": "التوثيق",
+    "heroLead": "أدلة لإعداد مشروعك وتشغيله على OWS Intelligence.",
+    "sections": [
+      {
+        "title": "ما يغطيه التوثيق",
+        "points": [
+          "البدء: المتجر والمنتجات والأسعار وأول طلب.",
+          "العمليات اليومية: الطلبات والمخزون والعملاء والتقارير.",
+          "الأتمتة: القواعد والإشعارات والتقارير المجدولة.",
+          "وكلاء الذكاء الاصطناعي: الإعداد والضوابط والتحويل إلى فريقك.",
+          "التكاملات: ربط المنصات الخارجية المدعومة."
+        ]
+      },
+      {
+        "title": "التوفر",
+        "body": "تُنشر مكتبة التوثيق الكاملة مع الإتاحة العامة لـ OWS Intelligence. حتى ذلك الحين، احجز عرضًا توضيحيًا وسنشرح لك أي سير عمل مباشرة."
+      }
+    ]
+  }
+},
+  help: {
+  "en": {
+    "heroTitle": "Help Center",
+    "heroLead": "Answers and support for OWS Intelligence.",
+    "sections": [
+      {
+        "title": "Common topics",
+        "points": [
+          "Setting up your store and catalog.",
+          "Managing orders, payments and delivery.",
+          "Understanding reports and KPIs.",
+          "Accounts, roles and team access."
+        ]
+      },
+      {
+        "title": "Get help",
+        "body": "For any question, use the contact page and describe what you are trying to do. Our team answers every inquiry."
+      }
+    ]
+  },
+  "ar": {
+    "heroTitle": "مركز المساعدة",
+    "heroLead": "إجابات ودعم لـ OWS Intelligence.",
+    "sections": [
+      {
+        "title": "موضوعات شائعة",
+        "points": [
+          "إعداد المتجر والكتالوج.",
+          "إدارة الطلبات والمدفوعات والتوصيل.",
+          "فهم التقارير ومؤشرات الأداء.",
+          "الحسابات والأدوار وصلاحيات الفريق."
+        ]
+      },
+      {
+        "title": "احصل على المساعدة",
+        "body": "لأي سؤال، استخدم صفحة التواصل وصف ما تحاول القيام به. فريقنا يجيب على كل استفسار."
+      }
+    ]
+  }
+},
+  blog: {
+  "en": {
+    "heroTitle": "Blog",
+    "heroLead": "Notes on commerce, operations and practical AI for businesses in the region.",
+    "sections": [
+      {
+        "title": "What we write about",
+        "points": [
+          "Running an online business in the Middle East and North Africa.",
+          "Practical automation for small and growing teams.",
+          "Honest, controlled use of AI in daily operations."
+        ]
+      },
+      {
+        "title": "First articles",
+        "body": "Our first articles are being prepared and will appear on this page."
+      }
+    ]
+  },
+  "ar": {
+    "heroTitle": "المدونة",
+    "heroLead": "مقالات عن التجارة والعمليات والذكاء الاصطناعي العملي لأعمال المنطقة.",
+    "sections": [
+      {
+        "title": "عمّ نكتب",
+        "points": [
+          "إدارة مشروع عبر الإنترنت في الشرق الأوسط وشمال أفريقيا.",
+          "الأتمتة العملية للفرق الصغيرة والنامية.",
+          "استخدام صادق ومضبوط للذكاء الاصطناعي في العمليات اليومية."
+        ]
+      },
+      {
+        "title": "المقالات الأولى",
+        "body": "مقالاتنا الأولى قيد الإعداد وستظهر على هذه الصفحة."
+      }
+    ]
+  }
+},
+  status: {
+  "en": {
+    "heroTitle": "System Status",
+    "heroLead": "Operational status for OWS Intelligence.",
+    "sections": [
+      {
+        "title": "Live status",
+        "body": "When OWS Intelligence is generally available, live operational status and incident history are published on this page."
+      },
+      {
+        "title": "Report a problem",
+        "body": "If you are evaluating the platform and something is not working, tell us through the contact page and we will look into it."
+      }
+    ]
+  },
+  "ar": {
+    "heroTitle": "حالة النظام",
+    "heroLead": "الحالة التشغيلية لـ OWS Intelligence.",
+    "sections": [
+      {
+        "title": "الحالة المباشرة",
+        "body": "عند الإتاحة العامة لـ OWS Intelligence، تُنشر الحالة التشغيلية المباشرة وسجل الأعطال على هذه الصفحة."
+      },
+      {
+        "title": "الإبلاغ عن مشكلة",
+        "body": "إذا كنت تقيّم المنصة وواجهت مشكلة، أخبرنا عبر صفحة التواصل وسننظر فيها."
+      }
+    ]
+  }
+},
+  privacy: {
+  "en": {
+    "heroTitle": "Privacy Policy",
+    "heroLead": "How this website handles information.",
+    "sections": [
+      {
+        "title": "What this site collects",
+        "body": "Browsing this website does not require an account. The site stores your language and theme preferences in your own browser only. It does not use advertising or tracking cookies."
+      },
+      {
+        "title": "Contact inquiries",
+        "body": "If you send us an inquiry through the contact page, the details you provide (such as your name, company and email) are used only to respond to your inquiry and are not sold or shared with advertisers."
+      },
+      {
+        "title": "Product data",
+        "body": "When you use OWS Intelligence as a customer, your business data stays under your account. Access inside our team is limited to what is needed to operate and support the service."
+      },
+      {
+        "title": "Changes and contact",
+        "body": "This policy is updated as the service evolves. Material changes are announced on this page. For any privacy question, use the contact page."
+      }
+    ]
+  },
+  "ar": {
+    "heroTitle": "سياسة الخصوصية",
+    "heroLead": "كيف يتعامل هذا الموقع مع المعلومات.",
+    "sections": [
+      {
+        "title": "ما يجمعه هذا الموقع",
+        "body": "تصفح هذا الموقع لا يتطلب حسابًا. يحفظ الموقع تفضيلات اللغة والمظهر في متصفحك فقط. ولا يستخدم ملفات تعريف ارتباط إعلانية أو تتبعية."
+      },
+      {
+        "title": "استفسارات التواصل",
+        "body": "إذا أرسلت لنا استفسارًا عبر صفحة التواصل، تُستخدم البيانات التي تقدمها (مثل اسمك وشركتك وبريدك الإلكتروني) فقط للرد على استفسارك، ولا تُباع ولا تُشارك مع المعلنين."
+      },
+      {
+        "title": "بيانات المنتج",
+        "body": "عند استخدامك OWS Intelligence كعميل، تبقى بيانات عملك تحت حسابك. ويقتصر وصول فريقنا إليها على ما يلزم لتشغيل الخدمة ودعمها."
+      },
+      {
+        "title": "التغييرات والتواصل",
+        "body": "تُحدَّث هذه السياسة مع تطور الخدمة، وتُعلن التغييرات الجوهرية على هذه الصفحة. لأي سؤال عن الخصوصية، استخدم صفحة التواصل."
+      }
+    ]
+  }
+},
+  terms: {
+  "en": {
+    "heroTitle": "Terms of Service",
+    "heroLead": "The terms for using this website and OWS Intelligence.",
+    "sections": [
+      {
+        "title": "This website",
+        "body": "The content of this website describes OWS Solutions and its product OWS Intelligence. It is provided for general information and does not constitute a binding offer."
+      },
+      {
+        "title": "Using the product",
+        "body": "Access to OWS Intelligence is granted under a separate agreement or an accepted plan. Each customer is responsible for the accuracy of the data they enter and for the activity under their account."
+      },
+      {
+        "title": "Acceptable use",
+        "body": "The service may not be used for unlawful activity, for sending unsolicited messages, or for attempts to access data belonging to other customers."
+      },
+      {
+        "title": "Availability and changes",
+        "body": "Features described as planned or on request are subject to change. These terms are updated as the service evolves, and the current version is published on this page."
+      }
+    ]
+  },
+  "ar": {
+    "heroTitle": "شروط الخدمة",
+    "heroLead": "شروط استخدام هذا الموقع وOWS Intelligence.",
+    "sections": [
+      {
+        "title": "هذا الموقع",
+        "body": "يصف محتوى هذا الموقع OWS Solutions ومنتجها OWS Intelligence. وهو مقدم للاطلاع العام ولا يشكل عرضًا ملزمًا."
+      },
+      {
+        "title": "استخدام المنتج",
+        "body": "يُمنح الوصول إلى OWS Intelligence بموجب اتفاق منفصل أو خطة مقبولة. وكل عميل مسؤول عن دقة البيانات التي يدخلها وعن النشاط الذي يتم تحت حسابه."
+      },
+      {
+        "title": "الاستخدام المقبول",
+        "body": "لا يجوز استخدام الخدمة في أي نشاط غير قانوني، أو في إرسال رسائل غير مرغوب فيها، أو في محاولات الوصول إلى بيانات عملاء آخرين."
+      },
+      {
+        "title": "التوفر والتغييرات",
+        "body": "القدرات الموصوفة كمخططة أو متاحة عند الطلب قابلة للتغيير. تُحدَّث هذه الشروط مع تطور الخدمة، وتُنشر النسخة الحالية على هذه الصفحة."
+      }
+    ]
+  }
+},
+  cookies: {
+  "en": {
+    "heroTitle": "Cookie Policy",
+    "heroLead": "What this site stores in your browser.",
+    "sections": [
+      {
+        "title": "What we store",
+        "points": [
+          "Your language preference (English or Arabic).",
+          "Your theme preference (light or dark)."
+        ],
+        "body": "These are stored in your browser's local storage so the site remembers your choices on your next visit. They never leave your device."
+      },
+      {
+        "title": "What we do not use",
+        "body": "This website does not use advertising cookies, analytics trackers or third-party tracking pixels."
+      },
+      {
+        "title": "Your choice",
+        "body": "You can clear these preferences at any time from your browser settings. The site works without them; it simply returns to the defaults."
+      }
+    ]
+  },
+  "ar": {
+    "heroTitle": "سياسة ملفات تعريف الارتباط",
+    "heroLead": "ما يخزنه هذا الموقع في متصفحك.",
+    "sections": [
+      {
+        "title": "ما نخزنه",
+        "points": [
+          "تفضيل اللغة (العربية أو الإنجليزية).",
+          "تفضيل المظهر (فاتح أو داكن)."
+        ],
+        "body": "تُخزن هذه التفضيلات في التخزين المحلي لمتصفحك حتى يتذكر الموقع اختياراتك في زيارتك التالية. ولا تغادر جهازك أبدًا."
+      },
+      {
+        "title": "ما لا نستخدمه",
+        "body": "لا يستخدم هذا الموقع ملفات تعريف ارتباط إعلانية، ولا أدوات تتبع تحليلية، ولا وحدات تتبع من طرف ثالث."
+      },
+      {
+        "title": "خيارك",
+        "body": "يمكنك مسح هذه التفضيلات في أي وقت من إعدادات متصفحك. يعمل الموقع بدونها، ويعود ببساطة إلى الإعدادات الافتراضية."
+      }
+    ]
+  }
+},
   },
   footer: {
     en: {
       tagline: "OWS Solutions - Intelligent software for modern business.",
       explore: "OWS Intelligence",
       company: "Company",
+      paths: "Get Started",
       resources: "Resources",
       legal: "Legal",
-      companyLinks: [{ label: "About", route: "about" }, { label: "Contact", route: "contact" }, { label: "Careers", route: "soon" }],
-      resourceLinks: [{ label: "Documentation", route: "soon" }, { label: "Help Center", route: "soon" }, { label: "Blog", route: "soon" }, { label: "System Status", route: "soon" }],
-      legalLinks: [{ label: "Privacy Policy", route: "soon" }, { label: "Terms of Service", route: "soon" }, { label: "Cookie Policy", route: "soon" }],
+      pathLinks: [{ label: "Solutions", route: "solutions" }, { label: "Start Your Journey", route: "start" }, { label: "Grow Your Business", route: "grow" }, { label: "Pricing", route: "pricing" }],
+      companyLinks: [{ label: "About", route: "about" }, { label: "Contact", route: "contact" }, { label: "Careers", route: "careers" }],
+      resourceLinks: [{ label: "Documentation", route: "docs" }, { label: "Help Center", route: "help" }, { label: "Blog", route: "blog" }, { label: "System Status", route: "status" }],
+      legalLinks: [{ label: "Privacy Policy", route: "privacy" }, { label: "Terms of Service", route: "terms" }, { label: "Cookie Policy", route: "cookies" }],
       rights: "© OWS Solutions. All rights reserved.",
     },
     ar: {
       tagline: "OWS Solutions - برمجيات أعمال ذكية للمشاريع الحديثة.",
       explore: "OWS Intelligence",
       company: "الشركة",
+      paths: "ابدأ",
       resources: "الموارد",
       legal: "قانوني",
-      companyLinks: [{ label: "من نحن", route: "about" }, { label: "تواصل معنا", route: "contact" }, { label: "الوظائف", route: "soon" }],
-      resourceLinks: [{ label: "التوثيق", route: "soon" }, { label: "مركز المساعدة", route: "soon" }, { label: "المدونة", route: "soon" }, { label: "حالة النظام", route: "soon" }],
-      legalLinks: [{ label: "سياسة الخصوصية", route: "soon" }, { label: "شروط الخدمة", route: "soon" }, { label: "سياسة ملفات تعريف الارتباط", route: "soon" }],
+      pathLinks: [{ label: "الحلول", route: "solutions" }, { label: "ابدأ رحلتك", route: "start" }, { label: "طوّر مشروعك", route: "grow" }, { label: "الأسعار", route: "pricing" }],
+      companyLinks: [{ label: "من نحن", route: "about" }, { label: "تواصل معنا", route: "contact" }, { label: "الوظائف", route: "careers" }],
+      resourceLinks: [{ label: "التوثيق", route: "docs" }, { label: "مركز المساعدة", route: "help" }, { label: "المدونة", route: "blog" }, { label: "حالة النظام", route: "status" }],
+      legalLinks: [{ label: "سياسة الخصوصية", route: "privacy" }, { label: "شروط الخدمة", route: "terms" }, { label: "سياسة ملفات تعريف الارتباط", route: "cookies" }],
       rights: "© OWS Solutions. جميع الحقوق محفوظة.",
     },
   },
