@@ -63,13 +63,19 @@
         '<section class="hero"><div class="wrap">' +
           '<span class="hero-kicker">' + esc(p.heroKicker || SITE.product) + "</span>" +
           "<h1>" + esc(p.heroTitle) + "</h1>" +
-          '<p class="lead" style="font-weight:600;color:var(--ink)">' + esc(p.heroSupport) + "</p>" +
+          (p.heroSupport ? '<p class="lead" style="font-weight:600;color:var(--ink)">' + esc(p.heroSupport) + "</p>" : "") +
           '<p class="lead">' + esc(p.heroLead) + "</p>" +
-          '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "contact", "btn-primary") + ctaButton(p.ctaSecondary, "platform", "btn-ghost") + "</div>" +
+          '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "platform", "btn-primary") + ctaButton(p.ctaSecondary, "contact", "btn-ghost") + "</div>" +
         "</div></section>" +
         '<div class="trust-strip"><div class="wrap"><ul class="grid" style="display:contents">' +
           p.trust.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
         "</ul></div></div>" +
+        '<section class="section alt"><div class="wrap">' +
+          '<div class="section-head"><span class="hero-kicker">' + esc(p.bandLabel) + "</span>" +
+          "<h2>" + esc(p.bandTitle) + "</h2>" +
+          '<p class="body-text">' + esc(p.bandBody) + "</p></div>" +
+          ctaButton(p.bandCta, "platform", "btn-primary") +
+        "</div></section>" +
         '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.pathsTitle) + "</h2></div>" +
           '<div class="grid grid-2">' +
@@ -214,7 +220,8 @@
           '<p class="body-text">' + esc(p.vision) + "</p></div></div>" +
           '<div><div class="section-head"><h2>' + esc(p.missionTitle) + "</h2>" +
           '<p class="body-text">' + esc(p.mission) + "</p></div></div>" +
-        "</div></div></section>";
+        "</div></div></section>" +
+        (p.closing ? '<section class="section"><div class="wrap"><div class="section-head"><h2>' + esc(p.closing) + "</h2></div></div></section>" : "");
     },
 
     pricing: function (p) {
