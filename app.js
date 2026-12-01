@@ -338,6 +338,8 @@
   function renderFooter(lang) {
     var f = SITE.footer[lang];
     function col(title, links) {
+      links = links.filter(function (l) { return l.route !== "soon"; });
+      if (!links.length) return "";
       return '<div class="footer-col"><h4>' + esc(title) + "</h4>" +
         links.map(function (l) { return '<a href="#/' + l.route + '">' + esc(l.label) + "</a>"; }).join("") + "</div>";
     }
@@ -401,7 +403,23 @@
     }
   }
 
+  var themeToggle = document.getElementById("themeToggle");
+  function paintTheme() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeToggle.textContent = dark ? "\u2600" : "\u263E";
+    var ar = getLang() === "ar";
+    themeToggle.setAttribute("aria-label", dark ? (ar ? "الوضع الفاتح" : "Switch to light mode") : (ar ? "الوضع الداكن" : "Switch to dark mode"));
+    themeToggle.title = themeToggle.getAttribute("aria-label");
+  }
+  themeToggle.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ows-theme", next); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
   langToggle.addEventListener("click", function () {
+    setTimeout(paintTheme, 0);
     setLang(getLang() === "en" ? "ar" : "en");
     render();
   });
