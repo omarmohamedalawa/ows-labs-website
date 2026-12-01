@@ -53,39 +53,50 @@
 
   var renderers = {
     home: function (p, lang) {
+      function stepCards(items) {
+        return '<div class="grid grid-3">' + items.map(function (c, i) {
+          return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3>" +
+            (c.text ? "<p>" + esc(c.text) + "</p>" : "") + "</div>";
+        }).join("") + "</div>";
+      }
       return '' +
         '<section class="hero"><div class="wrap">' +
           '<span class="hero-kicker">' + SITE.product + "</span>" +
           "<h1>" + esc(p.heroTitle) + "</h1>" +
           '<p class="lead">' + esc(p.heroLead) + "</p>" +
-          '<p class="body-text">' + esc(p.heroBody) + "</p>" +
-          '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "platform", "btn-primary") + ctaButton(p.ctaSecondary, "contact", "btn-ghost") + "</div>" +
+          '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "contact", "btn-primary") + ctaButton(p.ctaSecondary, "platform", "btn-ghost") + "</div>" +
         "</div></section>" +
         '<div class="trust-strip"><div class="wrap"><ul class="grid" style="display:contents">' +
           p.trust.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
         "</ul></div></div>" +
         '<section class="section"><div class="wrap">' +
-          '<div class="section-head"><h2>' + esc(p.capTitle) + "</h2>" +
-          '<p class="lead">' + esc(p.capLead) + "</p>" +
-          '<p class="body-text">' + esc(p.capBody) + "</p></div>" +
-          gridCards(p.caps, 3, true) +
+          '<div class="section-head"><h2>' + esc(p.pathsTitle) + "</h2></div>" +
+          '<div class="grid grid-2">' +
+            p.paths.map(function (c) {
+              return '<div class="card"><h3>' + esc(c.name) + "</h3><p>" + esc(c.text) + "</p>" +
+                '<div style="margin-top:18px">' + ctaButton(c.cta, "contact", "btn-primary") + "</div></div>";
+            }).join("") +
+          "</div>" +
         "</div></section>" +
-        '<section class="section band-dark"><div class="wrap">' +
-          '<div class="section-head"><h2>' + esc(p.aiTitle) + "</h2>" +
-          '<p class="lead">' + esc(p.aiLead) + "</p>" +
-          '<p class="body-text">' + esc(p.aiBody) + "</p></div>" +
-          tickList(p.aiPoints) +
+        '<section class="section alt"><div class="wrap">' +
+          '<div class="section-head"><h2>' + esc(p.startTitle) + "</h2></div>" +
+          stepCards(p.startSteps) +
+          '<div class="note-box" style="margin-top:28px">' + esc(p.startNote) + "</div>" +
         "</div></section>" +
         '<section class="section"><div class="wrap">' +
-          '<div class="section-head"><h2>' + esc(p.growTitle) + "</h2>" +
-          '<p class="body-text">' + esc(p.growBody) + "</p></div>" +
+          '<div class="section-head"><h2>' + esc(p.growTitle) + "</h2></div>" +
+          stepCards(p.growSteps) +
+        "</div></section>" +
+        '<section class="section alt"><div class="wrap">' +
+          gridCards(p.problems, 3, false) +
         "</div></section>" +
         '<section class="cta-band"><div class="wrap">' +
           "<h2>" + esc(p.finalTitle) + "</h2>" +
           "<p>" + esc(p.finalBody) + "</p>" +
-          '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "platform", "btn-light") + ctaButton(p.finalSecondary, "contact", "btn-outline-light") + "</div>" +
+          '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "contact", "btn-light") + ctaButton(p.finalSecondary, "platform", "btn-outline-light") + "</div>" +
         "</div></section>";
     },
+
 
     platform: function (p) {
       return pageHero(p) +
@@ -268,7 +279,7 @@
     if (!SITE.socialApiUrl) { renderSocial(SITE.social); return; }
     fetch(SITE.socialApiUrl, { headers: { "Accept": "application/json" } })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) { renderSocial((data && data.links) || SITE.social); })
+      .then(function (data) { renderSocial((data && (data.social_links || data.links)) || SITE.social); })
       .catch(function () { renderSocial(SITE.social); });
   }
 
@@ -317,7 +328,13 @@
     var p = t(route, lang);
     app.innerHTML = renderers[route](p, lang);
     renderFooter(lang);
-    document.title = (route === "home" ? SITE.brand + " — " + SITE.product : p.heroTitle + " — " + SITE.brand);
+    if (route === "home") {
+      document.title = SITE.meta[lang].title;
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute("content", SITE.meta[lang].desc);
+    } else {
+      document.title = p.heroTitle + " — " + SITE.brand;
+    }
     nav.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
     window.scrollTo(0, 0);
