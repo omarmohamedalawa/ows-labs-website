@@ -28,6 +28,9 @@ const SITE = {
   },
   nav: [
     { id: "home", en: "Home", ar: "الرئيسية" },
+    { id: "overview", en: "Overview", ar: "نظرة عامة" },
+    { id: "modules", en: "Modules", ar: "الوحدات" },
+    { id: "paths", en: "Paths", ar: "المسارات" },
     { id: "platform", en: "OWS Intelligence", ar: "OWS Intelligence", short: { en: "OWS Intelligence", ar: "OWS Intelligence" } },
     { id: "ai-agents", en: "AI Agents", ar: "وكلاء الذكاء الاصطناعي" },
     { id: "automation", en: "Automation", ar: "الأتمتة" },
@@ -472,6 +475,17 @@ const SITE = {
         ],
         ctaPrimary: "Compare Plans",
         ctaSecondary: "Contact Sales",
+        todayTitle: "Available today",
+        todaySetupTitle: "What needs setup",
+        todayNow: [
+          "The site and all its pages, in Arabic and English.",
+          "A walkthrough of OWS Intelligence, arranged through the contact form."
+        ],
+        todaySetup: [
+          "Your workspace: products, orders, customers and stock, set up with the team.",
+          "Connections to your store, payments and shipping; self-service signup is not open yet."
+        ],
+        todayCta: "Talk to the team",
         note: "Pricing, quotas, included modules, and availability are finalized before publication. Contact our team for current details.",
       },
       ar: {
@@ -485,9 +499,195 @@ const SITE = {
         ],
         ctaPrimary: "قارن الخطط",
         ctaSecondary: "تواصل مع المبيعات",
+        todayTitle: "المتاح اليوم",
+        todaySetupTitle: "ما يحتاج إعدادًا",
+        todayNow: [
+          "الموقع وكل صفحاته، بالعربية والإنجليزية.",
+          "عرض توضيحي لـ OWS Intelligence يُرتّب عبر نموذج التواصل."
+        ],
+        todaySetup: [
+          "مساحة عملك: المنتجات والطلبات والعملاء والمخزون، تُجهّز مع الفريق.",
+          "الربط بالمتجر والمدفوعات والشحن؛ والتسجيل الذاتي غير متاح بعد."
+        ],
+        todayCta: "تحدث مع الفريق",
         note: "الأسعار والحصص والوحدات المضمنة والتوفّر تُحدَّد نهائيًا قبل النشر. تواصل مع فريقنا لمعرفة التفاصيل الحالية.",
       },
     },
+    overview: {
+      en: {
+        heroKicker: "Overview",
+        heroTitle: "What OWS Intelligence is.",
+        heroLead: "The short version: the company, the product, and who it is built for.",
+        sections: [
+          {
+            title: "OWS Solutions and OWS Intelligence",
+            points: [
+              "OWS Solutions builds intelligent business software for entrepreneurs and growing companies in the Middle East and North Africa.",
+              "OWS Intelligence is its product: one connected platform for commerce, operations, automation and reporting.",
+              "The AI works from your own catalogue, orders and customer records, not from guesses."
+            ],
+            link: "Explore the platform",
+            route: "platform"
+          },
+          {
+            title: "Who it is for",
+            points: [
+              "Aspiring entrepreneurs: from an idea to a working online business.",
+              "E-commerce businesses: products, orders, customers and sales channels connected.",
+              "Retail businesses: visibility across products, branches, inventory and customers.",
+              "Growing SMEs: fewer disconnected tools, one operating environment.",
+              "Multi-channel businesses: customer communication and commerce in one place."
+            ],
+            link: "See the solutions",
+            route: "solutions"
+          },
+          {
+            title: "The problem it solves",
+            points: [
+              "Stock lives in a spreadsheet, orders in a notebook, customers in a phone.",
+              "Orders and conversations get lost between separate tools.",
+              "Nobody can see what is actually selling without chasing reports."
+            ],
+            link: "See how the Grow path fixes it",
+            route: "grow"
+          }
+        ]
+      },
+      ar: {
+        heroKicker: "نظرة عامة",
+        heroTitle: "ما هو OWS Intelligence.",
+        heroLead: "النسخة القصيرة: الشركة، والمنتج، ولمن بُني.",
+        sections: [
+          {
+            title: "OWS Solutions وOWS Intelligence",
+            points: [
+              "تبني OWS Solutions برمجيات أعمال ذكية لرواد الأعمال والشركات النامية في الشرق الأوسط وشمال أفريقيا.",
+              "OWS Intelligence هو منتجها: منصة واحدة مترابطة للتجارة والعمليات والأتمتة والتقارير.",
+              "الذكاء الاصطناعي يعمل من كتالوجك وطلباتك وسجلات عملائك، لا من التخمين."
+            ],
+            link: "استكشف المنصة",
+            route: "platform"
+          },
+          {
+            title: "لمن",
+            points: [
+              "رواد الأعمال المبتدئون: من الفكرة إلى عمل إلكتروني يعمل.",
+              "أعمال التجارة الإلكترونية: المنتجات والطلبات والعملاء وقنوات البيع مترابطة.",
+              "أعمال التجزئة: رؤية أوضح للمنتجات والفروع والمخزون والعملاء.",
+              "الشركات الصغيرة والمتوسطة النامية: أدوات أقل تنفصل، وبيئة تشغيل واحدة.",
+              "الأعمال متعددة القنوات: تواصل العملاء والتجارة في مكان واحد."
+            ],
+            link: "اطلع على الحلول",
+            route: "solutions"
+          },
+          {
+            title: "المشكلة التي يحلها",
+            points: [
+              "المخزون في جدول، والطلبات في دفتر، والعملاء في الهاتف.",
+              "الطلبات والمحادثات تضيع بين أدوات منفصلة.",
+              "لا أحد يرى ما يبيع فعلًا دون مطاردة التقارير."
+            ],
+            link: "شوف كيف يحلها مسار النمو",
+            route: "grow"
+          }
+        ]
+      }
+    },
+
+    modules: {
+      en: {
+        heroKicker: "Modules",
+        heroTitle: "The six modules.",
+        heroLead: "One line each. Open any of them for the full page.",
+        items: [
+          { name: "OWS Intelligence", one: "The platform itself: two journeys, one connected workspace.", route: "platform" },
+          { name: "AI Agents", one: "AI that answers from your business knowledge and hands over to your team.", route: "ai-agents" },
+          { name: "Automation", one: "Events, conditions and actions that run the routine work for you.", route: "automation" },
+          { name: "Commerce", one: "Storefront, products, orders, customers and stock in one place.", route: "commerce" },
+          { name: "Business Intelligence", one: "Reports and KPIs that turn your own data into decisions.", route: "bi" },
+          { name: "Integrations", one: "Connects the tools you already use, with controlled sync.", route: "integrations" }
+        ],
+        note: "Integrations are added per project: the tools marked on the Integrations page are the ones available today, others on request.",
+        noteRoute: "integrations",
+        noteLink: "See which integrations are available"
+      },
+      ar: {
+        heroKicker: "الوحدات",
+        heroTitle: "الوحدات الست.",
+        heroLead: "سطر واحد لكل وحدة. افتح أي واحدة لصفحتها الكاملة.",
+        items: [
+          { name: "OWS Intelligence", one: "المنصة نفسها: مساران ومساحة عمل واحدة مترابطة.", route: "platform" },
+          { name: "وكلاء الذكاء الاصطناعي", one: "ذكاء اصطناعي يجيب من معرفة عملك ويسلّم لفريقك.", route: "ai-agents" },
+          { name: "الأتمتة", one: "أحداث وشروط وإجراءات تنفذ العمل المتكرر عنك.", route: "automation" },
+          { name: "التجارة", one: "المتجر والمنتجات والطلبات والعملاء والمخزون في مكان واحد.", route: "commerce" },
+          { name: "ذكاء الأعمال", one: "تقارير ومؤشرات تحوّل بياناتك إلى قرارات.", route: "bi" },
+          { name: "التكاملات", one: "تربط الأدوات التي تستخدمها بالفعل، بمزامنة مضبوطة.", route: "integrations" }
+        ],
+        note: "التكاملات تُضاف حسب المشروع: الأدوات المعلَّمة على صفحة التكاملات هي المتاحة اليوم، وغيرها عند الطلب.",
+        noteRoute: "integrations",
+        noteLink: "اعرف التكاملات المتاحة"
+      }
+    },
+
+    paths: {
+      en: {
+        heroKicker: "Paths",
+        heroTitle: "How you start, and how you grow.",
+        heroLead: "Two ways into the same platform. Each has its own page with the full steps.",
+        sections: [
+          {
+            title: "Start: from idea to first sale",
+            points: [
+              "Define the business: the idea, the activity, the customer.",
+              "Build the catalogue and the storefront: products, prices, variants.",
+              "Set up operations, then open your sales channels and manage from one dashboard."
+            ],
+            link: "See the Start path",
+            route: "start"
+          },
+          {
+            title: "Grow: from scattered tools to one business",
+            points: [
+              "Connect the channels and data you already run.",
+              "Centralise products, customers and orders in one workspace.",
+              "Automate the repetitive work, then grow on what the reports show."
+            ],
+            link: "See the Grow path",
+            route: "grow"
+          }
+        ],
+        note: "Feasibility studies, suppliers and licensing happen outside the platform. We help you understand what each step needs."
+      },
+      ar: {
+        heroKicker: "المسارات",
+        heroTitle: "كيف تبدأ، وكيف تنمو.",
+        heroLead: "طريقان إلى المنصة نفسها. لكل واحد صفحته بالخطوات الكاملة.",
+        sections: [
+          {
+            title: "ابدأ: من الفكرة إلى أول بيع",
+            points: [
+              "حدد العمل: الفكرة والنشاط والعميل.",
+              "ابنِ الكتالوج والمتجر: المنتجات والأسعار والخيارات.",
+              "جهّز العمليات، ثم افتح قنوات البيع وأدر من لوحة واحدة."
+            ],
+            link: "شوف مسار البداية",
+            route: "start"
+          },
+          {
+            title: "انمُ: من أدوات متفرقة إلى عمل واحد",
+            points: [
+              "اربط القنوات والبيانات التي تديرها بالفعل.",
+              "اجمع المنتجات والعملاء والطلبات في مساحة عمل واحدة.",
+              "أتمت العمل المتكرر، ثم انمُ على ما تبيّنه التقارير."
+            ],
+            link: "شوف مسار النمو",
+            route: "grow"
+          }
+        ],
+        note: "دراسات الجدوى والموردون والتراخيص تحدث خارج المنصة. نساعدك على فهم ما تحتاجه كل خطوة."
+      }
+    },
+
     contact: {
       en: {
         heroTitle: "Let's Talk About Your Business.",
