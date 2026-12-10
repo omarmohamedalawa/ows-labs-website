@@ -181,7 +181,14 @@
     try { sessionStorage.setItem("ows-intro-seen", "1"); } catch (e) {}
     el.classList.add("done"); root.classList.remove("intro-on");
     if (app) app.removeAttribute("aria-hidden");
-    var b = document.querySelector(".brand"); if (b && b.focus) b.focus({ preventScroll: true });
+    /* Move focus into the page for screen readers, but never onto the wordmark: a link focused
+       by script can draw a focus ring around it the moment the site opens. The heading is the
+       landing point and it carries no ring. */
+    var landing = document.querySelector("#app h1") || document.getElementById("app");
+    if (landing) {
+      if (!landing.hasAttribute("tabindex")) landing.setAttribute("tabindex", "-1");
+      try { landing.focus({ preventScroll: true }); } catch (e) {}
+    }
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
   }
   function pull() {
