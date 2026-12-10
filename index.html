@@ -10,8 +10,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("ows-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
+<script>try{var q=new URLSearchParams(location.search),h=location.hash.replace(/^#\/?/,"")||"home",ok=!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&(h==="home"||h==="")&&(q.get("intro")==="1"||!sessionStorage.getItem("ows-intro-seen"));if(ok)document.documentElement.classList.add("intro-on")}catch(e){}</script>
+<link rel="stylesheet" href="intro.css">
+
 </head>
 <body>
+<div id="lampIntro" role="dialog" aria-modal="true" aria-label="Welcome">
+  <div class="amb" aria-hidden="true"></div>
+  <div class="ttl" aria-hidden="true"><div class="ttl-name">OWS Solutions</div><div class="ttl-sub"><span></span><em></em><span></span></div></div>
+  <div class="scene">
+    <svg viewBox="0 0 260 380" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lcg" x1="0" y1="0" x2="0" y2="1"><stop class="lc-stop" offset="0" style="stop-opacity:.8"/><stop class="lc-stop" offset="1" style="stop-opacity:.12"/></linearGradient>
+        <linearGradient id="lcg2" x1="0" y1="0" x2="0" y2="1"><stop class="lc-stop" offset="0" style="stop-opacity:.55"/><stop class="lc-stop" offset="1" style="stop-opacity:0"/></linearGradient>
+        <radialGradient id="lpg"><stop class="lc-stop" offset="0" style="stop-opacity:.9"/><stop class="lc-stop" offset="1" style="stop-opacity:0"/></radialGradient>
+        <radialGradient id="rimg"><stop class="lc-stop" offset="0" style="stop-opacity:1"/><stop class="lc-stop" offset=".6" style="stop-opacity:.5"/><stop class="lc-stop" offset="1" style="stop-opacity:0"/></radialGradient>
+        <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232b38"/><stop offset="1" stop-color="#0b0f16"/></linearGradient>
+      </defs>
+      <polygon class="cone" points="58,124 202,124 224,366 36,366" fill="url(#lcg)"/>
+      <polygon class="cone" points="98,124 162,124 172,366 88,366" fill="url(#lcg2)"/>
+      <ellipse class="pool" cx="130" cy="368" rx="130" ry="14" fill="url(#lpg)"/>
+      <path class="arm" d="M96 362 L50 262 L122 130"/>
+      <ellipse cx="96" cy="368" rx="52" ry="8" fill="#10151d" stroke="#2c3648" stroke-width="2"/>
+      <circle class="joint" cx="50" cy="262" r="7"/>
+      <path d="M54 124 Q54 38 130 38 Q206 38 206 124 Z" fill="url(#dome)"/>
+      <ellipse class="rimglow" cx="130" cy="124" rx="76" ry="14" fill="url(#rimg)"/>
+      <ellipse class="rim" cx="130" cy="124" rx="76" ry="10"/>
+      <g class="cord-g"><line class="cord" x1="196" y1="128" x2="196" y2="198"/><circle class="knob" cx="196" cy="210" r="11"/><circle class="dot" cx="196" cy="210" r="3.5"/><g class="arrows"><polyline class="ar a1" points="188,228 196,236 204,228"/><polyline class="ar a2" points="188,240 196,248 204,240"/><polyline class="ar a3" points="188,252 196,260 204,252"/></g></g>
+    </svg>
+    <button type="button" class="pull-btn"></button>
+  </div>
+  <div class="card"><div class="tag"></div><h1></h1><p></p><button type="button" class="enter"></button></div>
+  <button type="button" class="skip"></button>
+</div>
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a href="#/home" class="brand" aria-label="OWS Solutions home">
@@ -32,5 +63,6 @@
 <footer class="site-footer" id="siteFooter"></footer>
 <script src="content.js"></script>
 <script src="app.js"></script>
+<script src="intro.js" defer></script>
 </body>
 </html>
