@@ -290,7 +290,11 @@ html[dir="rtl"] .cta-band h2 { letter-spacing: 0; }
 }
 .footer-col-stack { display: flex; flex-direction: column; gap: 32px; }
 .footer-brand { grid-column: 1 / -1; }
-.footer-brand .brand-mark { background: none; border: 0; color: inherit; }
+.footer-brand .brand-mark { background: none; border: 0; color: var(--footer-heading); }
+/* Dark theme: the "OWS" half of the wordmark carries the gold accent like the rest of the
+   site. Light theme keeps it plain black, same as "Solutions". */
+html[data-theme="dark"] .brand-mark,
+html[data-theme="dark"] .footer-brand .brand-mark { color: var(--brand); }
 .footer-brand .brand-name { color: var(--footer-heading); }
 .footer-brand p { margin-top: 14px; font-size: 14px; max-width: 30ch; }
 .footer-col h4 { color: var(--footer-heading); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
