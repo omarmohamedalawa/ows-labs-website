@@ -599,6 +599,7 @@ const SITE = {
         heroKicker: "Modules",
         heroTitle: "The six modules.",
         heroLead: "One line each. Open any of them for the full page.",
+        openLabel: "Open the page",
         items: [
           { name: "OWS Intelligence", one: "The platform itself: two journeys, one connected workspace.", route: "platform" },
           { name: "AI Agents", one: "AI that answers from your business knowledge and hands over to your team.", route: "ai-agents" },
@@ -615,6 +616,7 @@ const SITE = {
         heroKicker: "الوحدات",
         heroTitle: "الوحدات الست.",
         heroLead: "سطر واحد لكل وحدة. افتح أي واحدة لصفحتها الكاملة.",
+        openLabel: "افتح الصفحة",
         items: [
           { name: "OWS Intelligence", one: "المنصة نفسها: مساران ومساحة عمل واحدة مترابطة.", route: "platform" },
           { name: "وكلاء الذكاء الاصطناعي", one: "ذكاء اصطناعي يجيب من معرفة عملك ويسلّم لفريقك.", route: "ai-agents" },
