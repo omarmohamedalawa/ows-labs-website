@@ -81,6 +81,24 @@
   }
   paintText();
 
+  /* Nothing may move between steps: the panel is measured once against the longest message and
+     held at that height, so the lamp and the panel keep the same box from the first pull on. */
+  function lockCardHeight() {
+    if (!cardEl || !T.slides.length) return;
+    cardEl.style.minHeight = "";
+    var prev = idx < 0 ? 0 : idx, max = 0;
+    for (var i = 0; i < T.slides.length; i++) {
+      render(i);
+      var h = cardEl.offsetHeight;
+      if (h > max) max = h;
+    }
+    render(prev);
+    cardEl.style.minHeight = max + "px";
+  }
+  lockCardHeight();
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockCardHeight); } catch (e) {}
+  window.addEventListener("load", lockCardHeight);
+
   /* The lamp group is centred in the space it actually has: below the title, above the bottom
      bar, and clear of the card - left of it on desktop, above it on mobile. Runs before the
      first pull and again once the card appears, so the group never drifts under the card. */
@@ -155,7 +173,7 @@
   fitRig();
   centreScene();
   placeBtn();
-  window.addEventListener("resize", function () { centreScene(); placeBtn(); });
+  window.addEventListener("resize", function () { centreScene(); placeBtn(); lockCardHeight(); });
 
   if (app) app.setAttribute("aria-hidden", "true");
   function close() {
@@ -206,6 +224,7 @@
       try { localStorage.setItem("ows-lang", introLang); } catch (e) {}
     }
     paintText();
+    lockCardHeight();
   });
   themeBtn.addEventListener("click", function () {
     introLight = !introLight;
