@@ -50,6 +50,11 @@ html[data-theme="dark"] {
   --footer-bg: #060a14; --footer-text: #9aa5bc; --footer-heading: #ffffff; --footer-line: #26304a;
   --shadow: rgba(0,0,0,.45);
 }
+/* Focus rings belong to keyboard users only. The wordmark is never outlined when focus lands
+   on it by script, and a real Tab press still shows a ring. */
+[tabindex="-1"]:focus, .brand:focus { outline: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
