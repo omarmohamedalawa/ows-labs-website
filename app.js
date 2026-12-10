@@ -426,7 +426,7 @@
   themeToggle.addEventListener("click", function () {
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("ows-theme", next); } catch (e) {}
+    try { localStorage.setItem("ows-theme", next); localStorage.setItem("ows-theme-set", "1"); } catch (e) {}
     paintTheme();
   });
   paintTheme();
