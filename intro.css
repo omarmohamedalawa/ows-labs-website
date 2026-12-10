@@ -200,10 +200,22 @@ html.intro-on body{overflow:hidden}
 #lampIntro .card.card-s0 .enter,
 #lampIntro .card.card-s1 .enter{opacity:0;transform:translateY(6px);pointer-events:none;visibility:hidden}
 
-/* The last pull switches the light off before the site opens. */
-#lampIntro.lightsoff .cone,#lampIntro.lightsoff .pool{opacity:0}
-#lampIntro.lightsoff .rim,#lampIntro.lightsoff .rimglow{opacity:.12}
+/* The last pull switches everything off before the site opens: both lights out, the card
+   goes back to unlit and empty, nothing glows. */
+#lampIntro.lightsoff .cone,#lampIntro.lightsoff .cone2,#lampIntro.lightsoff .pool,#lampIntro.lightsoff .amb{opacity:0}
+#lampIntro.lightsoff .rimglow{opacity:0}
+#lampIntro.lightsoff .rim{opacity:.1}
+#lampIntro.lightsoff .rim-gold{opacity:.18}
+#lampIntro.lightsoff .joint{fill:#0b1120;stroke:#3a4358}
 #lampIntro.lightsoff .cord,#lampIntro.lightsoff .knob{stroke:#3a4358}
+#lampIntro.lightsoff .base-ring{stroke:#3a4358;opacity:.5}
+#lampIntro.lightsoff .dot{fill:#3a4358}
+#lampIntro.lightsoff .rim-gold{opacity:.12}
+#lampIntro.lightsoff .card{opacity:1;visibility:visible;transform:none;box-shadow:none;background:#0b1120;border-color:#1b2334}
+#lampIntro.lightsoff .card::before,#lampIntro.lightsoff .card::after{opacity:0}
+#lampIntro.lightsoff .card .slide{opacity:0;visibility:hidden}
+#lampIntro.lightsoff .card .tag,#lampIntro.lightsoff .card h1,#lampIntro.lightsoff .card p,#lampIntro.lightsoff .card .enter{opacity:0;visibility:hidden}
+#lampIntro.lightsoff .ttl{opacity:.35}
 
 #lampIntro .ttl{z-index:3}
 
