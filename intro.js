@@ -1,6 +1,7 @@
 /* Desk-lamp intro. Once per session, home page only. Skippable. Not shown with reduced motion.
    Drag anywhere on the intro to pull the cord (touch and mouse); a tap also works.
-   Each pull changes the light colour and moves the card to the next message; the last pull enters the site.
+   Each pull changes the light colour and moves the card to the next message (AI, automation, data, business);
+   one more pull switches the lamp and the card off, then the site opens.
    The intro carries the site's own language and theme controls and stays in sync with them. */
 (function () {
   var root = document.documentElement, el = document.getElementById("lampIntro");
@@ -17,11 +18,10 @@
           label: "اسحب الخيط لأسفل أو اضغط عليه لتشغيل الضوء وتغيير الرسالة",
           lang: "English", themeLight: "الوضع الفاتح", themeDark: "الوضع الداكن",
           slides: [
-            { tag: "المشكلة", h: "نبدأ بالمشكلة، لا بالبرمجيات.", p: "الأعمال المتنامية تفقد طلبات ووقتًا بين خمس أدوات منفصلة: المخزون في جدول، والطلبات في دفتر، والعملاء في الهاتف. نحدد أين يحدث ذلك، ثم نغلقه في مكان واحد مترابط." },
             { tag: "الذكاء الاصطناعي", h: "ذكاء اصطناعي يعمل على بياناتك الحقيقية.", p: "بيانات المنتجات والطلبات والعملاء في مساحة عمل واحدة مترابطة، فيعمل الذكاء الاصطناعي على عملك الحقيقي لا على التخمين. ويساعد وكيل المبيعات بالإجابة من كتالوجك الفعلي واقتراح البدائل وإتمام الطلب بينما أنت مشغول." },
             { tag: "الأتمتة", h: "العمل المتكرر يمشي لوحده.", p: "تحديثات الطلبات وتنبيهات نقص المخزون والتذكيرات والتقارير الدورية تعمل بقواعد تحددها مرة واحدة. كل قاعدة تراقب حدثًا حقيقيًا في مساحة عملك وتتصرف بناءً عليه، ويمكنك إيقافها أو تعديلها في أي وقت." },
+            { tag: "البيانات", h: "تعرف ما يحدث فعلًا في عملك.", p: "تقارير المبيعات والمنتجات والعملاء تُظهر ما يبيع وما يتعطل وأين تتحرك بعد ذلك، فتصبح قراراتك مبنية على أرقامك لا على الإحساس. لوحة واحدة تغطي المبيعات والطلبات والأداء، والبيانات نفسها تغذي الذكاء الاصطناعي والأتمتة." },
             { tag: "العمل نفسه", h: "نحن نبني البرمجيات التي تدير العمل.", p: "تبني OWS Solutions برمجيات أعمال ذكية لرواد الأعمال والشركات المتنامية في الشرق الأوسط وشمال أفريقيا. تبدأ من فكرة، أو تنقل عملياتك القائمة إلى منصة واحدة: المنتجات والأسعار والطلبات والعملاء في المكان نفسه." },
-            { tag: "البيانات", h: "تعرف ما يحدث فعلًا في عملك.", p: "تقارير المبيعات والمنتجات والعملاء تُظهر ما يبيع وما يتعطل وأين تتحرك بعد ذلك، فتصبح قراراتك مبنية على أرقامك لا على الإحساس. لوحة واحدة تغطي المبيعات والطلبات والأداء، والبيانات نفسها تغذي الذكاء الاصطناعي والأتمتة." }
           ]
         }
       : {
@@ -29,11 +29,10 @@
           label: "Drag the cord down or tap it to switch the light on and move to the next message",
           lang: "العربية", themeLight: "Switch to light mode", themeDark: "Switch to dark mode",
           slides: [
-            { tag: "The problem", h: "We start with the problem, not the software.", p: "Growing businesses lose orders and time between five separate tools: stock in a spreadsheet, orders in a notebook, customers in a phone. We find where that happens, then close it in one connected place." },
             { tag: "AI", h: "AI that works from your real data.", p: "Product, order and customer data live in one connected workspace, so the AI works from your real business instead of guessing. Our sales agent answers from your actual catalog, suggests alternatives and helps finish the order while you are busy." },
             { tag: "Automation", h: "The routine work runs itself.", p: "Order updates, low-stock alerts, follow-up reminders and scheduled reports run on rules you set once. Each rule watches a real event in your workspace and acts on it, and you can pause or change any rule at any time." },
+            { tag: "Data", h: "You see what is really happening.", p: "Sales, product and customer reports show what sells, what stalls and where to act next, so decisions come from your numbers and not from a feeling. One dashboard covers sales, orders and performance, and the same data feeds the AI and the automations." },
             { tag: "The business", h: "We build the software that runs the business.", p: "OWS Solutions builds intelligent business software for entrepreneurs and growing companies across the Middle East and North Africa. Start from an idea, or bring the operations you already run into one platform: products, prices, orders and customers in the same place." },
-            { tag: "Data", h: "You see what is really happening.", p: "Sales, product and customer reports show what sells, what stalls and where to act next, so decisions come from your numbers and not from a feeling. One dashboard covers sales, orders and performance, and the same data feeds the AI and the automations." }
           ]
         };
   }
@@ -44,8 +43,8 @@
   var sceneEl = q(".scene"), cardEl = q(".card");
   var langBtn = q("[data-intro-lang]"), themeBtn = q("[data-intro-theme]");
   var AR = isAR(), T = copy(AR);
-  /* One colour per category: problem gold, AI blue, automation green, business gold, data white. */
-  var hues = ["#ffc94d", "#6f86ff", "#34d399", "#ffc94d", "#e6f0ff"];
+  /* One colour per step: AI blue, automation green, data white, business gold. */
+  var hues = ["#6f86ff", "#34d399", "#e6f0ff", "#ffc94d"];
   var step = -1, finished = false, idx = 0, swapTimer = null, autoTimer = null;
   var introLight = false; /* the intro is always dark first; light is opt-in from its own toggle */
   var app = document.getElementById("app");
@@ -202,12 +201,14 @@
         cardEl.classList.add("card-s" + Math.min(step, 3));
       }
       requestAnimationFrame(function () { centreScene(); placeBtn(); });
-      if (step === hues.length - 1) {
-        /* Last pull: the light goes out, then the site opens. */
-        clearTimeout(autoTimer);
-        setTimeout(function () { el.classList.add("lightsoff"); }, 1800);
-        autoTimer = setTimeout(close, 3400);
-      }
+    } else if (step === hues.length) {
+      /* The last pull: the light goes out on the lamp and the card, everything goes dark,
+         then the site opens. */
+      clearTimeout(autoTimer);
+      el.classList.remove("on");
+      el.classList.add("lightsoff");
+      if (cardEl) cardEl.classList.remove("card-s0", "card-s1", "card-s2", "card-s3");
+      autoTimer = setTimeout(close, 1600);
     } else { close(); }
     if (el.classList.contains("on")) q(".enter").removeAttribute("tabindex"); else q(".enter").setAttribute("tabindex", "-1");
   }
