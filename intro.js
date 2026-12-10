@@ -44,7 +44,8 @@
   var sceneEl = q(".scene"), cardEl = q(".card");
   var langBtn = q("[data-intro-lang]"), themeBtn = q("[data-intro-theme]");
   var AR = isAR(), T = copy(AR);
-  var hues = ["#ffc94d", "#2dd4bf", "#6f86ff", "#e6f0ff", "#ffc94d"];
+  /* One colour per category: problem gold, AI blue, automation green, business gold, data white. */
+  var hues = ["#ffc94d", "#6f86ff", "#34d399", "#ffc94d", "#e6f0ff"];
   var step = -1, finished = false, idx = 0, swapTimer = null, autoTimer = null;
   var introLight = false; /* the intro is always dark first; light is opt-in from its own toggle */
   var app = document.getElementById("app");
@@ -94,7 +95,9 @@
       var tr = ttl.getBoundingClientRect();
       if (tr.bottom + 8 > top) top = tr.bottom + 8;
     }
-    var cr = cardEl ? cardEl.getBoundingClientRect() : null;
+    /* Before the first pull the lamp sits centred in the whole space; on the pull it moves aside
+       so the panel can open next to it (left of the panel on desktop, above it on mobile). */
+    var cr = (cardEl && el.classList.contains("used")) ? cardEl.getBoundingClientRect() : null;
     if (cr && cr.width) {
       if (cr.left > er.left + er.width * 0.45) { if (cr.left - 40 < right) right = cr.left - 40; }
       else if (cr.top > top + 20 && cr.top - 10 < bottom) bottom = cr.top - 10;
@@ -104,10 +107,20 @@
   function centreScene() {
     if (finished || !sceneEl) return;
     sceneEl.style.transform = "";
+    /* Before the first pull the flex layout already centres the lamp; the opening close-up is a
+       transform on the svg, so leave the box alone until the lamp has settled back. */
+    return;
     var f = freeRect();
-    var now = sceneEl.getBoundingClientRect();
-    var dx = Math.round((f.left + f.right) / 2 - (now.left + now.width / 2));
-    var dy = Math.round((f.top + f.bottom) / 2 - (now.top + now.height / 2));
+    /* Measure the layout box, not the painted box: the opening close-up is a transform on the
+       svg and must not skew where the group is centred. */
+    var par = sceneEl.offsetParent || el, pr = par.getBoundingClientRect();
+    var cx = pr.left + sceneEl.offsetLeft + sceneEl.offsetWidth / 2;
+    var cy = pr.top + sceneEl.offsetTop + sceneEl.offsetHeight / 2;
+    /* If the lamp is taller than the free area (the opening close-up on a phone), leave it to the
+       flex layout instead of shifting it, so nothing is cropped. */
+    if (sceneEl.offsetHeight > (f.bottom - f.top) * 0.95) return;
+    var dx = Math.round((f.left + f.right) / 2 - cx);
+    var dy = Math.round((f.top + f.bottom) / 2 - cy);
     if (dx || dy) sceneEl.style.transform = "translate(" + dx + "px," + dy + "px)";
   }
   /* Fit the whole rig (lamp and beam) inside the svg viewBox so the scene box
@@ -116,10 +129,21 @@
     var svg = el.querySelector(".scene svg"), rig = el.querySelector(".rig");
     if (!svg || !rig) return;
     try {
-      var b = rig.getBBox();
-      if (!b || !b.width || !b.height) return;
-      var pad = 6;
-      svg.setAttribute("viewBox", (b.x - pad) + " " + (b.y - pad) + " " + (b.width + pad * 2) + " " + (b.height + pad * 2));
+      /* Fit the lamp itself (shade, arm, joints, base, cord) and let the light beam bleed past the
+         box, the way the reference does - fitting the beam would shrink the lamp. */
+      var parts = [".dome", ".rim", ".cord-g", ".arm", ".base", ".base-ring", ".joint"], b = null;
+      for (var i = 0; i < parts.length; i++) {
+        var n = rig.querySelector(parts[i]);
+        if (!n) continue;
+        var bb = n.getBBox();
+        if (!bb || !bb.width) continue;
+        b = b ? { x: Math.min(b.x, bb.x), y: Math.min(b.y, bb.y),
+                  r: Math.max(b.r, bb.x + bb.width),
+                  b2: Math.max(b.b2, bb.y + bb.height) } : { x: bb.x, y: bb.y, r: bb.x + bb.width, b2: bb.y + bb.height };
+      }
+      if (!b) return;
+      var pad = 4, w = b.r - b.x, h = b.b2 - b.y;
+      svg.setAttribute("viewBox", (b.x - pad) + " " + (b.y - pad) + " " + (w + pad * 2) + " " + (h + pad * 2));
     } catch (e) {}
   }
   function placeBtn() {
@@ -148,12 +172,24 @@
     step++; el.classList.add("used");
     if (step === 0 && sceneEl) sceneEl.style.transform = "";
     cordG.classList.add("pulled"); setCord(16); setTimeout(function () { cordG.classList.remove("pulled"); setCord(0); }, 180);
+    var rigEl = el.querySelector(".rig");
+    if (rigEl) { rigEl.classList.remove("shake"); void rigEl.offsetWidth; rigEl.classList.add("shake"); setTimeout(function () { rigEl.classList.remove("shake"); }, 620); }
     if (step < hues.length) {
       el.style.setProperty("--lc", hues[step]);
       el.classList.add("on");
       show(step);
+      /* Each pull opens one more part of the card: tag and title, then the paragraph, then the button. */
+      if (cardEl) {
+        cardEl.classList.remove("card-s0", "card-s1", "card-s2", "card-s3");
+        cardEl.classList.add("card-s" + Math.min(step, 3));
+      }
       requestAnimationFrame(function () { centreScene(); placeBtn(); });
-      if (step === hues.length - 1) { clearTimeout(autoTimer); autoTimer = setTimeout(close, 2600); }
+      if (step === hues.length - 1) {
+        /* Last pull: the light goes out, then the site opens. */
+        clearTimeout(autoTimer);
+        setTimeout(function () { el.classList.add("lightsoff"); }, 1800);
+        autoTimer = setTimeout(close, 3400);
+      }
     } else { close(); }
     if (el.classList.contains("on")) q(".enter").removeAttribute("tabindex"); else q(".enter").setAttribute("tabindex", "-1");
   }
@@ -189,7 +225,7 @@
   /* Drag anywhere on the intro: the cord follows the finger and one threshold advances a card.
      The cord itself is still directly grabbable, and a plain tap (anywhere but the buttons) works too. */
   var dragging = false, startY = 0, dy = 0, moved = false, swallow = false, swallowTimer = null;
-  var THRESHOLD = 18, MAXPULL = 44;
+  var THRESHOLD = 18, MAXPULL = 46;
   function setCord(v) {
     if (cordLine) cordLine.setAttribute("y2", String(158 + (v || 0)));
     if (knobG) knobG.style.transform = v ? "translateY(" + v + "px)" : "";
