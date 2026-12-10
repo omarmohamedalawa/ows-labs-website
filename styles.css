@@ -38,10 +38,11 @@ html[data-theme="dark"] {
   --bg-alt: #0c1220;
   --surface: #0f1626;
   --header-bg: rgba(10,15,28,.92);
-  --accent: #4259f0;
-  --accent-dark: #3a57e6;
-  --accent-text: #8ea2ff;
-  --accent-soft: #19234a;
+  /* The site carries the intro's lamp light: gold accent, warm tint, same surfaces. */
+  --accent: #ffc94d;
+  --accent-dark: #e8b53a;
+  --accent-text: #ffc94d;
+  --accent-soft: #2a2314;
   --dark: #060a14;
   --dark-2: #0e1526;
   --card-hover: #3a4768;
@@ -81,7 +82,7 @@ img { max-width: 100%; }
 .header-inner { display: flex; align-items: center; gap: 18px; height: 64px; }
 .brand { display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; font-family: var(--font-en); }
 .brand-mark {
-  background: none; color: var(--brand); border-radius: 0;
+  background: none; color: inherit; border: 0; border-radius: 0;
   padding: 0; font-size: 19px; font-weight: 800; letter-spacing: .01em;
 }
 .brand-name { font-weight: 600; }
@@ -115,6 +116,8 @@ img { max-width: 100%; }
 .btn:active { transform: translateY(0); }
 .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(43,79,242,.24); }
 .btn-primary:hover { background: var(--accent-dark); box-shadow: 0 8px 20px rgba(43,79,242,.3); }
+html[data-theme="dark"] .btn-primary { color: #0b1120; box-shadow: 0 6px 16px rgba(255,201,77,.18); }
+html[data-theme="dark"] .btn-primary:hover { color: #0b1120; box-shadow: 0 8px 20px rgba(255,201,77,.26); }
 .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
 .btn-ghost:hover { background: var(--bg-alt); }
 .btn-nav { padding: 9px 16px; font-size: 14px; }
@@ -281,7 +284,7 @@ html[dir="rtl"] .cta-band h2 { letter-spacing: 0; }
 }
 .footer-col-stack { display: flex; flex-direction: column; gap: 32px; }
 .footer-brand { grid-column: 1 / -1; }
-.footer-brand .brand-mark { background: none; color: var(--brand); }
+.footer-brand .brand-mark { background: none; border: 0; color: inherit; }
 .footer-brand .brand-name { color: var(--footer-heading); }
 .footer-brand p { margin-top: 14px; font-size: 14px; max-width: 30ch; }
 .footer-col h4 { color: var(--footer-heading); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
