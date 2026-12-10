@@ -23,18 +23,20 @@
   --shadow: rgba(13,17,23,.07);
   --radius: 14px;
   --wrap: 1120px;
+  --brand: #7a5c05;
   --font-en: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
+  --brand: #ffc94d;
   --ink: #eef1f8;
   --ink-2: #d2d9e6;
   --muted: #a3aec4;
-  --line: #27314b;
-  --bg: #0a0f1c;
-  --bg-alt: #0f1626;
-  --surface: #121a2d;
+  --line: #26304a;
+  --bg: #070b16;
+  --bg-alt: #0c1220;
+  --surface: #0f1626;
   --header-bg: rgba(10,15,28,.92);
   --accent: #4259f0;
   --accent-dark: #3a57e6;
@@ -79,8 +81,8 @@ img { max-width: 100%; }
 .header-inner { display: flex; align-items: center; gap: 18px; height: 64px; }
 .brand { display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; font-family: var(--font-en); }
 .brand-mark {
-  background: var(--ink); color: var(--bg); border-radius: 8px;
-  padding: 3px 10px; font-size: 17px; font-weight: 700; letter-spacing: .06em;
+  background: none; color: var(--brand); border-radius: 0;
+  padding: 0; font-size: 19px; font-weight: 800; letter-spacing: .01em;
 }
 .brand-name { font-weight: 600; }
 .main-nav { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
@@ -125,6 +127,10 @@ img { max-width: 100%; }
 .hero {
   padding: 96px 0 72px;
   background: radial-gradient(1100px 420px at 78% -8%, var(--accent-soft), transparent 62%);
+}
+/* Dark theme carries the intro's lamp light into the page: a warm pool at the top, not a blue one. */
+html[data-theme="dark"] .hero {
+  background: radial-gradient(1100px 420px at 78% -8%, rgba(255,201,77,.10), transparent 62%);
 }
 .hero-kicker {
   display: inline-block; font-size: 13px; font-weight: 600;
@@ -275,7 +281,7 @@ html[dir="rtl"] .cta-band h2 { letter-spacing: 0; }
 }
 .footer-col-stack { display: flex; flex-direction: column; gap: 32px; }
 .footer-brand { grid-column: 1 / -1; }
-.footer-brand .brand-mark { background: var(--ink); color: var(--bg); }
+.footer-brand .brand-mark { background: none; color: var(--brand); }
 .footer-brand .brand-name { color: var(--footer-heading); }
 .footer-brand p { margin-top: 14px; font-size: 14px; max-width: 30ch; }
 .footer-col h4 { color: var(--footer-heading); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
