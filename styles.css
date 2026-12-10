@@ -366,3 +366,38 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
 .doc-sec h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
 .doc-sec p { color: var(--muted); font-size: 15.5px; }
 .doc-sec .tick-list { margin-top: 12px; }
+
+/* Orientation pages: bullets, short blocks, a link to the full page. */
+.info-hub { padding-top: 8px; }
+.info-block {
+  display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 24px;
+  padding: 26px 0; border-top: 1px solid var(--line);
+}
+.info-block:last-child { border-bottom: 1px solid var(--line); }
+.info-text h3 { font-size: 1.15rem; letter-spacing: -.01em; color: var(--ink); }
+.info-link {
+  white-space: nowrap; align-self: center; font-weight: 700; font-size: 14.5px;
+  color: var(--accent-text); border-bottom: 1px solid transparent; padding-bottom: 2px;
+}
+.info-link:hover { border-bottom-color: var(--accent-text); }
+.bullet-list { margin-top: 12px; display: grid; gap: 9px; }
+.bullet-list li { position: relative; padding-inline-start: 18px; color: var(--ink-2); font-size: 15.5px; }
+.bullet-list li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: .62em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+}
+.card .bullet-list li { font-size: 14.5px; }
+.module-list { margin-top: 26px; display: grid; gap: 10px; }
+.module-row {
+  display: grid; grid-template-columns: 200px 1fr; align-items: baseline; gap: 18px;
+  padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); transition: border-color .2s ease, transform .2s ease;
+}
+.module-row:hover { border-color: var(--accent); transform: translateY(-1px); }
+.module-name { font-weight: 700; color: var(--ink); font-size: 15px; }
+.module-one { color: var(--ink-2); font-size: 14.5px; }
+@media (max-width: 700px) {
+  .info-block { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
+  .info-link { align-self: start; }
+  .module-row { grid-template-columns: 1fr; gap: 4px; padding: 13px 15px; }
+}
