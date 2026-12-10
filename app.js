@@ -127,6 +127,41 @@
         "</div></section>";
     },
 
+    overview: function (p) {
+      /* Bullets over prose: each block is a heading, a few short points and a link to the page
+         that covers it in full. */
+      function block(b) {
+        return '<div class="info-block"><div class="info-text"><h3>' + esc(b.title) + "</h3>" +
+          '<ul class="bullet-list">' + b.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+          '<a class="info-link" href="#/' + b.route + '">' + esc(b.link) + " &rsaquo;</a></div>";
+      }
+      return pageHero(p) + '<section class="section info-hub"><div class="wrap">' +
+        p.sections.map(block).join("") + "</div></section>";
+    },
+
+    modules: function (p) {
+      return pageHero(p) +
+        '<section class="section"><div class="wrap">' +
+          '<div class="module-list">' + p.items.map(function (m) {
+            return '<a class="module-row" href="#/' + m.route + '"><span class="module-name">' + esc(m.name) + "</span>" +
+              '<span class="module-one">' + esc(m.one) + "</span></a>";
+          }).join("") + "</div>" +
+          '<div class="note-box" style="margin-top:24px">' + esc(p.note) + ' <a href="#/' + p.noteRoute + '" style="text-decoration:underline">' + esc(p.noteLink) + "</a></div>" +
+        "</div></section>";
+    },
+
+    paths: function (p) {
+      return pageHero(p) +
+        '<section class="section"><div class="wrap">' +
+          '<div class="grid grid-2">' + p.sections.map(function (b) {
+            return '<div class="card"><h3>' + esc(b.title) + "</h3>" +
+              '<ul class="bullet-list">' + b.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+              '<div style="margin-top:18px">' + ctaButton(b.link, b.route, "btn-primary") + "</div></div>";
+          }).join("") + "</div>" +
+          '<div class="note-box" style="margin-top:24px">' + esc(p.note) + "</div>" +
+        "</div></section>";
+    },
+
     "ai-agents": function (p) {
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
@@ -235,6 +270,13 @@
                 tickList(pl.points) + "</div>";
             }).join("") +
           "</div>" +
+          (p.todayNow ? '<div class="grid grid-2" style="margin-top:32px">' +
+            '<div class="card"><h3>' + esc(p.todayTitle) + '</h3><ul class="bullet-list">' +
+              p.todayNow.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+            '<div class="card"><h3>' + esc(p.todaySetupTitle) + '</h3><ul class="bullet-list">' +
+              p.todaySetup.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+              '<div style="margin-top:14px">' + ctaButton(p.todayCta, "contact", "btn-ghost") + "</div></div>" +
+            "</div>" : "") +
           '<div class="hero-ctas" style="justify-content:center;margin-top:40px">' +
             ctaButton(p.ctaPrimary, "contact", "btn-primary") + ctaButton(p.ctaSecondary, "contact", "btn-ghost") +
           "</div>" +
@@ -355,7 +397,7 @@
       return '<div class="footer-col"><h4>' + esc(title) + "</h4>" +
         links.map(function (l) { return '<a href="#/' + l.route + '">' + esc(l.label) + "</a>"; }).join("") + "</div>";
     }
-    var exploreLinks = SITE.nav.filter(function (n) { return ["platform", "ai-agents", "automation", "commerce", "bi", "integrations"].indexOf(n.id) !== -1; })
+    var exploreLinks = SITE.nav.filter(function (n) { return ["overview", "modules", "paths", "platform", "ai-agents", "automation", "commerce", "bi", "integrations"].indexOf(n.id) !== -1; })
       .map(function (n) { return { label: n[lang], route: n.id }; });
     footer.innerHTML =
       '<div class="wrap"><div class="footer-grid">' +
@@ -441,6 +483,16 @@
     var open = nav.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(open));
   });
+  /* Jump links on the guide page scroll within the page; the hash stays on #/guide so the
+     router never treats an anchor as a route. */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("[data-jump]") : null;
+    if (!a) return;
+    e.preventDefault();
+    var target = document.getElementById(a.getAttribute("data-jump"));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   window.addEventListener("hashchange", render);
   render();
 })();
