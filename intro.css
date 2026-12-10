@@ -7,8 +7,11 @@ html.intro-on body{overflow:hidden}
 #lampIntro .scene{position:relative;flex:0 0 auto;width:min(360px,80vw)}
 #lampIntro svg{display:block;width:100%;height:auto;overflow:visible}
 
-#lampIntro .arm{stroke:#141922;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#lampIntro .joint{fill:#10151d;stroke:#2c3648;stroke-width:2}
+#lampIntro .arm{stroke:#2f3a52;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#lampIntro .arm-hi{stroke:#5b6b8c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.65}
+#lampIntro .joint{fill:#1c2433;stroke:#41506d;stroke-width:2}
+#lampIntro .base{fill:#1c2434;stroke:#41506e;stroke-width:2}
+#lampIntro .dome-hi{fill:none;stroke:#6b7c9e;stroke-width:2.4;stroke-linecap:round;opacity:.5}
 #lampIntro .rim{fill:none;stroke:var(--lc);stroke-width:3;opacity:.55;transition:opacity .4s,stroke .45s}
 #lampIntro.on .rim{opacity:1}
 #lampIntro .rimglow{opacity:0;transition:opacity .45s}
@@ -18,11 +21,13 @@ html.intro-on body{overflow:hidden}
 #lampIntro.on .pool{opacity:1}
 #lampIntro .lc-stop{stop-color:var(--lc);transition:stop-color .45s ease}
 #lampIntro .cord-g{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
-#lampIntro .cord-g.pulled{transform:translateY(16px)}
+#lampIntro .knob-g{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#lampIntro .cord-g.dragging .knob-g{transition:none}
+#lampIntro .cord{transition:stroke .45s}
 #lampIntro .cord{stroke:var(--lc);stroke-width:2.5;opacity:.7;transition:stroke .45s}
 #lampIntro .dot{fill:var(--lc);transition:fill .45s}
 #lampIntro .knob{fill:#070b16;stroke:var(--lc);stroke-width:2.5;transition:stroke .45s}
-#lampIntro .pull-btn{position:absolute;width:56px;height:56px;border-radius:50%;background:transparent;border:0;cursor:pointer;touch-action:manipulation;left:calc(196/260*100% - 28px);top:calc(210/380*100% - 28px)}
+#lampIntro .pull-btn{position:absolute;width:56px;height:56px;border-radius:50%;background:transparent;border:0;cursor:pointer;touch-action:manipulation;left:calc(152/260*100% - 28px);top:calc(198/380*100% - 28px)}
 #lampIntro .pull-btn:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
 #lampIntro .card{flex:0 1 380px;background:#0f1626;border:1px solid #26304a;border-radius:16px;padding:26px 26px 24px;opacity:0;transform:translateY(10px);visibility:hidden;transition:opacity .5s ease .15s,transform .5s ease .15s,visibility 0s linear .65s;box-shadow:0 0 60px -10px var(--lc)}
 #lampIntro.on .card{opacity:1;transform:none;visibility:visible;transition-delay:.1s,.1s,0s}
@@ -56,7 +61,7 @@ html.intro-on body{overflow:hidden}
 @media (min-width:701px){#lampIntro{padding-top:130px}#lampIntro .scene{width:min(330px,34vw)}}
 @media (max-width:700px){#lampIntro .ttl{position:static;margin-top:10px}#lampIntro{padding-top:12px}}
 #lampIntro .skip{z-index:3;background:#070b16}
-@media (max-width:700px){#lampIntro .scene{width:min(190px,48vw)}#lampIntro{padding-bottom:84px}}
+@media (max-width:700px){#lampIntro .scene{width:min(250px,66vw)}#lampIntro{padding-bottom:84px}}
 #lampIntro .scene{margin-bottom:34px}
 #lampIntro .scene{margin-bottom:0}
 #lampIntro .ar{fill:none;stroke:var(--lc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transform-box:fill-box}
@@ -71,7 +76,7 @@ html.intro-on body{overflow:hidden}
 /* Draggable cord: real drag on touch and mouse, plain tap still works. */
 #lampIntro .pull-btn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #lampIntro .cord-g.dragging{transition:none}
-@media (pointer:coarse){#lampIntro .pull-btn{width:78px;height:78px;left:calc(196/260*100% - 39px);top:calc(210/380*100% - 39px)}}
+@media (pointer:coarse){#lampIntro .pull-btn{width:78px;height:78px;left:calc(152/260*100% - 39px);top:calc(198/380*100% - 39px)}}
 /* Card messages: one per pull, calm fade between them. */
 #lampIntro .slide{transition:opacity .22s ease,transform .22s ease}
 #lampIntro .slide.swap{opacity:0;transform:translateY(6px)}
@@ -93,12 +98,19 @@ html.intro-on body{overflow:hidden}
   #lampIntro .ttl{margin-top:2px}
   #lampIntro .ttl-name{font-size:1.35rem}
 }
-@media (max-width:700px) and (max-height:700px){
-  #lampIntro .scene{width:min(108px,30vw)}
-  #lampIntro .ttl-name{font-size:1.15rem}
-  #lampIntro{padding-top:6px;gap:2px}
-}
 #lampIntro:focus{outline:none}
+
+
+/* The lamp sits in the middle of the visible screen before the first pull: the hidden card's
+   space is compensated in JS, and the scene settles back once the card appears. */
+#lampIntro .scene{transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+
+/* Light theme: the lamp keeps its dark shade, but the arm and base read as metal on white. */
+#lampIntro.light .arm{stroke:#8b98b3}
+#lampIntro.light .arm-hi{stroke:#c9d2e2;opacity:.9}
+#lampIntro.light .base{fill:#dde5f2;stroke:#a9b6cd}
+#lampIntro.light .joint{fill:#fff;stroke:#a9b6cd}
+#lampIntro.light .dome-hi{stroke:#8b98b3;opacity:.7}
 
 /* The site's own theme and language controls, mirrored on the intro. */
 
@@ -144,4 +156,31 @@ html.intro-on body{overflow:hidden}
 @media (max-width:400px){
   #lampIntro .intro-controls{gap:8px;inset-inline-start:12px;bottom:14px}
   #lampIntro .skip{bottom:14px;inset-inline-end:12px}
+}
+
+/* Short screens (small phones, landscape-ish): shrink the scene and the card so the whole
+   intro fits without scrolling and the title is never clipped at the top. */
+@media (max-width:700px) and (max-height:700px){
+  #lampIntro{padding-top:6px;padding-bottom:62px;gap:2px}
+  #lampIntro .scene{width:min(152px,42vw)}
+  #lampIntro .ttl{margin-top:0}
+  #lampIntro .ttl-name{font-size:1.08rem}
+  #lampIntro .ttl-sub{margin-top:4px}
+  #lampIntro .ttl-sub em{font-size:.6rem}
+  #lampIntro .card{padding:11px 14px;border-radius:14px}
+  #lampIntro .tag{font-size:.62rem;margin-bottom:5px}
+  #lampIntro .card h1{font-size:1.02rem;min-height:3.5em;margin-bottom:5px}
+  #lampIntro .card p{font-size:.84rem;min-height:5.4em;margin-bottom:9px}
+  #lampIntro .enter{padding:9px 16px;min-height:40px}
+}
+@media (max-width:700px) and (max-height:560px){
+  #lampIntro .scene{width:min(118px,34vw)}
+  #lampIntro .ttl-name{font-size:.98rem}
+  #lampIntro .card h1{font-size:.95rem;min-height:3.3em}
+  #lampIntro .card p{font-size:.78rem;min-height:5.0em}
+}
+@media (min-width:701px) and (max-height:680px){
+  #lampIntro{padding-top:56px;padding-bottom:16px}
+  #lampIntro .ttl{top:12px}
+  #lampIntro .scene{width:min(300px,27vw)}
 }
