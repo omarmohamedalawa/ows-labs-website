@@ -92,9 +92,9 @@ html.intro-on body{overflow:hidden}
 @media (max-width:700px){
   #lampIntro{padding:10px 14px 72px;gap:6px}
   #lampIntro .scene{width:min(150px,38vw)}
-  #lampIntro .card{padding:16px 18px}
-  #lampIntro .card h1{font-size:1.2rem;min-height:3.8em}
-  #lampIntro .card p{font-size:.95rem;min-height:6.4em;margin-bottom:14px}
+  #lampIntro .card{padding:14px 16px}
+  #lampIntro .card h1{font-size:1.14rem;min-height:3.4em;margin-bottom:8px}
+  #lampIntro .card p{font-size:.9rem;min-height:0;margin-bottom:12px;line-height:1.45}
   #lampIntro .ttl{margin-top:2px}
   #lampIntro .ttl-name{font-size:clamp(1.75rem,7.4vw,2.3rem)}
 }
@@ -161,8 +161,8 @@ html.intro-on body{overflow:hidden}
 /* Short screens (small phones, landscape-ish): shrink the scene and the card so the whole
    intro fits without scrolling and the title is never clipped at the top. */
 @media (max-width:700px) and (max-height:700px){
-  #lampIntro{padding-top:6px;padding-bottom:62px;gap:10px}
-  #lampIntro .scene{width:min(136px,38vw)}
+  #lampIntro{padding-top:6px;padding-bottom:58px;gap:8px}
+  #lampIntro .scene{width:min(118px,34vw)}
   #lampIntro .ttl{margin-top:0}
   #lampIntro .ttl-name{font-size:1.55rem}
   #lampIntro .ttl-sub{margin-top:4px}
@@ -190,20 +190,16 @@ html.intro-on body{overflow:hidden}
 /* The lamp opens as a close-up: the scene box itself is bigger before the first pull, then it
    settles back to its normal size while the panel opens. */
 #lampIntro .scene{transition:width .65s cubic-bezier(.2,.9,.2,1),transform .5s cubic-bezier(.3,.9,.3,1)}
-#lampIntro:not(.used) .scene{width:min(280px,80vw)}
 /* The close-up is a scale on the artwork, not a bigger box. */
 #lampIntro:not(.used) .scene svg{transition:transform .65s cubic-bezier(.2,.9,.2,1)}
 /* The close-up sits high in the frame, just under the header. */
 #lampIntro:not(.used) .ttl{margin-bottom:18px}
 @media (max-width:700px){#lampIntro:not(.used){justify-content:flex-start;padding-top:14px}}
 @media (min-width:701px){#lampIntro:not(.used) .scene{width:min(330px,30vw)}}
-@media (min-width:701px){#lampIntro:not(.used){align-items:flex-start;padding-top:150px}}
-@media (min-width:701px){#lampIntro:not(.used) .scene{width:min(310px,28vw)}}
-@media (max-width:700px) and (max-height:700px){#lampIntro:not(.used) .scene{width:min(236px,68vw)}}
 
 /* Each pull opens one more part of the card instead of all of it at once. */
 #lampIntro .card .tag,#lampIntro .card h1,#lampIntro .card p,#lampIntro .card .enter{transition:opacity .45s ease,transform .45s ease}
-#lampIntro .card.card-s0 p,#lampIntro .card.card-s0 .enter,
+#lampIntro .card.card-s0 .enter,
 #lampIntro .card.card-s1 .enter{opacity:0;transform:translateY(6px);pointer-events:none;visibility:hidden}
 
 /* The last pull switches the light off before the site opens. */
@@ -228,7 +224,7 @@ html.intro-on body{overflow:hidden}
 
 /* Before the first pull the panel is out of the flow, so the opening close-up gets the full
    height of the screen instead of being squeezed up behind a hidden card. */
-#lampIntro:not(.used) .card{position:absolute;left:-9999px;top:0;visibility:hidden}
+/* The panel keeps its place from the first frame; only its contents wait for the light. */
 
 /* The header stays lit in every state, including with the lamp switched off. */
 #lampIntro .ttl-name,#lampIntro .ttl-sub em{opacity:1}
@@ -257,3 +253,10 @@ html.intro-on body{overflow:hidden}
   background:radial-gradient(120% 90% at 88% -10%, color-mix(in srgb,var(--lc) 22%,transparent), transparent 62%);
   opacity:0;transition:opacity .6s ease,background .45s}
 #lampIntro.on .card::after{opacity:1}
+
+/* Before the first pull the panel is already on screen, empty and unlit: the light and the words
+   arrive with the first pull. */
+#lampIntro:not(.used) .card{opacity:1;visibility:visible;transform:none;box-shadow:none;background:#0b1120;border-color:#1b2334}
+#lampIntro:not(.used) .card::before,#lampIntro:not(.used) .card::after{opacity:0}
+#lampIntro:not(.used) .card .slide{opacity:0;visibility:hidden}
+#lampIntro:not(.used) .card .tag,#lampIntro:not(.used) .card h1,#lampIntro:not(.used) .card p,#lampIntro:not(.used) .card .enter{visibility:hidden}
