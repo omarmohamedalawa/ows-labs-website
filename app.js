@@ -362,8 +362,10 @@
         '<div class="footer-brand"><a href="#/home" class="brand"><span class="brand-mark">OWS</span><span class="brand-name">Solutions</span></a>' +
         "<p>" + esc(f.tagline) + "</p></div>" +
         col(f.explore, exploreLinks) +
-        col(f.paths, f.pathLinks) +
-        '<div class="footer-col-stack">' + col(f.company, f.companyLinks) + col(f.legal, f.legalLinks) + col(f.resources, f.resourceLinks) + "</div>" +
+        /* Get Started carries Company underneath it so the three columns end at close to
+           the same height instead of one tall stack against two short ones. */
+        '<div class="footer-col-stack">' + col(f.paths, f.pathLinks) + col(f.company, f.companyLinks) + "</div>" +
+        '<div class="footer-col-stack">' + col(f.legal, f.legalLinks) + col(f.resources, f.resourceLinks) + "</div>" +
       "</div>" +
       '<div class="footer-bottom"><span>' + esc(f.rights) + '</span><div class="footer-social" id="footerSocial"></div></div></div>';
     loadSocial();
