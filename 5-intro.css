@@ -1,0 +1,186 @@
+/* Desk-lamp intro. Always dark (a lamp needs a dark room). Text #e8ecf4 on #0a0f1c / #121a2d. */
+#lampIntro{--lc:#ffc94d;display:none;position:fixed;inset:0;z-index:1000;background:#070b16;color:#e8ecf4;align-items:center;justify-content:center;gap:clamp(8px,4vw,56px);padding:24px;overflow:auto;font-family:var(--font-en);transition:opacity .6s ease,visibility 0s linear .6s}
+html[dir="rtl"] #lampIntro,#lampIntro[dir="rtl"]{font-family:var(--font-ar)}
+html.intro-on #lampIntro{display:flex}
+html.intro-on body{overflow:hidden}
+#lampIntro.done{opacity:0;visibility:hidden;pointer-events:none}
+#lampIntro .scene{position:relative;flex:0 0 auto;width:min(360px,80vw)}
+#lampIntro svg{display:block;width:100%;height:auto;overflow:visible}
+
+#lampIntro .arm{stroke:#2f3a52;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#lampIntro .arm-hi{stroke:#5b6b8c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.65}
+#lampIntro .joint{fill:#1c2433;stroke:#41506d;stroke-width:2}
+#lampIntro .base{fill:#1c2434;stroke:#41506e;stroke-width:2}
+#lampIntro .dome-hi{fill:none;stroke:#6b7c9e;stroke-width:2.4;stroke-linecap:round;opacity:.5}
+#lampIntro .rim{fill:none;stroke:var(--lc);stroke-width:3;opacity:.55;transition:opacity .4s,stroke .45s}
+#lampIntro.on .rim{opacity:1}
+#lampIntro .rimglow{opacity:0;transition:opacity .45s}
+#lampIntro.on .rimglow{opacity:1}
+#lampIntro .cone,#lampIntro .pool{opacity:0;transition:opacity .45s ease}
+#lampIntro.on .cone{opacity:1}
+#lampIntro.on .pool{opacity:1}
+#lampIntro .lc-stop{stop-color:var(--lc);transition:stop-color .45s ease}
+#lampIntro .cord-g{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#lampIntro .knob-g{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#lampIntro .cord-g.dragging .knob-g{transition:none}
+#lampIntro .cord{transition:stroke .45s}
+#lampIntro .cord{stroke:var(--lc);stroke-width:2.5;opacity:.7;transition:stroke .45s}
+#lampIntro .dot{fill:var(--lc);transition:fill .45s}
+#lampIntro .knob{fill:#070b16;stroke:var(--lc);stroke-width:2.5;transition:stroke .45s}
+#lampIntro .pull-btn{position:absolute;width:56px;height:56px;border-radius:50%;background:transparent;border:0;cursor:pointer;touch-action:manipulation;left:calc(152/260*100% - 28px);top:calc(198/380*100% - 28px)}
+#lampIntro .pull-btn:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
+#lampIntro .card{flex:0 1 380px;background:#0f1626;border:1px solid #26304a;border-radius:16px;padding:26px 26px 24px;opacity:0;transform:translateY(10px);visibility:hidden;transition:opacity .5s ease .15s,transform .5s ease .15s,visibility 0s linear .65s;box-shadow:0 0 60px -10px var(--lc)}
+#lampIntro.on .card{opacity:1;transform:none;visibility:visible;transition-delay:.1s,.1s,0s}
+#lampIntro .tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lc);margin-bottom:10px;transition:color .45s}
+#lampIntro .card h1{font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.25;color:var(--lc);margin-bottom:12px;transition:color .45s}
+#lampIntro .card p{color:#c3ccdf;font-size:1rem;margin-bottom:20px}
+#lampIntro .enter{display:inline-block;background:var(--lc);color:#0a0f1c;border:0;border-radius:10px;padding:12px 22px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;transition:background .45s}
+#lampIntro .enter:focus-visible,#lampIntro .skip:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
+#lampIntro .skip{position:fixed;bottom:18px;inset-inline-end:18px;background:transparent;color:#e8ecf4;border:1px solid #5b6a8c;border-radius:999px;padding:10px 18px;font:inherit;font-size:.95rem;cursor:pointer;min-height:44px}
+#lampIntro .skip:hover{background:#19234a}
+@media (max-width:700px){
+  #lampIntro{flex-direction:column;justify-content:flex-start;padding:12px 18px 80px}
+  #lampIntro .scene{width:min(230px,56vw)}
+  #lampIntro .card{flex:0 0 auto;width:100%;max-width:420px;padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  #lampIntro,#lampIntro *{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+}
+
+#lampIntro .amb{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 28% 48%,color-mix(in srgb,var(--lc) 16%,transparent),transparent 55%)}
+#lampIntro.on .amb{opacity:1}
+#lampIntro .ttl{position:absolute;top:clamp(20px,7vh,64px);left:0;right:0;text-align:center;pointer-events:none}
+#lampIntro .ttl-name{font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:600;letter-spacing:.02em;color:var(--lc);opacity:.6;transition:opacity .5s,color .45s}
+#lampIntro.on .ttl-name{opacity:1}
+#lampIntro .ttl-sub{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+#lampIntro .ttl-sub span{width:clamp(30px,8vw,90px);height:1px;background:#3a4560}
+#lampIntro .ttl-sub em{font-style:normal;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#aab4cb}
+#lampIntro .scene,#lampIntro .card{position:relative;z-index:1}
+#lampIntro .card::before{content:"";position:absolute;top:-1px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--lc),transparent);border-radius:2px;transition:background .45s}
+#lampIntro .tag::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lc);margin-inline-start:10px;vertical-align:middle;transition:background .45s}
+@media (min-width:701px){#lampIntro{padding-top:130px}#lampIntro .scene{width:min(330px,34vw)}}
+@media (max-width:700px){#lampIntro .ttl{position:static;margin-top:10px}#lampIntro{padding-top:12px}}
+#lampIntro .skip{z-index:3;background:#070b16}
+@media (max-width:700px){#lampIntro .scene{width:min(250px,66vw)}#lampIntro{padding-bottom:84px}}
+#lampIntro .scene{margin-bottom:34px}
+#lampIntro .scene{margin-bottom:0}
+#lampIntro .ar{fill:none;stroke:var(--lc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transform-box:fill-box}
+#lampIntro .arrows{transition:opacity .25s}
+#lampIntro.used .arrows{opacity:0}
+@keyframes arrowPulse{0%,100%{opacity:.25;transform:translateY(-2px)}50%{opacity:1;transform:translateY(4px)}}
+#lampIntro:not(.used) .ar{animation:arrowPulse 1.5s ease-in-out infinite}
+#lampIntro:not(.used) .a2{animation-delay:.18s}
+#lampIntro:not(.used) .a3{animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){#lampIntro .ar{animation:none!important;opacity:.8}}
+
+/* Draggable cord: real drag on touch and mouse, plain tap still works. */
+#lampIntro .pull-btn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#lampIntro .cord-g.dragging{transition:none}
+@media (pointer:coarse){#lampIntro .pull-btn{width:78px;height:78px;left:calc(152/260*100% - 39px);top:calc(198/380*100% - 39px)}}
+/* Card messages: one per pull, calm fade between them. */
+#lampIntro .slide{transition:opacity .22s ease,transform .22s ease}
+#lampIntro .slide.swap{opacity:0;transform:translateY(6px)}
+#lampIntro .card h1{min-height:3.9em}
+#lampIntro .card p{min-height:6.4em}
+@media (prefers-reduced-motion:reduce){#lampIntro .slide{transition:none}#lampIntro .slide.swap{transform:none}}
+
+/* The whole intro screen is draggable: the cord follows the finger. */
+#lampIntro{touch-action:none;cursor:grab}
+#lampIntro.dragging{cursor:grabbing}
+#lampIntro .card{cursor:auto}
+#lampIntro .enter,#lampIntro .skip,#lampIntro .pull-btn{cursor:pointer}
+@media (max-width:700px){
+  #lampIntro{padding:10px 14px 72px;gap:6px}
+  #lampIntro .scene{width:min(150px,38vw)}
+  #lampIntro .card{padding:16px 18px}
+  #lampIntro .card h1{font-size:1.2rem;min-height:3.8em}
+  #lampIntro .card p{font-size:.95rem;min-height:6.4em;margin-bottom:14px}
+  #lampIntro .ttl{margin-top:2px}
+  #lampIntro .ttl-name{font-size:1.35rem}
+}
+#lampIntro:focus{outline:none}
+
+
+/* The lamp sits in the middle of the visible screen before the first pull: the hidden card's
+   space is compensated in JS, and the scene settles back once the card appears. */
+#lampIntro .scene{transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+
+/* Light theme: the lamp keeps its dark shade, but the arm and base read as metal on white. */
+#lampIntro.light .arm{stroke:#8b98b3}
+#lampIntro.light .arm-hi{stroke:#c9d2e2;opacity:.9}
+#lampIntro.light .base{fill:#dde5f2;stroke:#a9b6cd}
+#lampIntro.light .joint{fill:#fff;stroke:#a9b6cd}
+#lampIntro.light .dome-hi{stroke:#8b98b3;opacity:.7}
+
+/* The site's own theme and language controls, mirrored on the intro. */
+
+/* Light theme: the intro follows the site instead of staying black. */
+#lampIntro.light{background:#eef2f9;color:#0d1424}
+#lampIntro.light .ttl-sub em{color:#5b687f}
+#lampIntro.light .ttl-sub span{background:#c3cde0}
+#lampIntro.light .card{background:#fff;border-color:#dbe2ee;box-shadow:0 0 60px -18px var(--lc)}
+#lampIntro.light .card p{color:#3c465c}
+#lampIntro.light .skip{background:#fff;color:#0d1424;border-color:#b9c4d8}
+#lampIntro.light .skip:hover{background:#eef2f9}
+#lampIntro.light .amb{background:radial-gradient(circle at 28% 48%,color-mix(in srgb,var(--lc) 26%,transparent),transparent 60%)}
+#lampIntro.light .joint{fill:#fff;stroke:#b9c4d8}
+/* Tighter composition: title, lamp and card read as one screen. */
+#lampIntro{gap:clamp(4px,1.6vw,20px)}
+@media (min-width:701px){
+  #lampIntro{padding-top:104px}
+  #lampIntro .ttl{top:clamp(14px,4.5vh,40px)}
+}
+@media (max-width:700px){
+  #lampIntro{justify-content:center;gap:2px;padding:8px 14px 64px}
+  #lampIntro .scene{width:min(132px,34vw)}
+  #lampIntro .ttl{margin-top:0}
+}
+
+/* Theme and language controls sit at the bottom, opposite Skip, in the same pill style. */
+#lampIntro .intro-controls{position:fixed;bottom:18px;inset-inline-start:18px;display:flex;align-items:center;gap:10px;z-index:4}
+#lampIntro .intro-controls .theme-toggle,
+#lampIntro .intro-controls .lang-toggle{
+  background:#070b16;color:#e8ecf4;border:1px solid #5b6a8c;border-radius:999px;
+  min-height:44px;height:44px;padding:0 18px;font-family:inherit;font-size:.95rem;font-weight:400;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;cursor:pointer;white-space:nowrap;
+}
+#lampIntro .intro-controls .theme-toggle{width:auto;min-width:52px;padding:0 16px;font-size:1.05rem}
+#lampIntro .intro-controls .theme-toggle:hover,
+#lampIntro .intro-controls .lang-toggle:hover{background:#19234a}
+#lampIntro .intro-controls .theme-toggle:focus-visible,
+#lampIntro .intro-controls .lang-toggle:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
+#lampIntro.light .intro-controls .theme-toggle,
+#lampIntro.light .intro-controls .lang-toggle{background:#fff;color:#0d1424;border-color:#b9c4d8}
+#lampIntro.light .intro-controls .theme-toggle:hover,
+#lampIntro.light .intro-controls .lang-toggle:hover{background:#eef2f9}
+@media (max-width:400px){
+  #lampIntro .intro-controls{gap:8px;inset-inline-start:12px;bottom:14px}
+  #lampIntro .skip{bottom:14px;inset-inline-end:12px}
+}
+
+/* Short screens (small phones, landscape-ish): shrink the scene and the card so the whole
+   intro fits without scrolling and the title is never clipped at the top. */
+@media (max-width:700px) and (max-height:700px){
+  #lampIntro{padding-top:6px;padding-bottom:62px;gap:2px}
+  #lampIntro .scene{width:min(152px,42vw)}
+  #lampIntro .ttl{margin-top:0}
+  #lampIntro .ttl-name{font-size:1.08rem}
+  #lampIntro .ttl-sub{margin-top:4px}
+  #lampIntro .ttl-sub em{font-size:.6rem}
+  #lampIntro .card{padding:11px 14px;border-radius:14px}
+  #lampIntro .tag{font-size:.62rem;margin-bottom:5px}
+  #lampIntro .card h1{font-size:1.02rem;min-height:3.5em;margin-bottom:5px}
+  #lampIntro .card p{font-size:.84rem;min-height:5.4em;margin-bottom:9px}
+  #lampIntro .enter{padding:9px 16px;min-height:40px}
+}
+@media (max-width:700px) and (max-height:560px){
+  #lampIntro .scene{width:min(118px,34vw)}
+  #lampIntro .ttl-name{font-size:.98rem}
+  #lampIntro .card h1{font-size:.95rem;min-height:3.3em}
+  #lampIntro .card p{font-size:.78rem;min-height:5.0em}
+}
+@media (min-width:701px) and (max-height:680px){
+  #lampIntro{padding-top:56px;padding-bottom:16px}
+  #lampIntro .ttl{top:12px}
+  #lampIntro .scene{width:min(300px,27vw)}
+}
