@@ -65,12 +65,11 @@ html.intro-on body{overflow:hidden}
 #lampIntro .scene{margin-bottom:34px}
 #lampIntro .scene{margin-bottom:0}
 #lampIntro .ar{fill:none;stroke:var(--lc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transform-box:fill-box}
-#lampIntro .arrows{transition:opacity .25s}
-#lampIntro.used .arrows{opacity:0}
+#lampIntro .arrows{opacity:1}
 @keyframes arrowPulse{0%,100%{opacity:.25;transform:translateY(-2px)}50%{opacity:1;transform:translateY(4px)}}
-#lampIntro:not(.used) .ar{animation:arrowPulse 1.5s ease-in-out infinite}
-#lampIntro:not(.used) .a2{animation-delay:.18s}
-#lampIntro:not(.used) .a3{animation-delay:.36s}
+#lampIntro .ar{animation:arrowPulse 1.5s ease-in-out infinite}
+#lampIntro .a2{animation-delay:.18s}
+#lampIntro .a3{animation-delay:.36s}
 @media (prefers-reduced-motion:reduce){#lampIntro .ar{animation:none!important;opacity:.8}}
 
 /* Draggable cord: real drag on touch and mouse, plain tap still works. */
