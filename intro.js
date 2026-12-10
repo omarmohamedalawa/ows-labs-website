@@ -1,20 +1,57 @@
-/* Desk-lamp intro. Once per session, home page only. Skippable. Not shown with reduced motion. */
+/* Desk-lamp intro. Once per session, home page only. Skippable. Not shown with reduced motion.
+   The cord is draggable (pointer events, touch and mouse) and still works as a plain tap.
+   Each pull changes the light colour and moves the card to the next message. */
 (function () {
   var root = document.documentElement, el = document.getElementById("lampIntro");
   if (!el) return;
   var AR = root.lang === "ar" || (function () { try { return (new URLSearchParams(location.search).get("lang") || localStorage.getItem("ows-lang")) === "ar"; } catch (e) { return false; } })();
   var T = AR
-    ? { sub: "برمجيات للأعمال", tag: "مساحتك", h: "برمجيات تساعد الأعمال على أن تبدأ وتعمل وتنمو.", p: "OWS Intelligence: الذكاء الاصطناعي والأتمتة وتشغيل الأعمال اليومية في مكان واحد.", enter: "ادخل الموقع", skip: "تخطي", label: "اسحب الخيط لتشغيل الضوء وتغيير لونه" }
-    : { sub: "Business software", tag: "Your space", h: "Software that helps businesses start, run and grow.", p: "OWS Intelligence: AI, automation and daily operations in one place.", enter: "Enter the site", skip: "Skip", label: "Pull the cord to switch the light on and change its color" };
+    ? {
+        sub: "برمجيات للأعمال", enter: "ادخل الموقع", skip: "تخطي",
+        label: "اسحب الخيط لأسفل أو اضغط عليه لتشغيل الضوء وتغيير الرسالة",
+        slides: [
+          { tag: "المشكلة", h: "نبدأ بالمشكلة، لا بالبرمجيات.", p: "كل عمل متنامٍ يفقد طلبات وعملاء ووقتًا بين خمس أدوات منفصلة. نحدد أين يحدث ذلك، ثم نحلّه في مكان واحد." },
+          { tag: "الذكاء الاصطناعي", h: "ذكاء اصطناعي يعمل على بياناتك الحقيقية.", p: "بيانات المنتجات والطلبات والعملاء في مساحة عمل واحدة مترابطة، فتعمل أدوات الذكاء الاصطناعي على عملك الحقيقي لا على التخمين." },
+          { tag: "الأتمتة", h: "العمل المتكرر يمشي لوحده.", p: "تحديثات الطلبات وتنبيهات نقص المخزون والتذكيرات والتقارير الدورية تعمل بقواعد تحددها أنت، والقرار يبقى بيدك." },
+          { tag: "العمل نفسه", h: "نحن نبني البرمجيات التي تدير العمل.", p: "تبني OWS Solutions برمجيات أعمال ذكية لرواد الأعمال والشركات المتنامية في الشرق الأوسط وشمال أفريقيا." }
+        ]
+      }
+    : {
+        sub: "Business software", enter: "Enter the site", skip: "Skip",
+        label: "Drag the cord down or tap it to switch the light on and move to the next message",
+        slides: [
+          { tag: "The problem", h: "We start with the problem, not the software.", p: "Growing businesses lose orders, customers and time between five separate tools. We find where it happens, then fix it in one place." },
+          { tag: "AI", h: "AI that works from your real data.", p: "Product, order and customer data live in one connected workspace, so AI tools work from your actual business and not from guesses." },
+          { tag: "Automation", h: "The routine work runs itself.", p: "Order updates, low-stock alerts, follow-up reminders and scheduled reports run on rules you set, and you stay in control." },
+          { tag: "The business", h: "We build the software that runs the business.", p: "OWS Solutions builds intelligent business software for entrepreneurs and growing companies in the Middle East and North Africa." }
+        ]
+      };
   var q = function (s) { return el.querySelector(s); };
-  q(".tag").textContent = T.tag; q(".ttl-sub em").textContent = T.sub; q(".card h1").textContent = T.h;
-  q(".card p").textContent = T.p; q(".enter").textContent = T.enter; q(".skip").textContent = T.skip;
+  q(".ttl-sub em").textContent = T.sub; q(".enter").textContent = T.enter; q(".skip").textContent = T.skip;
   q(".pull-btn").setAttribute("aria-label", T.label);
   el.setAttribute("dir", AR ? "rtl" : "ltr");
-  var hues = ["#ffc94d", "#2dd4bf", "#6f86ff", "#e6f0ff"], step = -1, finished = false, app = document.getElementById("app");
+
+  var hues = ["#ffc94d", "#2dd4bf", "#6f86ff", "#e6f0ff"];
+  var step = -1, finished = false, app = document.getElementById("app");
+  var slideEl = q(".slide"), tagEl = q(".tag"), hEl = q(".card h1"), pEl = q(".card p");
+  var idx = 0, swapTimer = null, autoTimer = null;
+  var reduce = function () { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+
+  function render(i) { var s = T.slides[i]; tagEl.textContent = s.tag; hEl.textContent = s.h; pEl.textContent = s.p; }
+  function show(i) {
+    if (i === idx) return;
+    idx = i;
+    if (reduce()) { render(i); return; }
+    clearTimeout(swapTimer);
+    slideEl.classList.add("swap");
+    swapTimer = setTimeout(function () { render(i); slideEl.classList.remove("swap"); }, 220);
+  }
+  render(0);
+
   if (app) app.setAttribute("aria-hidden", "true");
   function close() {
     if (finished) return; finished = true;
+    clearTimeout(autoTimer);
     try { sessionStorage.setItem("ows-intro-seen", "1"); } catch (e) {}
     el.classList.add("done"); root.classList.remove("intro-on");
     if (app) app.removeAttribute("aria-hidden");
@@ -25,14 +62,63 @@
     if (finished) return;
     step++; el.classList.add("used");
     var cord = q(".cord-g"); cord.classList.add("pulled"); setTimeout(function () { cord.classList.remove("pulled"); }, 180);
-    if (step < hues.length) { el.style.setProperty("--lc", hues[step]); el.classList.add("on"); }
-    else { el.classList.remove("on"); step = -1; }
+    if (step < hues.length) {
+      el.style.setProperty("--lc", hues[step]);
+      el.classList.add("on");
+      show(step);
+      if (step === hues.length - 1) { clearTimeout(autoTimer); autoTimer = setTimeout(close, 2600); }
+    } else {
+      close();
+    }
     if (el.classList.contains("on")) q(".enter").removeAttribute("tabindex"); else q(".enter").setAttribute("tabindex", "-1");
   }
+
+  /* Drag anywhere on the intro: the cord follows the finger and one threshold advances a card.
+     The cord itself is still directly grabbable, and a plain tap (anywhere but the buttons) works too. */
+  var btn = q(".pull-btn"), cordG = q(".cord-g");
+  var dragging = false, startY = 0, dy = 0, moved = false, swallow = false, swallowTimer = null;
+  var THRESHOLD = 18, MAXPULL = 44;
+  function setCord(v) { cordG.style.transform = v ? "translateY(" + v + "px)" : ""; }
+  function ignore(e) {
+    var t = e.target;
+    if (!t || !t.closest) return false;
+    var b = t.closest("button");
+    return !!b && !b.classList.contains("pull-btn");
+  }
+  el.addEventListener("pointerdown", function (e) {
+    if (finished || ignore(e)) return;
+    dragging = true; moved = false; startY = e.clientY; dy = 0;
+    cordG.classList.add("dragging"); el.classList.add("dragging");
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    dy = Math.max(0, Math.min(MAXPULL, e.clientY - startY));
+    if (dy > 3) moved = true;
+    setCord(dy);
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    cordG.classList.remove("dragging"); el.classList.remove("dragging");
+    var fired = dy >= THRESHOLD || !moved;
+    setCord(0);
+    swallow = true; clearTimeout(swallowTimer);
+    swallowTimer = setTimeout(function () { swallow = false; }, 500);
+    if (fired) pull();
+  }
+  el.addEventListener("pointerup", endDrag);
+  el.addEventListener("pointercancel", function () {
+    if (!dragging) return;
+    dragging = false; cordG.classList.remove("dragging"); el.classList.remove("dragging"); setCord(0);
+    swallow = true; clearTimeout(swallowTimer);
+    swallowTimer = setTimeout(function () { swallow = false; }, 500);
+  });
+  btn.addEventListener("click", function () { if (swallow) { swallow = false; return; } pull(); });
+
   q(".enter").setAttribute("tabindex", "-1");
-  q(".pull-btn").addEventListener("click", pull);
   q(".enter").addEventListener("click", close);
   q(".skip").addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-  q(".pull-btn").focus({ preventScroll: true });
+  el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true });
 })();
