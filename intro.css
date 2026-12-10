@@ -99,3 +99,49 @@ html.intro-on body{overflow:hidden}
   #lampIntro{padding-top:6px;gap:2px}
 }
 #lampIntro:focus{outline:none}
+
+/* The site's own theme and language controls, mirrored on the intro. */
+
+/* Light theme: the intro follows the site instead of staying black. */
+#lampIntro.light{background:#eef2f9;color:#0d1424}
+#lampIntro.light .ttl-sub em{color:#5b687f}
+#lampIntro.light .ttl-sub span{background:#c3cde0}
+#lampIntro.light .card{background:#fff;border-color:#dbe2ee;box-shadow:0 0 60px -18px var(--lc)}
+#lampIntro.light .card p{color:#3c465c}
+#lampIntro.light .skip{background:#fff;color:#0d1424;border-color:#b9c4d8}
+#lampIntro.light .skip:hover{background:#eef2f9}
+#lampIntro.light .amb{background:radial-gradient(circle at 28% 48%,color-mix(in srgb,var(--lc) 26%,transparent),transparent 60%)}
+#lampIntro.light .joint{fill:#fff;stroke:#b9c4d8}
+/* Tighter composition: title, lamp and card read as one screen. */
+#lampIntro{gap:clamp(4px,1.6vw,20px)}
+@media (min-width:701px){
+  #lampIntro{padding-top:104px}
+  #lampIntro .ttl{top:clamp(14px,4.5vh,40px)}
+}
+@media (max-width:700px){
+  #lampIntro{justify-content:center;gap:2px;padding:8px 14px 64px}
+  #lampIntro .scene{width:min(132px,34vw)}
+  #lampIntro .ttl{margin-top:0}
+}
+
+/* Theme and language controls sit at the bottom, opposite Skip, in the same pill style. */
+#lampIntro .intro-controls{position:fixed;bottom:18px;inset-inline-start:18px;display:flex;align-items:center;gap:10px;z-index:4}
+#lampIntro .intro-controls .theme-toggle,
+#lampIntro .intro-controls .lang-toggle{
+  background:#070b16;color:#e8ecf4;border:1px solid #5b6a8c;border-radius:999px;
+  min-height:44px;height:44px;padding:0 18px;font-family:inherit;font-size:.95rem;font-weight:400;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;cursor:pointer;white-space:nowrap;
+}
+#lampIntro .intro-controls .theme-toggle{width:auto;min-width:52px;padding:0 16px;font-size:1.05rem}
+#lampIntro .intro-controls .theme-toggle:hover,
+#lampIntro .intro-controls .lang-toggle:hover{background:#19234a}
+#lampIntro .intro-controls .theme-toggle:focus-visible,
+#lampIntro .intro-controls .lang-toggle:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
+#lampIntro.light .intro-controls .theme-toggle,
+#lampIntro.light .intro-controls .lang-toggle{background:#fff;color:#0d1424;border-color:#b9c4d8}
+#lampIntro.light .intro-controls .theme-toggle:hover,
+#lampIntro.light .intro-controls .lang-toggle:hover{background:#eef2f9}
+@media (max-width:400px){
+  #lampIntro .intro-controls{gap:8px;inset-inline-start:12px;bottom:14px}
+  #lampIntro .skip{bottom:14px;inset-inline-end:12px}
+}
