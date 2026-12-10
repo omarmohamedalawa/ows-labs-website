@@ -1,0 +1,69 @@
+/* Desk-lamp intro. Always dark (a lamp needs a dark room). Text #e8ecf4 on #0a0f1c / #121a2d. */
+#lampIntro{--lc:#ffc94d;display:none;position:fixed;inset:0;z-index:1000;background:#070b16;color:#e8ecf4;align-items:center;justify-content:center;gap:clamp(8px,4vw,56px);padding:24px;overflow:auto;font-family:var(--font-en);transition:opacity .6s ease,visibility 0s linear .6s}
+html[dir="rtl"] #lampIntro,#lampIntro[dir="rtl"]{font-family:var(--font-ar)}
+html.intro-on #lampIntro{display:flex}
+html.intro-on body{overflow:hidden}
+#lampIntro.done{opacity:0;visibility:hidden;pointer-events:none}
+#lampIntro .scene{position:relative;flex:0 0 auto;width:min(360px,80vw)}
+#lampIntro svg{display:block;width:100%;height:auto;overflow:visible}
+
+#lampIntro .arm{stroke:#141922;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#lampIntro .joint{fill:#10151d;stroke:#2c3648;stroke-width:2}
+#lampIntro .rim{fill:none;stroke:var(--lc);stroke-width:3;opacity:.55;transition:opacity .4s,stroke .45s}
+#lampIntro.on .rim{opacity:1}
+#lampIntro .rimglow{opacity:0;transition:opacity .45s}
+#lampIntro.on .rimglow{opacity:1}
+#lampIntro .cone,#lampIntro .pool{opacity:0;transition:opacity .45s ease}
+#lampIntro.on .cone{opacity:1}
+#lampIntro.on .pool{opacity:1}
+#lampIntro .lc-stop{stop-color:var(--lc);transition:stop-color .45s ease}
+#lampIntro .cord-g{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#lampIntro .cord-g.pulled{transform:translateY(16px)}
+#lampIntro .cord{stroke:var(--lc);stroke-width:2.5;opacity:.7;transition:stroke .45s}
+#lampIntro .dot{fill:var(--lc);transition:fill .45s}
+#lampIntro .knob{fill:#070b16;stroke:var(--lc);stroke-width:2.5;transition:stroke .45s}
+#lampIntro .pull-btn{position:absolute;width:56px;height:56px;border-radius:50%;background:transparent;border:0;cursor:pointer;touch-action:manipulation;left:calc(196/260*100% - 28px);top:calc(210/380*100% - 28px)}
+#lampIntro .pull-btn:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
+#lampIntro .card{flex:0 1 380px;background:#0f1626;border:1px solid #26304a;border-radius:16px;padding:26px 26px 24px;opacity:0;transform:translateY(10px);visibility:hidden;transition:opacity .5s ease .15s,transform .5s ease .15s,visibility 0s linear .65s;box-shadow:0 0 60px -10px var(--lc)}
+#lampIntro.on .card{opacity:1;transform:none;visibility:visible;transition-delay:.1s,.1s,0s}
+#lampIntro .tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lc);margin-bottom:10px;transition:color .45s}
+#lampIntro .card h1{font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.25;color:var(--lc);margin-bottom:12px;transition:color .45s}
+#lampIntro .card p{color:#c3ccdf;font-size:1rem;margin-bottom:20px}
+#lampIntro .enter{display:inline-block;background:var(--lc);color:#0a0f1c;border:0;border-radius:10px;padding:12px 22px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;transition:background .45s}
+#lampIntro .enter:focus-visible,#lampIntro .skip:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
+#lampIntro .skip{position:fixed;bottom:18px;inset-inline-end:18px;background:transparent;color:#e8ecf4;border:1px solid #5b6a8c;border-radius:999px;padding:10px 18px;font:inherit;font-size:.95rem;cursor:pointer;min-height:44px}
+#lampIntro .skip:hover{background:#19234a}
+@media (max-width:700px){
+  #lampIntro{flex-direction:column;justify-content:flex-start;padding:12px 18px 80px}
+  #lampIntro .scene{width:min(230px,56vw)}
+  #lampIntro .card{flex:0 0 auto;width:100%;max-width:420px;padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  #lampIntro,#lampIntro *{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+}
+
+#lampIntro .amb{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 28% 48%,color-mix(in srgb,var(--lc) 16%,transparent),transparent 55%)}
+#lampIntro.on .amb{opacity:1}
+#lampIntro .ttl{position:absolute;top:clamp(20px,7vh,64px);left:0;right:0;text-align:center;pointer-events:none}
+#lampIntro .ttl-name{font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:600;letter-spacing:.02em;color:var(--lc);opacity:.6;transition:opacity .5s,color .45s}
+#lampIntro.on .ttl-name{opacity:1}
+#lampIntro .ttl-sub{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+#lampIntro .ttl-sub span{width:clamp(30px,8vw,90px);height:1px;background:#3a4560}
+#lampIntro .ttl-sub em{font-style:normal;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#aab4cb}
+#lampIntro .scene,#lampIntro .card{position:relative;z-index:1}
+#lampIntro .card::before{content:"";position:absolute;top:-1px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--lc),transparent);border-radius:2px;transition:background .45s}
+#lampIntro .tag::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lc);margin-inline-start:10px;vertical-align:middle;transition:background .45s}
+@media (min-width:701px){#lampIntro{padding-top:130px}#lampIntro .scene{width:min(330px,34vw)}}
+@media (max-width:700px){#lampIntro .ttl{position:static;margin-top:10px}#lampIntro{padding-top:12px}}
+#lampIntro .skip{z-index:3;background:#070b16}
+@media (max-width:700px){#lampIntro .scene{width:min(190px,48vw)}#lampIntro{padding-bottom:84px}}
+#lampIntro .scene{margin-bottom:34px}
+#lampIntro .scene{margin-bottom:0}
+#lampIntro .ar{fill:none;stroke:var(--lc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transform-box:fill-box}
+#lampIntro .arrows{transition:opacity .25s}
+#lampIntro.used .arrows{opacity:0}
+@keyframes arrowPulse{0%,100%{opacity:.25;transform:translateY(-2px)}50%{opacity:1;transform:translateY(4px)}}
+#lampIntro:not(.used) .ar{animation:arrowPulse 1.5s ease-in-out infinite}
+#lampIntro:not(.used) .a2{animation-delay:.18s}
+#lampIntro:not(.used) .a3{animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){#lampIntro .ar{animation:none!important;opacity:.8}}
