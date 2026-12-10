@@ -233,7 +233,7 @@
     if (root.getAttribute("data-theme") !== want) {
       if (!siteClick("themeToggle")) {
         root.setAttribute("data-theme", want);
-        try { localStorage.setItem("ows-theme", want); } catch (e) {}
+        try { localStorage.setItem("ows-theme", want); localStorage.setItem("ows-theme-set", "1"); } catch (e) {}
       }
     }
     paintTheme();
