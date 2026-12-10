@@ -193,8 +193,6 @@ html.intro-on body{overflow:hidden}
 /* The close-up is a scale on the artwork, not a bigger box. */
 #lampIntro:not(.used) .scene svg{transition:transform .65s cubic-bezier(.2,.9,.2,1)}
 /* The close-up sits high in the frame, just under the header. */
-#lampIntro:not(.used) .ttl{margin-bottom:18px}
-@media (max-width:700px){#lampIntro:not(.used){justify-content:flex-start;padding-top:14px}}
 @media (min-width:701px){#lampIntro:not(.used) .scene{width:min(330px,30vw)}}
 
 /* Each pull opens one more part of the card instead of all of it at once. */
