@@ -47,8 +47,9 @@
     });
     return s + "</div>";
   }
+  /* One list treatment across the whole site. */
   function tickList(items) {
-    return '<ul class="tick-list">' + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    return '<ul class="bullet-list">' + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   }
 
   var renderers = {
@@ -81,7 +82,7 @@
           '<div class="grid grid-2">' +
             p.paths.map(function (c, i) {
               return '<div class="card"><h3>' + esc(c.name) + "</h3><p>" + esc(c.text) + "</p>" +
-                '<div style="margin-top:18px">' + ctaButton(c.cta, i === 0 ? "start" : "grow", "btn-primary") + "</div></div>";
+                '<div class="card-cta">' + ctaButton(c.cta, i === 0 ? "start" : "grow", "btn-primary") + "</div></div>";
             }).join("") +
           "</div>" +
         "</div></section>" +
@@ -89,12 +90,12 @@
           '<div class="section-head"><h2>' + esc(p.aiTitle) + "</h2>" +
           '<p class="lead">' + esc(p.aiLead) + "</p></div>" +
           gridCards(p.aiCards, 3, false) +
-          (p.aiNote ? '<div class="note-box" style="margin-top:28px">' + esc(p.aiNote) + "</div>" : "") +
+          (p.aiNote ? '<div class="note-box block-cta">' + esc(p.aiNote) + "</div>" : "") +
         "</div></section>" +
         '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.startTitle) + "</h2></div>" +
           stepCards(p.startSteps) +
-          '<div class="note-box" style="margin-top:28px">' + esc(p.startNote) + "</div>" +
+          '<div class="note-box block-cta">' + esc(p.startNote) + "</div>" +
         "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.growTitle) + "</h2></div>" +
@@ -116,7 +117,7 @@
         '<section class="section"><div class="wrap"><div class="grid grid-2">' +
           p.journeys.map(function (j) {
             return '<div class="card"><h3>' + esc(j.name) + "</h3><p>" + esc(j.text) + "</p>" +
-              '<div style="margin-top:18px">' + ctaButton(j.cta, j.route, "btn-primary") + "</div></div>";
+              '<div class="card-cta">' + ctaButton(j.cta, j.route, "btn-primary") + "</div></div>";
           }).join("") +
         "</div></div></section>" +
         '<section class="section"><div class="wrap">' + gridCards(p.features, 3, true) + "</div></section>" +
@@ -131,22 +132,22 @@
       /* Bullets over prose: each block is a heading, a few short points and a link to the page
          that covers it in full. */
       function block(b) {
-        return '<div class="info-block"><div class="info-text"><h3>' + esc(b.title) + "</h3>" +
-          '<ul class="bullet-list">' + b.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
-          '<a class="info-link" href="#/' + b.route + '">' + esc(b.link) + " &rsaquo;</a></div>";
+        return '<div class="card"><h3>' + esc(b.title) + "</h3>" +
+          '<ul class="bullet-list">' + b.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+          '<div class="card-cta">' + ctaButton(b.link, b.route, "btn-ghost") + "</div></div>";
       }
-      return pageHero(p) + '<section class="section info-hub"><div class="wrap">' +
-        p.sections.map(block).join("") + "</div></section>";
+      return pageHero(p) + '<section class="section"><div class="wrap">' +
+        '<div class="grid grid-2">' + p.sections.map(block).join("") + "</div></div></section>";
     },
 
     modules: function (p) {
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
-          '<div class="module-list">' + p.items.map(function (m) {
-            return '<a class="module-row" href="#/' + m.route + '"><span class="module-name">' + esc(m.name) + "</span>" +
-              '<span class="module-one">' + esc(m.one) + "</span></a>";
+          '<div class="grid grid-3">' + p.items.map(function (m) {
+            return '<div class="card"><h3>' + esc(m.name) + "</h3><p>" + esc(m.one) + "</p>" +
+              '<div class="card-cta">' + ctaButton(p.openLabel || m.name, m.route, "btn-ghost") + "</div></div>";
           }).join("") + "</div>" +
-          '<div class="note-box" style="margin-top:24px">' + esc(p.note) + ' <a href="#/' + p.noteRoute + '" style="text-decoration:underline">' + esc(p.noteLink) + "</a></div>" +
+          '<div class="note-box block-cta">' + esc(p.note) + ' <a href="#/' + p.noteRoute + '" style="text-decoration:underline">' + esc(p.noteLink) + "</a></div>" +
         "</div></section>";
     },
 
@@ -156,9 +157,9 @@
           '<div class="grid grid-2">' + p.sections.map(function (b) {
             return '<div class="card"><h3>' + esc(b.title) + "</h3>" +
               '<ul class="bullet-list">' + b.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-              '<div style="margin-top:18px">' + ctaButton(b.link, b.route, "btn-primary") + "</div></div>";
+              '<div class="card-cta">' + ctaButton(b.link, b.route, "btn-primary") + "</div></div>";
           }).join("") + "</div>" +
-          '<div class="note-box" style="margin-top:24px">' + esc(p.note) + "</div>" +
+          '<div class="note-box block-cta">' + esc(p.note) + "</div>" +
         "</div></section>";
     },
 
@@ -166,15 +167,15 @@
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.doTitle) + "</h2></div>" +
-          tickList(p.doPoints) +
+          '<div class="card">' + tickList(p.doPoints) + "</div>" +
         "</div></section>" +
-        '<section class="section band-dark"><div class="wrap">' +
+        '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.controlsTitle) + "</h2>" +
           '<p class="lead">' + esc(p.controlsLead) + "</p></div>" +
-          '<div class="grid grid-2">' +
-            p.controls.map(function (c) { return '<div class="card" style="background:var(--dark-2);border-color:var(--dark-line)"><p style="color:var(--on-dark)">' + esc(c) + "</p></div>"; }).join("") +
+          '<div class="grid grid-3">' +
+            p.controls.map(function (c) { return '<div class="card"><p>' + esc(c) + "</p></div>"; }).join("") +
           "</div>" +
-          '<div style="margin-top:36px">' + ctaButton(p.cta, "contact", "btn-light") + "</div>" +
+          '<div class="block-cta">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
         "</div></section>";
     },
 
@@ -182,7 +183,7 @@
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.listTitle) + "</h2></div>" +
-          tickList(p.list) +
+          '<div class="card">' + tickList(p.list) + "</div>" +
         "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.engineTitle) + "</h2>" +
@@ -195,7 +196,7 @@
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.listTitle) + "</h2></div>" +
-          tickList(p.list) +
+          '<div class="card">' + tickList(p.list) + "</div>" +
         "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.moreTitle) + "</h2>" +
@@ -208,7 +209,7 @@
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.listTitle) + "</h2></div>" +
-          tickList(p.list) +
+          '<div class="card">' + tickList(p.list) + "</div>" +
         "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.actionTitle) + "</h2>" +
@@ -226,12 +227,12 @@
               return '<div class="card"><h3>' + esc(c) + '</h3><span class="chip">' + esc(p.statusLabel) + "</span></div>";
             }).join("") +
           "</div>" +
-          '<div class="note-box">' + esc(p.note) + "</div>" +
+          '<div class="note-box block-cta">' + esc(p.note) + "</div>" +
         "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.principlesTitle) + "</h2></div>" +
           tickList(p.principles) +
-          '<div style="margin-top:32px">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
+          '<div class="block-cta">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
         "</div></section>";
     },
 
@@ -239,7 +240,7 @@
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
           gridCards(p.cards, 2, false) +
-          '<div style="margin-top:36px">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
+          '<div class="block-cta">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
         "</div></section>";
     },
 
@@ -250,11 +251,9 @@
           '<div class="section-head"><h2>' + esc(p.approachTitle) + "</h2></div>" +
           gridCards(p.principles, 3, false) +
         "</div></section>" +
-        '<section class="section band-dark"><div class="wrap"><div class="grid grid-2">' +
-          '<div><div class="section-head"><h2>' + esc(p.visionTitle) + "</h2>" +
-          '<p class="body-text">' + esc(p.vision) + "</p></div></div>" +
-          '<div><div class="section-head"><h2>' + esc(p.missionTitle) + "</h2>" +
-          '<p class="body-text">' + esc(p.mission) + "</p></div></div>" +
+        '<section class="section alt"><div class="wrap"><div class="grid grid-2">' +
+          '<div class="card"><h3>' + esc(p.visionTitle) + "</h3><p>" + esc(p.vision) + "</p></div>" +
+          '<div class="card"><h3>' + esc(p.missionTitle) + "</h3><p>" + esc(p.mission) + "</p></div>" +
         "</div></div></section>" +
         (p.closing ? '<section class="section"><div class="wrap"><div class="section-head"><h2>' + esc(p.closing) + "</h2></div></div></section>" : "");
     },
@@ -270,14 +269,14 @@
                 tickList(pl.points) + "</div>";
             }).join("") +
           "</div>" +
-          (p.todayNow ? '<div class="grid grid-2" style="margin-top:32px">' +
+          (p.todayNow ? '<div class="grid grid-2 block-cta">' +
             '<div class="card"><h3>' + esc(p.todayTitle) + '</h3><ul class="bullet-list">' +
               p.todayNow.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
             '<div class="card"><h3>' + esc(p.todaySetupTitle) + '</h3><ul class="bullet-list">' +
               p.todaySetup.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-              '<div style="margin-top:14px">' + ctaButton(p.todayCta, "contact", "btn-ghost") + "</div></div>" +
+              '<div class="card-cta">' + ctaButton(p.todayCta, "contact", "btn-ghost") + "</div></div>" +
             "</div>" : "") +
-          '<div class="hero-ctas" style="justify-content:center;margin-top:40px">' +
+          '<div class="hero-ctas block-cta is-center">' +
             ctaButton(p.ctaPrimary, "contact", "btn-primary") + ctaButton(p.ctaSecondary, "contact", "btn-ghost") +
           "</div>" +
           '<p class="pricing-note">' + esc(p.note) + "</p>" +
@@ -292,7 +291,7 @@
       }
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
-          '<form class="form-card" id="contactForm" novalidate>' +
+          '<form class="card form-card" id="contactForm" novalidate>' +
             '<div class="form-grid">' +
               field("name", f.name, "text") +
               field("business", f.business, "text") +
@@ -306,7 +305,7 @@
               '<div class="full"><label for="f-message">' + esc(f.message) + "</label>" +
                 '<textarea id="f-message" name="message" required></textarea></div>' +
             "</div>" +
-            '<div style="margin-top:22px"><button class="btn btn-primary" type="submit">' + esc(p.submit) + "</button></div>" +
+            '<div class="card-cta"><button class="btn btn-primary" type="submit">' + esc(p.submit) + "</button></div>" +
             '<div class="form-success" id="formSuccess">' + esc(p.success) + "</div>" +
           "</form>" +
         "</div></section>";
@@ -322,8 +321,8 @@
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.outsideTitle) + "</h2></div>" +
           tickList(p.outsidePoints) +
-          '<div class="note-box" style="margin-top:28px">' + esc(p.note) + "</div>" +
-          '<div style="margin-top:32px">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
+          '<div class="note-box block-cta">' + esc(p.note) + "</div>" +
+          '<div class="block-cta">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
         "</div></section>";
     },
 
@@ -340,7 +339,7 @@
               return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3></div>";
             }).join("") +
           "</div>" +
-          '<div style="margin-top:32px">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
+          '<div class="block-cta">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
         "</div></section>";
     },
 
@@ -352,7 +351,7 @@
       return pageHero(p) +
         '<section class="section"><div class="wrap doc-body">' +
         p.sections.map(function (s) {
-          return '<div class="doc-sec"><h3>' + esc(s.title) + "</h3>" +
+          return '<div class="doc-sec card"><h3>' + esc(s.title) + "</h3>" +
             (s.body ? "<p>" + esc(s.body) + "</p>" : "") +
             (s.points ? tickList(s.points) : "") + "</div>";
         }).join("") +
