@@ -284,7 +284,8 @@ html[dir="rtl"] .cta-band h2 { letter-spacing: 0; }
 /* Footer */
 .site-footer { background: var(--footer-bg); color: var(--footer-text); border-top: 1px solid var(--footer-line); }
 .footer-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  /* Exactly three link columns, so the row never ends in empty tracks and a ragged gap. */
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px; padding: 64px 0 40px;
 }
 .footer-col-stack { display: flex; flex-direction: column; gap: 32px; }
