@@ -3,7 +3,8 @@
   --ink: #0d1117;
   --ink-2: #1c2430;
   --muted: #5b6472;
-  --line: #e5e8ec;
+  --line: #d9dee6;
+  --line-strong: #8a919d;
   --bg: #ffffff;
   --bg-alt: #f7f8fa;
   --accent: #2b4ff2;
@@ -17,13 +18,14 @@
   --surface: #ffffff;
   --header-bg: rgba(255,255,255,.92);
   --accent-text: #2b4ff2;
-  --card-hover: #cfd5dd;
+  --card-hover: #b7bfca;
   --ok-bg: #f0faf3; --ok-line: #b7e4c7; --ok-text: #1b7a43;
   --footer-bg: #f7f8fa; --footer-text: #5b6472; --footer-heading: #0d1117; --footer-line: #e5e8ec;
   --shadow: rgba(13,17,23,.07);
+  --card-shadow: 0 1px 2px rgba(13,17,23,.05);
   --radius: 14px;
   --wrap: 1120px;
-  --brand: #7a5c05;
+  --brand: #6b5004;
   --font-en: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
 }
@@ -34,6 +36,7 @@ html[data-theme="dark"] {
   --ink-2: #d2d9e6;
   --muted: #a3aec4;
   --line: #26304a;
+  --line-strong: #3a4768;
   --bg: #070b16;
   --bg-alt: #0c1220;
   --surface: #0f1626;
@@ -49,6 +52,7 @@ html[data-theme="dark"] {
   --ok-bg: #0f2a1b; --ok-line: #1f5a38; --ok-text: #6fe0a2;
   --footer-bg: #060a14; --footer-text: #9aa5bc; --footer-heading: #ffffff; --footer-line: #26304a;
   --shadow: rgba(0,0,0,.45);
+  --card-shadow: none;
 }
 /* Focus rings belong to keyboard users only. The wordmark is never outlined when focus lands
    on it by script, and a real Tab press still shows a ring. */
@@ -101,7 +105,7 @@ img { max-width: 100%; }
 .main-nav a.active { color: var(--ink); font-weight: 600; }
 .header-actions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .lang-toggle {
-  border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--surface); border-radius: 8px;
   font-size: 13px; font-weight: 600; padding: 7px 12px; cursor: pointer;
   color: var(--ink-2); font-family: inherit;
 }
@@ -123,7 +127,7 @@ img { max-width: 100%; }
 .btn-primary:hover { background: var(--accent-dark); box-shadow: 0 8px 20px rgba(43,79,242,.3); }
 html[data-theme="dark"] .btn-primary { color: #0b1120; box-shadow: 0 6px 16px rgba(255,201,77,.18); }
 html[data-theme="dark"] .btn-primary:hover { color: #0b1120; box-shadow: 0 8px 20px rgba(255,201,77,.26); }
-.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.btn-ghost { border-color: var(--line-strong); color: var(--ink); background: var(--surface); }
 .btn-ghost:hover { background: var(--bg-alt); }
 .btn-nav { padding: 9px 16px; font-size: 14px; }
 .btn-light { background: #fff; color: var(--dark); }
@@ -190,7 +194,7 @@ html[dir="rtl"] .section-head h2 { letter-spacing: 0; }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 .card {
   border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 26px; background: var(--surface);
+  padding: 26px; background: var(--surface); box-shadow: var(--card-shadow);
   transition: border-color .15s, box-shadow .15s, transform .15s;
 }
 .card:hover { border-color: var(--card-hover); box-shadow: 0 10px 28px var(--shadow); transform: translateY(-3px); }
@@ -235,6 +239,7 @@ html[dir="rtl"] .section-head h2 { letter-spacing: 0; }
 .price-card ul { flex: 1; }
 
 .price-card.featured { border-color: var(--accent); box-shadow: 0 8px 30px var(--shadow); }
+html[data-theme="light"] .price-card.featured { border-width: 2px; }
 .pricing-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 28px; }
 
 /* Contact form */
@@ -243,7 +248,7 @@ html[dir="rtl"] .section-head h2 { letter-spacing: 0; }
 .form-grid .full { grid-column: 1 / -1; }
 label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: var(--ink-2); }
 input, select, textarea {
-  width: 100%; border: 1px solid var(--line); border-radius: 10px;
+  width: 100%; border: 1px solid var(--line-strong); border-radius: 10px;
   padding: 11px 14px; font-size: 15px; font-family: inherit;
   background: var(--surface); color: var(--ink);
 }
@@ -337,7 +342,7 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
 
 /* Theme toggle */
 .theme-toggle {
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
   border-radius: 8px; width: 36px; height: 34px; cursor: pointer; font-size: 16px; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center; font-family: inherit;
 }
