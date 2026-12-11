@@ -67,6 +67,7 @@
           (p.heroSupport ? '<p class="lead" style="font-weight:600;color:var(--ink)">' + esc(p.heroSupport) + "</p>" : "") +
           '<p class="lead">' + esc(p.heroLead) + "</p>" +
           '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "platform", "btn-primary") + ctaButton(p.ctaSecondary, "contact", "btn-ghost") + "</div>" +
+          (SITE.saasSignupUrl && SITE.demoNote ? '<p class="cta-note">' + esc(SITE.demoNote[lang]) + "</p>" : "") +
         "</div></section>" +
         '<div class="trust-strip"><div class="wrap"><ul class="grid" style="display:contents">' +
           p.trust.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
@@ -420,7 +421,11 @@
     if (SITE.saasSignupUrl) {
       navCta.textContent = SITE.ctaSignup[lang];
       navCta.href = SITE.saasSignupUrl;
+      navCta.target = "_blank";
+      navCta.rel = "noopener";
     } else {
+      navCta.removeAttribute("target");
+      navCta.removeAttribute("rel");
       navCta.textContent = SITE.ctaNav[lang];
       navCta.href = "#/contact";
     }
