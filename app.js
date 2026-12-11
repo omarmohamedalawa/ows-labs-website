@@ -418,7 +418,10 @@
       var label = (n.short && n.short[lang]) || n[lang];
       return '<a href="#/' + n.id + '"' + (n.id === route ? ' class="active"' : "") + ">" + esc(label) + "</a>";
     }).join("");
+    /* Below 1280 the header button is hidden, so the menu carries the same call to action. */
     if (SITE.saasSignupUrl) {
+      nav.innerHTML += '<a class="nav-cta-mobile" href="' + esc(SITE.saasSignupUrl) + '" target="_blank" rel="noopener">' +
+        esc(SITE.ctaSignup[lang]) + "</a>";
       navCta.textContent = SITE.ctaSignup[lang];
       navCta.href = SITE.saasSignupUrl;
       navCta.target = "_blank";
