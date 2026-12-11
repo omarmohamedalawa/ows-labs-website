@@ -66,7 +66,12 @@
           "<h1>" + esc(p.heroTitle) + "</h1>" +
           (p.heroSupport ? '<p class="lead" style="font-weight:600;color:var(--ink)">' + esc(p.heroSupport) + "</p>" : "") +
           '<p class="lead">' + esc(p.heroLead) + "</p>" +
-          '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "platform", "btn-primary") + ctaButton(p.ctaSecondary, "contact", "btn-ghost") + "</div>" +
+          '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "platform", "btn-primary") + ctaButton(p.ctaSecondary, "contact", "btn-ghost") +
+            (SITE.saasSignupUrl && SITE.ctaDemo
+              ? '<a class="hero-demo" href="' + esc(SITE.saasSignupUrl) + '" target="_blank" rel="noopener">' +
+                esc(SITE.ctaDemo[lang]) + '<span class="hero-demo-arw" aria-hidden="true">\u2197</span></a>'
+              : "") +
+          "</div>" +
           (SITE.saasSignupUrl && SITE.demoNote ? '<p class="cta-note">' + esc(SITE.demoNote[lang]) + "</p>" : "") +
         "</div></section>" +
         '<div class="trust-strip"><div class="wrap"><ul class="grid" style="display:contents">' +
