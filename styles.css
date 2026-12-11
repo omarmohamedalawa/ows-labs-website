@@ -169,6 +169,14 @@ html[dir="rtl"] .hero h1 { letter-spacing: 0; }
 .hero .lead { font-size: 19px; color: var(--ink-2); max-width: 56ch; margin-top: 20px; }
 .hero .body-text { color: var(--muted); max-width: 60ch; margin-top: 12px; }
 .hero-ctas { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.hero-demo {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 12px 4px; font-size: 15px; font-weight: 600;
+  color: var(--accent-text); border-bottom: 2px solid transparent;
+}
+.hero-demo:hover { border-bottom-color: var(--accent-line); }
+.hero-demo-arw { font-size: 15px; line-height: 1; }
+html[dir="rtl"] .hero-demo-arw { transform: scaleX(-1); }
 .cta-note { margin-top: 12px; font-size: 13.5px; color: var(--muted); max-width: 52ch; }
 
 /* Trust strip */
