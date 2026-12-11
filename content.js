@@ -20,10 +20,10 @@ const SITE = {
   // SaaS self-service signup. While empty, the header button keeps pointing to
   // the contact page. After deployment, set this to the SaaS signup URL so
   // visitors can create their own company from the website.
-  saasSignupUrl: "https://ows-intelligence-demo.onrender.com",
+  saasSignupUrl: "https://ows-intelligence-demo.onrender.com/demo/owner",
   demoNote: {
-    en: "“Create your company” opens a live demo with sample data, not a real signup. After a quiet spell it can take about a minute to wake.",
-    ar: "“أنشئ شركتك” فوق بيفتح ديمو حي ببيانات تجريبية، مش تسجيل حقيقي. ولو كان نايم، ممكن ياخد حوالي دقيقة يصحى."
+    en: "“Create your company” opens the live demo as the store owner, with sample data. It is not a real signup, and after a quiet spell it can take about a minute to wake.",
+    ar: "“أنشئ شركتك” فوق بيفتح الديمو الحي كمالك المتجر ببيانات تجريبية، مش تسجيل حقيقي. ولو كان نايم، ممكن ياخد حوالي دقيقة يصحى."
   },
   ctaSignup: { en: "Create your company", ar: "أنشئ شركتك" },
   meta: {
