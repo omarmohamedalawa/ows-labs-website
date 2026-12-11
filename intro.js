@@ -179,6 +179,13 @@
     if (finished) return; finished = true;
     clearTimeout(autoTimer);
     try { sessionStorage.setItem("ows-intro-seen", "1"); } catch (e) {}
+    /* The intro is always shot dark, but it must not leave a light-mode visitor in dark.
+       Both the intro's own theme button and the site toggle write this key, so the
+       stored value is the visitor's latest choice. */
+    try {
+      var want = localStorage.getItem("ows-theme");
+      if (want === "light" || want === "dark") root.setAttribute("data-theme", want);
+    } catch (e) {}
     el.classList.add("done"); root.classList.remove("intro-on");
     if (app) app.removeAttribute("aria-hidden");
     /* Move focus into the page for screen readers, but never onto the wordmark: a link focused
