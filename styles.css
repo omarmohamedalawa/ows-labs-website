@@ -157,6 +157,7 @@ html[dir="rtl"] .hero h1 { letter-spacing: 0; }
 .hero .lead { font-size: 19px; color: var(--ink-2); max-width: 56ch; margin-top: 20px; }
 .hero .body-text { color: var(--muted); max-width: 60ch; margin-top: 12px; }
 .hero-ctas { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.cta-note { margin-top: 12px; font-size: 13.5px; color: var(--muted); max-width: 52ch; }
 
 /* Trust strip */
 .trust-strip { border-block: 1px solid var(--line); background: var(--bg-alt); }
