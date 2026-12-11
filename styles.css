@@ -108,7 +108,9 @@ img { max-width: 100%; }
 }
 .main-nav a:hover { color: var(--ink); background: var(--bg-alt); }
 .main-nav a.active { color: var(--ink); font-weight: 600; }
-/* Desktop "More": the tail of the menu, opened by click, Enter/Space or tap. */
+/* Desktop "More": the tail of the menu, opened by click, Enter/Space or tap.
+   The bar scrolls on narrow widths, so it must not clip the panel on desktop. */
+@media (min-width: 1280px) { .main-nav { overflow: visible; } }
 .nav-more { position: relative; display: flex; }
 .nav-more-btn {
   display: inline-flex; align-items: center; gap: 5px;
