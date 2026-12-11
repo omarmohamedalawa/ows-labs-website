@@ -108,6 +108,24 @@ img { max-width: 100%; }
 }
 .main-nav a:hover { color: var(--ink); background: var(--bg-alt); }
 .main-nav a.active { color: var(--ink); font-weight: 600; }
+/* Desktop "More": the tail of the menu, opened by click, Enter/Space or tap. */
+.nav-more { position: relative; display: flex; }
+.nav-more-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 0; background: none; cursor: pointer; font-family: inherit;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  padding: 8px 10px; border-radius: 8px;
+}
+.nav-more-btn:hover, .nav-more.open .nav-more-btn { color: var(--ink); background: var(--bg-alt); }
+.nav-caret { font-size: 10px; line-height: 1; }
+.nav-more-panel {
+  display: none; position: absolute; top: calc(100% + 10px); inset-inline-end: 0; z-index: 70;
+  min-width: 230px; padding: 8px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 36px var(--shadow);
+}
+.nav-more.open .nav-more-panel { display: block; }
+.nav-more-panel a { display: block; padding: 9px 12px; border-radius: 8px; font-size: 14.5px; }
+.nav-more-panel a.active { font-weight: 600; }
 .header-actions { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .lang-toggle {
   border: 1px solid var(--line-strong); background: var(--surface); border-radius: 8px;
@@ -332,7 +350,7 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
 .page-hero .body-text { color: var(--muted); margin-top: 10px; max-width: 62ch; }
 
 /* Responsive */
-@media (max-width: 1280px) {
+@media (max-width: 1279px) {
   .main-nav {
     display: none; position: absolute; top: 64px; inset-inline: 0;
     background: var(--bg); border-bottom: 1px solid var(--line);
@@ -340,6 +358,13 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
   }
   .main-nav.open { display: flex; }
   .main-nav a { padding: 11px 12px; font-size: 15px; }
+  .nav-more { display: contents; }
+  .nav-more-btn { display: none; }
+  .nav-more-panel {
+    display: block; position: static; min-width: 0; padding: 0;
+    border: 0; border-radius: 0; box-shadow: none; background: none;
+  }
+  .nav-more-panel a { padding: 11px 12px; font-size: 15px; }
   .menu-toggle { display: block; }
   .btn-nav { display: none; }
   .main-nav .nav-cta-mobile {
