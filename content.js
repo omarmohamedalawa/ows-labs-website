@@ -20,7 +20,11 @@ const SITE = {
   // SaaS self-service signup. While empty, the header button keeps pointing to
   // the contact page. After deployment, set this to the SaaS signup URL so
   // visitors can create their own company from the website.
-  saasSignupUrl: "",
+  saasSignupUrl: "https://ows-intelligence-demo.onrender.com",
+  demoNote: {
+    en: "Opens the live demo with sample data. After a quiet spell it can take about a minute to wake.",
+    ar: "يفتح الديمو الحي ببيانات تجريبية. لو كان نايم، ممكن ياخد حوالي دقيقة يصحى."
+  },
   ctaSignup: { en: "Create your company", ar: "أنشئ شركتك" },
   meta: {
     en: { title: "OWS Solutions - Software that helps businesses start, run and grow", desc: "OWS Solutions builds intelligent business software. Its product, OWS Intelligence, is an AI-powered platform to start, run and grow a business in one place." },
