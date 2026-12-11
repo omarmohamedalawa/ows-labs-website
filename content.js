@@ -22,8 +22,8 @@ const SITE = {
   // visitors can create their own company from the website.
   saasSignupUrl: "https://ows-intelligence-demo.onrender.com",
   demoNote: {
-    en: "Opens the live demo with sample data. After a quiet spell it can take about a minute to wake.",
-    ar: "يفتح الديمو الحي ببيانات تجريبية. لو كان نايم، ممكن ياخد حوالي دقيقة يصحى."
+    en: "“Create your company” opens a live demo with sample data, not a real signup. After a quiet spell it can take about a minute to wake.",
+    ar: "“أنشئ شركتك” فوق بيفتح ديمو حي ببيانات تجريبية، مش تسجيل حقيقي. ولو كان نايم، ممكن ياخد حوالي دقيقة يصحى."
   },
   ctaSignup: { en: "Create your company", ar: "أنشئ شركتك" },
   meta: {
