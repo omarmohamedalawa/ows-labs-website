@@ -22,10 +22,11 @@ const SITE = {
   // visitors can create their own company from the website.
   saasSignupUrl: "https://ows-intelligence-demo.onrender.com/demo/owner",
   demoNote: {
-    en: "“Create your company” opens the live demo as the store owner, with sample data. It is not a real signup, and after a quiet spell it can take about a minute to wake.",
-    ar: "“أنشئ شركتك” فوق بيفتح الديمو الحي كمالك المتجر ببيانات تجريبية، مش تسجيل حقيقي. ولو كان نايم، ممكن ياخد حوالي دقيقة يصحى."
+    en: "The demo opens as the store owner with sample data. It is not a real signup, and after a quiet spell it can take about a minute to wake.",
+    ar: "الديمو بيفتح كمالك المتجر ببيانات تجريبية، مش تسجيل حقيقي. ولو كان نايم، ممكن ياخد حوالي دقيقة يصحى."
   },
   ctaSignup: { en: "Create your company", ar: "أنشئ شركتك" },
+  ctaDemo: { en: "Try the live demo", ar: "جرّب الديمو الحي" },
   meta: {
     en: { title: "OWS Solutions - Software that helps businesses start, run and grow", desc: "OWS Solutions builds intelligent business software. Its product, OWS Intelligence, is an AI-powered platform to start, run and grow a business in one place." },
     ar: { title: "OWS Solutions - برمجيات تساعد الأعمال على أن تبدأ وتعمل وتنمو", desc: "تبني OWS Solutions برمجيات أعمال ذكية. ومنتجها OWS Intelligence منصة مدعومة بالذكاء الاصطناعي لبدء مشروعك وتشغيله وتنميته في مكان واحد." },
