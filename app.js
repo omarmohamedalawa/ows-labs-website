@@ -418,15 +418,60 @@
     loadSocial();
   }
 
+  /* The desktop bar carries six items a visitor needs first; the rest live under "More".
+     Below the drawer breakpoint the same markup flattens into the full menu, so nothing is
+     ever unreachable. */
+  var NAV_CORE = ["home", "overview", "modules", "paths", "platform", "pricing"];
+  function navLink(n, route, lang) {
+    var label = (n.short && n.short[lang]) || n[lang];
+    return '<a href="#/' + n.id + '"' + (n.id === route ? ' class="active"' : "") + ">" + esc(label) + "</a>";
+  }
+  function closeNavMore() {
+    var box = nav.querySelector(".nav-more");
+    if (!box) return;
+    box.classList.remove("open");
+    var btn = box.querySelector(".nav-more-btn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+  document.addEventListener("click", function (e) {
+    if (!nav.contains(e.target)) closeNavMore();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeNavMore();
+  });
   function renderNav(lang, route) {
-    nav.innerHTML = SITE.nav.map(function (n) {
-      var label = (n.short && n.short[lang]) || n[lang];
-      return '<a href="#/' + n.id + '"' + (n.id === route ? ' class="active"' : "") + ">" + esc(label) + "</a>";
-    }).join("");
-    /* Below 1280 the header button is hidden, so the menu carries the same call to action. */
+    var core = [], more = [];
+    SITE.nav.forEach(function (n) { (NAV_CORE.indexOf(n.id) >= 0 ? core : more).push(n); });
+    var html = core.map(function (n) { return navLink(n, route, lang); }).join("") +
+      (more.length
+        ? '<div class="nav-more">' +
+            '<button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navMorePanel">' +
+              esc(lang === "ar" ? "\u0627\u0644\u0645\u0632\u064a\u062f" : "More") + '<span class="nav-caret" aria-hidden="true">\u25be</span>' +
+            "</button>" +
+            '<div class="nav-more-panel" id="navMorePanel">' +
+              more.map(function (n) { return navLink(n, route, lang); }).join("") +
+            "</div>" +
+          "</div>"
+        : "");
+    /* Below the drawer breakpoint the header button is hidden, so the menu carries the same
+       call to action. Built into the same string: assigning innerHTML twice would throw away
+       the element the dropdown listener is attached to. */
     if (SITE.saasSignupUrl) {
-      nav.innerHTML += '<a class="nav-cta-mobile" href="' + esc(SITE.saasSignupUrl) + '" target="_blank" rel="noopener">' +
+      html += '<a class="nav-cta-mobile" href="' + esc(SITE.saasSignupUrl) + '" target="_blank" rel="noopener">' +
         esc(SITE.ctaSignup[lang]) + "</a>";
+    }
+    nav.innerHTML = html;
+    var moreBtn = nav.querySelector(".nav-more-btn");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var box = moreBtn.parentNode;
+        var open = !box.classList.contains("open");
+        box.classList.toggle("open", open);
+        moreBtn.setAttribute("aria-expanded", String(open));
+      });
+    }
+    if (SITE.saasSignupUrl) {
       navCta.textContent = SITE.ctaSignup[lang];
       navCta.href = SITE.saasSignupUrl;
       navCta.target = "_blank";
@@ -438,6 +483,7 @@
       navCta.href = "#/contact";
     }
   }
+
 
   function render() {
     var lang = getLang();
