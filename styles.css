@@ -130,6 +130,7 @@ html[data-theme="dark"] .btn-primary:hover { color: #0b1120; box-shadow: 0 8px 2
 .btn-ghost { border-color: var(--line-strong); color: var(--ink); background: var(--surface); }
 .btn-ghost:hover { background: var(--bg-alt); }
 .btn-nav { padding: 9px 16px; font-size: 14px; }
+.nav-cta-mobile { display: none; }
 .btn-light { background: #fff; color: var(--dark); }
 .btn-light:hover { background: #e8ecf4; }
 .btn-outline-light { border-color: var(--dark-line); color: var(--on-dark); background: transparent; }
@@ -322,6 +323,13 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
   .main-nav a { padding: 11px 12px; font-size: 15px; }
   .menu-toggle { display: block; }
   .btn-nav { display: none; }
+  .main-nav .nav-cta-mobile {
+    display: block; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+    background: var(--accent); color: #fff; font-weight: 700; text-align: center;
+  }
+  .main-nav .nav-cta-mobile:hover { background: var(--accent-dark); color: #fff; }
+  html[data-theme="dark"] .main-nav .nav-cta-mobile { color: #0b1120; }
+  html[data-theme="dark"] .main-nav .nav-cta-mobile:hover { color: #0b1120; }
 }
 @media (max-width: 900px) {
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
