@@ -51,6 +51,36 @@
   function tickList(items) {
     return '<ul class="bullet-list">' + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   }
+  /* Small line-icon set, drawn inline so a page never waits on an image request. */
+  var ICONS = {
+    spark: '<path d="M12 3v3.2M12 17.8V21M4.4 7.6l2.7 1.6M16.9 14.8l2.7 1.6M4.4 16.4l2.7-1.6M16.9 9.2l2.7-1.6"/><circle cx="12" cy="12" r="3.4"/>',
+    door: '<path d="M3.5 21h17"/><path d="M6.5 21V5.6a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1V21"/><path d="M14.3 12.6v1.2"/>',
+    image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.4" cy="10" r="1.5"/><path d="M21 16.2l-4.8-4.8-6.4 6.4"/>',
+    device: '<rect x="2.5" y="4.5" width="12.5" height="10" rx="1.6"/><path d="M6 18h6"/><rect x="16.6" y="9" width="4.6" height="11" rx="1.3"/>',
+    chart: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16.5v-4M12 16.5V7.5M16 16.5v-6.5"/>',
+    bolt: '<path d="M13 3L5.5 13.2h5L10.6 21l7.9-10.4h-5.1L13 3z"/>',
+    chat: '<path d="M20.5 12.2c0 3.9-3.8 7-8.5 7-1 0-2-.14-2.9-.4L4 20.5l1.6-3.6A6.6 6.6 0 0 1 3.5 12.2c0-3.9 3.8-7 8.5-7s8.5 3.1 8.5 7z"/>'
+  };
+  function icon(name) {
+    return '<span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICONS[name] || ICONS.spark) + "</svg></span>";
+  }
+  function featureCards(items, cols) {
+    return '<div class="grid grid-' + cols + '">' + items.map(function (c) {
+      return '<div class="card">' + icon(c.icon) + "<h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p></div>";
+    }).join("") + "</div>";
+  }
+  function extButton(label, url, cls, arrow) {
+    return '<a class="btn ' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) +
+      (arrow ? '<span class="btn-arw" aria-hidden="true">\u2197</span>' : "") + "</a>";
+  }
+  /* A company with more than one product links between them, so a visitor who lands on one
+     page can reach the other without going back to the menu. */
+  function crossLink(o, route) {
+    return '<section class="section"><div class="wrap"><div class="cross-link"><div class="cross-copy">' +
+      '<span class="hero-kicker">' + esc(o.crossLabel) + "</span>" +
+      "<h3>" + esc(o.crossName) + "</h3><p>" + esc(o.crossText) + "</p></div>" +
+      ctaButton(o.crossCta, route, "btn-ghost") + "</div></div></section>";
+  }
 
   var renderers = {
     home: function (p, lang) {
@@ -78,10 +108,19 @@
           p.trust.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
         "</ul></div></div>" +
         '<section class="section alt"><div class="wrap">' +
-          '<div class="section-head"><span class="hero-kicker">' + esc(p.bandLabel) + "</span>" +
-          "<h2>" + esc(p.bandTitle) + "</h2>" +
-          '<p class="body-text">' + esc(p.bandBody) + "</p></div>" +
-          ctaButton(p.bandCta, "platform", "btn-primary") +
+          '<div class="section-head"><span class="hero-kicker">' + esc(p.productsLabel) + "</span>" +
+          "<h2>" + esc(p.productsTitle) + "</h2>" +
+          '<p class="body-text">' + esc(p.productsBody) + "</p></div>" +
+          '<div class="product-grid">' + p.products.map(function (c) {
+            return '<article class="product-card">' +
+              '<div class="product-head"><span class="product-mark">' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[c.route === "tour" ? "door" : "spark"]) + "</svg></span>" +
+                '<span class="product-name">' + esc(c.name) + "</span>" +
+                '<span class="product-chip">' + esc(c.chip) + "</span></div>" +
+              "<p>" + esc(c.text) + "</p>" +
+              tickList(c.points) +
+              '<div class="card-cta">' + ctaButton(c.cta, c.route, "btn-ghost") + "</div></article>";
+          }).join("") + "</div>" +
         "</div></section>" +
         '<section class="section"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.pathsTitle) + "</h2></div>" +
@@ -95,7 +134,7 @@
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.aiTitle) + "</h2>" +
           '<p class="lead">' + esc(p.aiLead) + "</p></div>" +
-          gridCards(p.aiCards, 3, false) +
+          featureCards(p.aiCards, 3) +
           (p.aiNote ? '<div class="note-box block-cta">' + esc(p.aiNote) + "</div>" : "") +
         "</div></section>" +
         '<section class="section"><div class="wrap">' +
@@ -108,6 +147,7 @@
           stepCards(p.growSteps) +
         "</div></section>" +
         '<section class="section"><div class="wrap">' +
+          '<div class="section-head"><h2>' + esc(p.problemsTitle) + "</h2></div>" +
           gridCards(p.problems, 3, false) +
         "</div></section>" +
         '<section class="cta-band"><div class="wrap">' +
@@ -131,7 +171,8 @@
           '<div class="section-head"><h2>' + esc(p.dataTitle) + "</h2>" +
           '<p class="body-text">' + esc(p.dataBody) + "</p></div>" +
           ctaButton(p.cta, "contact", "btn-primary") +
-        "</div></section>";
+        "</div></section>" +
+        crossLink(p, "tour");
     },
 
     overview: function (p) {
@@ -349,6 +390,74 @@
         "</div></section>";
     },
 
+    tour: function (p) {
+      var steps = '<div class="grid grid-3">' + p.how.map(function (c, i) {
+        return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p></div>";
+      }).join("") + "</div>";
+      var plans = '<div class="plan-grid">' + p.plans.map(function (pl, i) {
+        return '<div class="plan' + (i === 2 ? " featured" : "") + '">' +
+          (i === 2 ? '<span class="plan-badge">' + esc(p.popularLabel) + "</span>" : "") +
+          "<h3>" + esc(pl.name) + "</h3>" +
+          '<p class="plan-tag">' + esc(pl.tag) + "</p>" +
+          '<div class="plan-price"><span class="plan-amount">' + esc(pl.price) + '</span>' +
+            '<span class="plan-unit">' + esc(p.priceUnit) + "</span></div>" +
+          tickList(pl.points) + "</div>";
+      }).join("") + "</div>";
+      var perTour = '<div class="per-tour"><div class="pt-copy">' +
+        '<span class="pt-label">' + esc(p.perTourLabel) + "</span>" +
+        '<div class="pt-line"><span class="pt-amount">' + esc(p.perTourAmount) + '</span>' +
+          '<span class="pt-unit">' + esc(p.perTourUnit) + "</span></div>" +
+        '<p class="pt-text">' + esc(p.perTourText) + "</p></div>" +
+        ctaButton(p.perTourCta, "contact", "btn-ghost") + "</div>";
+      var heroCard = '<a class="live-card" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener">' +
+        '<span class="lc-top"><span class="lc-badge">360\u00b0</span><span class="lc-label">' + esc(p.liveExample) + "</span></span>" +
+        '<span class="lc-name">' + esc(p.liveName) + "</span>" +
+        '<span class="lc-rooms">' + p.liveRooms.map(function (r) { return esc(r); }).join(" \u00b7 ") + "</span>" +
+        '<span class="lc-cta">' + esc(p.liveOpen) + ' <span aria-hidden="true">\u2197</span></span></a>';
+      var heroWho = '<div class="hero-who"><span class="hw-label">' + esc(p.whoLabel) + "</span>" +
+        '<ul class="chip-row">' + p.who.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
+      return '<section class="hero hero-product"><div class="wrap"><div class="hero-split">' +
+          '<div class="hero-copy">' +
+            '<span class="hero-kicker">' + esc(p.heroKicker) + "</span>" +
+            "<h1>" + esc(p.heroTitle) + "</h1>" +
+            '<p class="lead">' + esc(p.heroLead) + "</p>" +
+            '<div class="hero-ctas">' + extButton(p.liveCta, p.liveUrl, "btn-primary", true) +
+              ctaButton(p.secondaryCta, "contact", "btn-ghost") + "</div>" +
+            '<p class="cta-note">' + esc(p.studioNote) + " " +
+              '<a class="inline-link" href="' + esc(p.studioUrl) + '" target="_blank" rel="noopener">' +
+              esc(p.studioCta) + ' <span aria-hidden="true">\u2197</span></a></p>' +
+          "</div>" +
+          '<aside class="hero-aside">' + heroCard + "</aside>" +
+        "</div>" + heroWho + "</div></section>" +
+        '<section class="section"><div class="wrap">' +
+          '<div class="section-head"><span class="hero-kicker">' + esc(p.howLabel) + "</span>" +
+          "<h2>" + esc(p.howTitle) + "</h2></div>" + steps +
+        "</div></section>" +
+        '<section class="section alt"><div class="wrap">' +
+          '<div class="section-head"><span class="hero-kicker">' + esc(p.insideLabel) + "</span>" +
+          "<h2>" + esc(p.insideTitle) + "</h2></div>" + featureCards(p.inside, 4) +
+        "</div></section>" +
+        '<section class="section"><div class="wrap"><div class="split">' +
+          '<div><span class="hero-kicker">' + esc(p.brandLabel) + "</span>" +
+          '<h2 class="split-title">' + esc(p.brandTitle) + "</h2>" +
+          '<p class="body-text">' + esc(p.brandBody) + "</p></div>" +
+          '<div class="split-side">' + tickList(p.brandPoints) + "</div>" +
+        "</div></div></section>" +
+        '<section class="section alt"><div class="wrap">' +
+          '<div class="section-head"><span class="hero-kicker">' + esc(p.pricingLabel) + "</span>" +
+          "<h2>" + esc(p.pricingTitle) + "</h2>" +
+          '<p class="body-text">' + esc(p.pricingLead) + "</p></div>" + plans + perTour +
+          '<p class="pricing-note">' + esc(p.pricingNote) + "</p>" +
+        "</div></section>" +
+        crossLink(p, "platform") +
+        '<section class="cta-band"><div class="wrap">' +
+          "<h2>" + esc(p.finalTitle) + "</h2>" +
+          "<p>" + esc(p.finalBody) + "</p>" +
+          '<div class="hero-ctas">' + extButton(p.liveCta, p.liveUrl, "btn-light", true) +
+            ctaButton(p.secondaryCta, "contact", "btn-outline-light") + "</div>" +
+        "</div></section>";
+    },
+
     soon: function (p) {
       return pageHero({ heroTitle: p.title, heroLead: p.body });
     },
@@ -402,17 +511,18 @@
       return '<div class="footer-col"><h4>' + esc(title) + "</h4>" +
         links.map(function (l) { return '<a href="#/' + l.route + '">' + esc(l.label) + "</a>"; }).join("") + "</div>";
     }
-    var exploreLinks = SITE.nav.filter(function (n) { return ["overview", "modules", "paths", "platform", "ai-agents", "automation", "commerce", "bi", "integrations"].indexOf(n.id) !== -1; })
-      .map(function (n) { return { label: n[lang], route: n.id }; });
+    /* The product column lists the two products by name, so a visitor looking for OWS Tour
+       finds it from any page. Its sub-pages stay in their own column underneath Intelligence. */
+    var INTELLIGENCE_PAGES = ["overview", "modules", "paths", "ai-agents", "automation", "commerce", "bi", "integrations"];
+    var intelligenceLinks = SITE.nav.filter(function (n) { return INTELLIGENCE_PAGES.indexOf(n.id) !== -1; })
+      .map(function (n) { return { label: (n.short && n.short[lang]) || n[lang], route: n.id }; });
     footer.innerHTML =
       '<div class="wrap"><div class="footer-grid">' +
         '<div class="footer-brand"><a href="#/home" class="brand"><span class="brand-mark">OWS</span><span class="brand-name">Solutions</span></a>' +
         "<p>" + esc(f.tagline) + "</p></div>" +
-        col(f.explore, exploreLinks) +
-        /* Get Started carries Company underneath it so the three columns end at close to
-           the same height instead of one tall stack against two short ones. */
-        '<div class="footer-col-stack">' + col(f.paths, f.pathLinks) + col(f.company, f.companyLinks) + "</div>" +
-        '<div class="footer-col-stack">' + col(f.legal, f.legalLinks) + col(f.resources, f.resourceLinks) + "</div>" +
+        '<div class="footer-col-stack">' + col(f.products, f.productLinks) + col(f.company, f.companyLinks) + "</div>" +
+        col(f.intelligence, intelligenceLinks) +
+        '<div class="footer-col-stack">' + col(f.paths, f.pathLinks) + col(f.legal, f.legalLinks) + col(f.resources, f.resourceLinks) + "</div>" +
       "</div>" +
       '<div class="footer-bottom"><span>' + esc(f.rights) + '</span><div class="footer-social" id="footerSocial"></div></div></div>';
     loadSocial();
@@ -421,17 +531,33 @@
   /* The desktop bar carries six items a visitor needs first; the rest live under "More".
      Below the drawer breakpoint the same markup flattens into the full menu, so nothing is
      ever unreachable. */
-  var NAV_CORE = ["home", "overview", "modules", "paths", "platform", "pricing"];
+  var NAV_CORE = ["home", "overview", "modules", "paths", "products", "pricing"];
   function navLink(n, route, lang) {
     var label = (n.short && n.short[lang]) || n[lang];
     return '<a href="#/' + n.id + '"' + (n.id === route ? ' class="active"' : "") + ">" + esc(label) + "</a>";
   }
+  /* An item with children opens a menu instead of navigating: both products sit under one
+     slot, so the bar keeps six items and never clips. Below the drawer breakpoint the same
+     markup flattens into plain links (styles.css), so nothing is hidden on a phone. */
+  function navEntry(n, route, lang) {
+    if (!n.children || !n.children.length) return navLink(n, route, lang);
+    var active = n.children.some(function (c) { return c.id === route; });
+    var id = "navMenu-" + n.id;
+    return '<div class="nav-more">' +
+      '<button type="button" class="nav-more-btn' + (active ? " active" : "") + '" aria-expanded="false" aria-haspopup="true" aria-controls="' + id + '">' +
+        esc((n.short && n.short[lang]) || n[lang]) + '<span class="nav-caret" aria-hidden="true">\u25be</span>' +
+      "</button>" +
+      '<div class="nav-more-panel" id="' + id + '">' +
+        n.children.map(function (c) { return navLink(c, route, lang); }).join("") +
+      "</div></div>";
+  }
   function closeNavMore() {
-    var box = nav.querySelector(".nav-more");
-    if (!box) return;
-    box.classList.remove("open");
-    var btn = box.querySelector(".nav-more-btn");
-    if (btn) btn.setAttribute("aria-expanded", "false");
+    var boxes = nav.querySelectorAll(".nav-more.open");
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].classList.remove("open");
+      var btn = boxes[i].querySelector(".nav-more-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
   }
   document.addEventListener("click", function (e) {
     if (!nav.contains(e.target)) closeNavMore();
@@ -442,7 +568,7 @@
   function renderNav(lang, route) {
     var core = [], more = [];
     SITE.nav.forEach(function (n) { (NAV_CORE.indexOf(n.id) >= 0 ? core : more).push(n); });
-    var html = core.map(function (n) { return navLink(n, route, lang); }).join("") +
+    var html = core.map(function (n) { return navEntry(n, route, lang); }).join("") +
       (more.length
         ? '<div class="nav-more">' +
             '<button type="button" class="nav-more-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navMorePanel">' +
@@ -461,14 +587,16 @@
         esc(SITE.ctaSignup[lang]) + "</a>";
     }
     nav.innerHTML = html;
-    var moreBtn = nav.querySelector(".nav-more-btn");
-    if (moreBtn) {
-      moreBtn.addEventListener("click", function (e) {
+    var buttons = nav.querySelectorAll(".nav-more-btn");
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].addEventListener("click", function (e) {
         e.stopPropagation();
-        var box = moreBtn.parentNode;
+        var btn = e.currentTarget;
+        var box = btn.parentNode;
         var open = !box.classList.contains("open");
+        closeNavMore();
         box.classList.toggle("open", open);
-        moreBtn.setAttribute("aria-expanded", String(open));
+        btn.setAttribute("aria-expanded", String(open));
       });
     }
     if (SITE.saasSignupUrl) {
