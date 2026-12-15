@@ -318,9 +318,11 @@ const SITE = {
         liveName: "Courtyard Villa",
         liveRooms: ["الخارج", "غرفة المعيشة", "المطبخ"],
         liveOpen: "افتح الجولة",
+        liveUrl: "https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic",
         secondaryCta: "احجز عرضًا",
         studioNote: "تُبنى الجولات في استوديو الجولات، وهو يتطلب حسابًا.",
         studioCta: "ادخل إلى استوديو الجولات",
+        studioUrl: "https://omarmohamedalawa.github.io/tour-studio/",
         howLabel: "كيف يعمل",
         howTitle: "من الرندر إلى الرابط في ثلاث خطوات.",
         how: [
