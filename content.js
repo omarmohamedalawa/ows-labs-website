@@ -258,7 +258,7 @@ const SITE = {
         liveName: "Courtyard Villa",
         liveRooms: ["Exterior", "Living Room", "Kitchen"],
         liveOpen: "Open the tour",
-        liveUrl: "https://omarmohamedalawa.github.io/ows-tour-site/?t=r8zaheic",
+        liveUrl: "https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic",
         secondaryCta: "Book a walkthrough",
         studioNote: "Tours are built in Tour Studio, which asks for an account.",
         studioCta: "Go to Tour Studio",
