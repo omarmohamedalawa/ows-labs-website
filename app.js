@@ -403,12 +403,6 @@
             '<span class="plan-unit">' + esc(p.priceUnit) + "</span></div>" +
           tickList(pl.points) + "</div>";
       }).join("") + "</div>";
-      var perTour = '<div class="per-tour"><div class="pt-copy">' +
-        '<span class="pt-label">' + esc(p.perTourLabel) + "</span>" +
-        '<div class="pt-line"><span class="pt-amount">' + esc(p.perTourAmount) + '</span>' +
-          '<span class="pt-unit">' + esc(p.perTourUnit) + "</span></div>" +
-        '<p class="pt-text">' + esc(p.perTourText) + "</p></div>" +
-        ctaButton(p.perTourCta, "contact", "btn-ghost") + "</div>";
       var heroCard = '<a class="live-card" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener">' +
         '<span class="lc-top"><span class="lc-badge">360\u00b0</span><span class="lc-label">' + esc(p.liveExample) + "</span></span>" +
         '<span class="lc-name">' + esc(p.liveName) + "</span>" +
@@ -446,7 +440,7 @@
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><span class="hero-kicker">' + esc(p.pricingLabel) + "</span>" +
           "<h2>" + esc(p.pricingTitle) + "</h2>" +
-          '<p class="body-text">' + esc(p.pricingLead) + "</p></div>" + plans + perTour +
+          '<p class="body-text">' + esc(p.pricingLead) + "</p></div>" + plans +
           '<p class="pricing-note">' + esc(p.pricingNote) + "</p>" +
         "</div></section>" +
         crossLink(p, "platform") +
