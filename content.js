@@ -123,6 +123,7 @@ const SITE = {
         finalBody: "Start building a more connected way to run your business.",
         finalPrimary: "Book a Demo",
         finalSecondary: "Explore OWS Intelligence",
+        finalThird: "Explore OWS Tour",
       },
       ar: {
         heroKicker: "OWS Solutions",
@@ -193,6 +194,7 @@ const SITE = {
         finalBody: "ابدأ طريقة أذكى وأكثر ترابطًا لإدارة مشروعك.",
         finalPrimary: "احجز عرضًا توضيحيًا",
         finalSecondary: "استكشف OWS Intelligence",
+        finalThird: "اكتشف OWS Tour",
       },
     },
     platform: {
@@ -256,7 +258,7 @@ const SITE = {
         liveCta: "Open a live tour",
         liveExample: "Live example",
         liveName: "Courtyard Villa",
-        liveRooms: ["Exterior", "Living Room", "Kitchen"],
+        liveAlt: "A published OWS Tour of Courtyard Villa: the courtyard render, with the doorway to the living room marked.",
         liveOpen: "Open the tour",
         liveUrl: "https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic",
         secondaryCta: "Book a walkthrough",
@@ -311,7 +313,7 @@ const SITE = {
         liveCta: "افتح جولة حيّة",
         liveExample: "مثال حي",
         liveName: "Courtyard Villa",
-        liveRooms: ["الخارج", "غرفة المعيشة", "المطبخ"],
+        liveAlt: "جولة منشورة لـ Courtyard Villa: رندر الفناء، وعليه علامة على باب غرفة المعيشة.",
         liveOpen: "افتح الجولة",
         liveUrl: "https://omarmohamedalawa.github.io/tour-studio/?t=r8zaheic",
         secondaryCta: "احجز عرضًا",

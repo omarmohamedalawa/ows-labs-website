@@ -47,6 +47,15 @@
     });
     return s + "</div>";
   }
+  /* A numbered sequence keeps its numbers in one row of five, so the last row is never a
+     half-empty grid with a hole in it. */
+  function stepCards(items) {
+    var cols = items.length >= 5 ? "grid-5" : items.length === 4 ? "grid-4" : "grid-3";
+    return '<div class="grid ' + cols + '">' + items.map(function (c, i) {
+      return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3>" +
+        (c.text ? "<p>" + esc(c.text) + "</p>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
   /* One list treatment across the whole site. */
   function tickList(items) {
     return '<ul class="bullet-list">' + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
@@ -84,12 +93,6 @@
 
   var renderers = {
     home: function (p, lang) {
-      function stepCards(items) {
-        return '<div class="grid grid-3">' + items.map(function (c, i) {
-          return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3>" +
-            (c.text ? "<p>" + esc(c.text) + "</p>" : "") + "</div>";
-        }).join("") + "</div>";
-      }
       return '' +
         '<section class="hero"><div class="wrap">' +
           '<span class="hero-kicker">' + esc(p.heroKicker || SITE.product) + "</span>" +
@@ -153,7 +156,8 @@
         '<section class="cta-band"><div class="wrap">' +
           "<h2>" + esc(p.finalTitle) + "</h2>" +
           "<p>" + esc(p.finalBody) + "</p>" +
-          '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "contact", "btn-light") + ctaButton(p.finalSecondary, "platform", "btn-outline-light") + "</div>" +
+          '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "contact", "btn-light") + ctaButton(p.finalSecondary, "platform", "btn-outline-light") +
+            (p.finalThird ? ctaButton(p.finalThird, "tour", "btn-outline-light") : "") + "</div>" +
         "</div></section>";
     },
 
@@ -360,11 +364,7 @@
 
     start: function (p) {
       return pageHero(p) +
-        '<section class="section"><div class="wrap"><div class="grid grid-3">' +
-          p.steps.map(function (c, i) {
-            return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p></div>";
-          }).join("") +
-        "</div></div></section>" +
+        '<section class="section"><div class="wrap">' + stepCards(p.steps) + "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.outsideTitle) + "</h2></div>" +
           tickList(p.outsidePoints) +
@@ -381,19 +381,13 @@
         "</div></section>" +
         '<section class="section alt"><div class="wrap">' +
           '<div class="section-head"><h2>' + esc(p.pathTitle) + "</h2></div>" +
-          '<div class="grid grid-3">' +
-            p.path.map(function (c, i) {
-              return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3></div>";
-            }).join("") +
-          "</div>" +
+          stepCards(p.path) +
           '<div class="block-cta">' + ctaButton(p.cta, "contact", "btn-primary") + "</div>" +
         "</div></section>";
     },
 
     tour: function (p) {
-      var steps = '<div class="grid grid-3">' + p.how.map(function (c, i) {
-        return '<div class="card"><div class="card-icon">' + (i + 1) + "</div><h3>" + esc(c.name) + "</h3><p>" + esc(c.text) + "</p></div>";
-      }).join("") + "</div>";
+      var steps = stepCards(p.how);
       var plans = '<div class="plan-grid">' + p.plans.map(function (pl, i) {
         return '<div class="plan' + (i === 2 ? " featured" : "") + '">' +
           (i === 2 ? '<span class="plan-badge">' + esc(p.popularLabel) + "</span>" : "") +
@@ -403,11 +397,14 @@
             '<span class="plan-unit">' + esc(p.priceUnit) + "</span></div>" +
           tickList(pl.points) + "</div>";
       }).join("") + "</div>";
-      var heroCard = '<a class="live-card" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener">' +
-        '<span class="lc-top"><span class="lc-badge">360\u00b0</span><span class="lc-label">' + esc(p.liveExample) + "</span></span>" +
-        '<span class="lc-name">' + esc(p.liveName) + "</span>" +
-        '<span class="lc-rooms">' + p.liveRooms.map(function (r) { return esc(r); }).join(" \u00b7 ") + "</span>" +
-        '<span class="lc-cta">' + esc(p.liveOpen) + ' <span aria-hidden="true">\u2197</span></span></a>';
+      /* A published tour, captured from the viewer itself: the product page shows the product. */
+      var heroCard = '<a class="tour-preview" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener">' +
+        '<img class="tp-img" src="tour-example.webp" width="1200" height="711" alt="' + esc(p.liveAlt) + '">' +
+        '<span class="tp-foot"><span class="tp-badge">360\u00b0</span>' +
+          '<span class="tp-text"><span class="tp-name">' + esc(p.liveName) + "</span>" +
+          '<span class="tp-label">' + esc(p.liveExample) + "</span></span>" +
+          '<span class="tp-cta">' + esc(p.liveOpen) + ' <span aria-hidden="true">\u2197</span></span>' +
+        "</span></a>";
       var heroWho = '<div class="hero-who"><span class="hw-label">' + esc(p.whoLabel) + "</span>" +
         '<ul class="chip-row">' + p.who.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
       return '<section class="hero hero-product"><div class="wrap"><div class="hero-split">' +
@@ -514,9 +511,9 @@
       '<div class="wrap"><div class="footer-grid">' +
         '<div class="footer-brand"><a href="#/home" class="brand"><span class="brand-mark">OWS</span><span class="brand-name">Solutions</span></a>' +
         "<p>" + esc(f.tagline) + "</p></div>" +
-        '<div class="footer-col-stack">' + col(f.products, f.productLinks) + col(f.company, f.companyLinks) + "</div>" +
+        '<div class="footer-col-stack">' + col(f.products, f.productLinks) + col(f.paths, f.pathLinks) + col(f.company, f.companyLinks) + "</div>" +
         col(f.intelligence, intelligenceLinks) +
-        '<div class="footer-col-stack">' + col(f.paths, f.pathLinks) + col(f.legal, f.legalLinks) + col(f.resources, f.resourceLinks) + "</div>" +
+        '<div class="footer-col-stack">' + col(f.legal, f.legalLinks) + col(f.resources, f.resourceLinks) + "</div>" +
       "</div>" +
       '<div class="footer-bottom"><span>' + esc(f.rights) + '</span><div class="footer-social" id="footerSocial"></div></div></div>';
     loadSocial();
