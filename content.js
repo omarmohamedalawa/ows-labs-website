@@ -6,8 +6,9 @@
 
 const SITE = {
   brand: "OWS Solutions",
-  /* OWS Tour lives on its own site; every OWS Tour link on this site opens it there. */
+  /* Each product lives on its own site; every product link here opens it there. */
   tourUrl: "https://omarmohamedalawa.github.io/ows-tour-site/",
+  intelligenceUrl: "https://omarmohamedalawa.github.io/ows-intelligence-site/",
   product: "OWS Intelligence",
   locales: ["en", "ar"],
 
@@ -41,7 +42,7 @@ const SITE = {
     /* The company sells more than one product, so the products sit together behind one
        menu item instead of taking two slots in a bar that must not clip. */
     { id: "products", en: "Products", ar: "المنتجات", short: { en: "Products", ar: "المنتجات" }, children: [
-      { id: "platform", en: "OWS Intelligence", ar: "OWS Intelligence", short: { en: "OWS Intelligence", ar: "OWS Intelligence" } },
+      { id: "platform", en: "OWS Intelligence", ar: "OWS Intelligence", short: { en: "OWS Intelligence", ar: "OWS Intelligence" }, url: "https://omarmohamedalawa.github.io/ows-intelligence-site/" },
       { id: "tour", en: "OWS Tour", ar: "OWS Tour", short: { en: "OWS Tour", ar: "OWS Tour" }, url: "https://omarmohamedalawa.github.io/ows-tour-site/" },
     ] },
     { id: "ai-agents", en: "AI Agents", ar: "وكلاء الذكاء الاصطناعي" },
@@ -74,7 +75,8 @@ const SITE = {
             text: "An AI-powered business platform: store, orders, inventory and customers in one connected workspace, with automation and an AI sales agent working from your real data.",
             points: ["Commerce, inventory and orders", "Automation and AI agents", "Reporting on real business data"],
             cta: "Explore OWS Intelligence",
-            route: "platform",
+            icon: "spark",
+            url: "https://omarmohamedalawa.github.io/ows-intelligence-site/",
           },
           {
             name: "OWS Tour",
@@ -82,6 +84,7 @@ const SITE = {
             text: "360° property walkthroughs built from the renders you already produce, opened by a client from a single link on a phone, a laptop or a headset.",
             points: ["2:1 renders, uncropped", "Doorways linked to their rooms", "Your brand on your own domain"],
             cta: "Explore OWS Tour",
+            icon: "door",
             url: "https://omarmohamedalawa.github.io/ows-tour-site/",
           },
         ],
@@ -145,7 +148,8 @@ const SITE = {
             text: "منصة أعمال مدعومة بالذكاء الاصطناعي: المتجر والطلبات والمخزون والعملاء في مساحة واحدة مترابطة، مع أتمتة ووكيل بيع ذكي يعمل من بياناتك الحقيقية.",
             points: ["التجارة والمخزون والطلبات", "الأتمتة ووكلاء الذكاء الاصطناعي", "تقارير من بيانات العمل الحقيقية"],
             cta: "اكتشف OWS Intelligence",
-            route: "platform",
+            icon: "spark",
+            url: "https://omarmohamedalawa.github.io/ows-intelligence-site/",
           },
           {
             name: "OWS Tour",
@@ -153,6 +157,7 @@ const SITE = {
             text: "جولات ٣٦٠° للعقارات تُبنى من الرندرات التي تنتجها، يفتحها العميل من رابط واحد على الهاتف أو الحاسوب أو النظارة.",
             points: ["رندرات 2:1 بلا قصّ", "أبواب موصولة بغرفها", "بعلامتك وعلى دومينك"],
             cta: "اكتشف OWS Tour",
+            icon: "door",
             url: "https://omarmohamedalawa.github.io/ows-tour-site/",
           },
         ],
@@ -702,7 +707,7 @@ const SITE = {
               "The AI works from your own catalogue, orders and customer records, not from guesses."
             ],
             link: "Explore the platform",
-            route: "platform"
+            url: "https://omarmohamedalawa.github.io/ows-intelligence-site/"
           },
           {
             title: "Who it is for",
@@ -741,7 +746,7 @@ const SITE = {
               "الذكاء الاصطناعي يعمل من كتالوجك وطلباتك وسجلات عملائك، لا من التخمين."
             ],
             link: "استكشف المنصة",
-            route: "platform"
+            url: "https://omarmohamedalawa.github.io/ows-intelligence-site/"
           },
           {
             title: "لمن",
@@ -776,7 +781,7 @@ const SITE = {
         heroLead: "One line each. Open any of them for the full page.",
         openLabel: "Open the page",
         items: [
-          { name: "OWS Intelligence", one: "The platform itself: two journeys, one connected workspace.", route: "platform" },
+          { name: "OWS Intelligence", one: "The platform itself: two journeys, one connected workspace.", url: "https://omarmohamedalawa.github.io/ows-intelligence-site/" },
           { name: "AI Agents", one: "AI that answers from your business knowledge and hands over to your team.", route: "ai-agents" },
           { name: "Automation", one: "Events, conditions and actions that run the routine work for you.", route: "automation" },
           { name: "Commerce", one: "Storefront, products, orders, customers and stock in one place.", route: "commerce" },
@@ -793,7 +798,7 @@ const SITE = {
         heroLead: "سطر واحد لكل وحدة. افتح أي واحدة لصفحتها الكاملة.",
         openLabel: "افتح الصفحة",
         items: [
-          { name: "OWS Intelligence", one: "المنصة نفسها: مساران ومساحة عمل واحدة مترابطة.", route: "platform" },
+          { name: "OWS Intelligence", one: "المنصة نفسها: مساران ومساحة عمل واحدة مترابطة.", url: "https://omarmohamedalawa.github.io/ows-intelligence-site/" },
           { name: "وكلاء الذكاء الاصطناعي", one: "ذكاء اصطناعي يجيب من معرفة عملك ويسلّم لفريقك.", route: "ai-agents" },
           { name: "الأتمتة", one: "أحداث وشروط وإجراءات تنفذ العمل المتكرر عنك.", route: "automation" },
           { name: "التجارة", one: "المتجر والمنتجات والطلبات والعملاء والمخزون في مكان واحد.", route: "commerce" },
@@ -1321,7 +1326,7 @@ const SITE = {
       paths: "Get Started",
       resources: "Resources",
       legal: "Legal",
-      productLinks: [{ label: "OWS Intelligence", route: "platform" }, { label: "OWS Tour", url: "https://omarmohamedalawa.github.io/ows-tour-site/" }, { label: "Pricing", route: "pricing" }],
+      productLinks: [{ label: "OWS Intelligence", url: "https://omarmohamedalawa.github.io/ows-intelligence-site/" }, { label: "OWS Tour", url: "https://omarmohamedalawa.github.io/ows-tour-site/" }, { label: "Pricing", route: "pricing" }],
       pathLinks: [{ label: "Solutions", route: "solutions" }, { label: "Start Your Journey", route: "start" }, { label: "Grow Your Business", route: "grow" }],
       companyLinks: [{ label: "About", route: "about" }, { label: "Contact", route: "contact" }, { label: "Careers", route: "careers" }],
       resourceLinks: [{ label: "Documentation", route: "docs" }, { label: "Help Center", route: "help" }, { label: "Blog", route: "blog" }, { label: "System Status", route: "status" }],
@@ -1336,7 +1341,7 @@ const SITE = {
       paths: "ابدأ",
       resources: "الموارد",
       legal: "قانوني",
-      productLinks: [{ label: "OWS Intelligence", route: "platform" }, { label: "OWS Tour", url: "https://omarmohamedalawa.github.io/ows-tour-site/" }, { label: "الأسعار", route: "pricing" }],
+      productLinks: [{ label: "OWS Intelligence", url: "https://omarmohamedalawa.github.io/ows-intelligence-site/" }, { label: "OWS Tour", url: "https://omarmohamedalawa.github.io/ows-tour-site/" }, { label: "الأسعار", route: "pricing" }],
       pathLinks: [{ label: "الحلول", route: "solutions" }, { label: "ابدأ رحلتك", route: "start" }, { label: "طوّر مشروعك", route: "grow" }],
       companyLinks: [{ label: "من نحن", route: "about" }, { label: "تواصل معنا", route: "contact" }, { label: "الوظائف", route: "careers" }],
       resourceLinks: [{ label: "التوثيق", route: "docs" }, { label: "مركز المساعدة", route: "help" }, { label: "المدونة", route: "blog" }, { label: "حالة النظام", route: "status" }],

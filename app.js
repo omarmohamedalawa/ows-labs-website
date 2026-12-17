@@ -99,7 +99,7 @@
           "<h1>" + esc(p.heroTitle) + "</h1>" +
           (p.heroSupport ? '<p class="lead" style="font-weight:600;color:var(--ink)">' + esc(p.heroSupport) + "</p>" : "") +
           '<p class="lead">' + esc(p.heroLead) + "</p>" +
-          '<div class="hero-ctas">' + ctaButton(p.ctaPrimary, "platform", "btn-primary") + ctaButton(p.ctaSecondary, "contact", "btn-ghost") +
+          '<div class="hero-ctas">' + extButton(p.ctaPrimary, SITE.intelligenceUrl, "btn-primary", true) + ctaButton(p.ctaSecondary, "contact", "btn-ghost") +
             (SITE.saasSignupUrl && SITE.ctaDemo
               ? '<a class="hero-demo" href="' + esc(SITE.saasSignupUrl) + '" target="_blank" rel="noopener">' +
                 esc(SITE.ctaDemo[lang]) + '<span class="hero-demo-arw" aria-hidden="true">\u2197</span></a>'
@@ -117,7 +117,7 @@
           '<div class="product-grid">' + p.products.map(function (c) {
             return '<article class="product-card">' +
               '<div class="product-head"><span class="product-mark">' +
-                '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[c.route === "tour" ? "door" : "spark"]) + "</svg></span>" +
+                '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[c.icon || "spark"]) + "</svg></span>" +
                 '<span class="product-name">' + esc(c.name) + "</span>" +
                 '<span class="product-chip">' + esc(c.chip) + "</span></div>" +
               "<p>" + esc(c.text) + "</p>" +
@@ -156,7 +156,7 @@
         '<section class="cta-band"><div class="wrap">' +
           "<h2>" + esc(p.finalTitle) + "</h2>" +
           "<p>" + esc(p.finalBody) + "</p>" +
-          '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "contact", "btn-light") + ctaButton(p.finalSecondary, "platform", "btn-outline-light") +
+          '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "contact", "btn-light") + extButton(p.finalSecondary, SITE.intelligenceUrl, "btn-outline-light", true) +
             (p.finalThird ? extButton(p.finalThird, SITE.tourUrl, "btn-outline-light", true) : "") + "</div>" +
         "</div></section>";
     },
@@ -185,7 +185,7 @@
       function block(b) {
         return '<div class="card"><h3>' + esc(b.title) + "</h3>" +
           '<ul class="bullet-list">' + b.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-          '<div class="card-cta">' + ctaButton(b.link, b.route, "btn-ghost") + "</div></div>";
+          '<div class="card-cta">' + (b.url ? extButton(b.link, b.url, "btn-ghost", true) : ctaButton(b.link, b.route, "btn-ghost")) + "</div></div>";
       }
       return pageHero(p) + '<section class="section"><div class="wrap">' +
         '<div class="grid grid-2">' + p.sections.map(block).join("") + "</div></div></section>";
@@ -196,7 +196,7 @@
         '<section class="section"><div class="wrap">' +
           '<div class="grid grid-3">' + p.items.map(function (m) {
             return '<div class="card"><h3>' + esc(m.name) + "</h3><p>" + esc(m.one) + "</p>" +
-              '<div class="card-cta">' + ctaButton(p.openLabel || m.name, m.route, "btn-ghost") + "</div></div>";
+              '<div class="card-cta">' + (m.url ? extButton(p.openLabel || m.name, m.url, "btn-ghost", true) : ctaButton(p.openLabel || m.name, m.route, "btn-ghost")) + "</div></div>";
           }).join("") + "</div>" +
           '<div class="note-box block-cta">' + esc(p.note) + ' <a href="#/' + p.noteRoute + '" style="text-decoration:underline">' + esc(p.noteLink) + "</a></div>" +
         "</div></section>";
@@ -616,6 +616,8 @@
     var route = getRoute();
     /* OWS Tour lives on its own site now, so an old link to its page here hands over to it. */
     if (route === "tour") { location.replace(SITE.tourUrl); return; }
+    /* OWS Intelligence lives on its own site too, so #/platform hands over to it. */
+    if (route === "platform") { location.replace(SITE.intelligenceUrl); return; }
     if (!SITE.pages[route]) route = "home";
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
