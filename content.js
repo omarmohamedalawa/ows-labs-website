@@ -74,6 +74,7 @@ const SITE = {
           },
           {
             name: "OWS Tour",
+            accent: "tour",
             chip: "Live",
             text: "360° property walkthroughs built from the renders you already produce, opened by a client from a single link on a phone, a laptop or inside a headset.",
             points: ["2:1 renders, uncropped", "Doorways linked to their rooms", "Browser or headset, same link"],
@@ -148,6 +149,7 @@ const SITE = {
           },
           {
             name: "OWS Tour",
+            accent: "tour",
             chip: "متاح",
             text: "جولات ٣٦٠° للعقارات تُبنى من الرندرات التي تنتجها، يفتحها العميل من رابط واحد على الهاتف أو الحاسوب أو داخل النظارة.",
             points: ["رندرات 2:1 بلا قصّ", "أبواب موصولة بغرفها", "المتصفح أو النظارة، بالرابط نفسه"],

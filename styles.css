@@ -498,6 +498,23 @@ html[dir="rtl"] .product-card .card-sub-arw { transform: scaleX(-1); }
 [data-theme="light"] .product-card.is-vr .product-chip { color: #4b37c9; border-color: rgba(90,70,214,.3); }
 [data-theme="light"] .product-card.is-vr .bullet-list li::before { background: #4b37c9; }
 
+/* OWS Tour gets the same accent system as Intelligence, in its own gold, so the two cards read
+   as equal peers rather than one accented card beside a plain one. */
+.product-card.is-tour { position: relative; overflow: hidden; border-color: rgba(224,164,90,.28); }
+.product-card.is-tour::before {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; height: 3px;
+  background: linear-gradient(90deg, rgba(224,164,90,0), #e0a45a 35%, #e0a45a 65%, rgba(224,164,90,0));
+}
+.product-card.is-tour .product-mark { background: rgba(224,164,90,.10); border-color: rgba(224,164,90,.34); color: #e0a45a; }
+.product-card.is-tour .product-chip { color: #e0a45a; border-color: rgba(224,164,90,.34); }
+.product-card.is-tour .bullet-list li::before { background: #e0a45a; }
+.product-card.is-tour:hover { border-color: rgba(224,164,90,.5); }
+[data-theme="light"] .product-card.is-tour { border-color: rgba(168,110,34,.28); }
+[data-theme="light"] .product-card.is-tour::before { background: linear-gradient(90deg, rgba(168,110,34,0), #a86e22 35%, #a86e22 65%, rgba(168,110,34,0)); }
+[data-theme="light"] .product-card.is-tour .product-mark { background: rgba(168,110,34,.09); border-color: rgba(168,110,34,.3); color: #8a5a1b; }
+[data-theme="light"] .product-card.is-tour .product-chip { color: #8a5a1b; border-color: rgba(168,110,34,.3); }
+[data-theme="light"] .product-card.is-tour .bullet-list li::before { background: #a86e22; }
+
 /* Feature card with a line icon */
 .feature-icon {
   width: 40px; height: 40px; border-radius: 11px; margin-bottom: 16px;
