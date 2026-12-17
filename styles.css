@@ -476,6 +476,23 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
 [data-theme="light"] .product-card.is-intel .product-chip { color: #0f766e; border-color: rgba(13,148,136,.3); }
 [data-theme="light"] .product-card.is-intel .bullet-list li::after, [data-theme="light"] .product-card.is-intel .bullet-list li::before { background: #0d9488; }
 
+/* OWS Tour VR carries the same violet the VR card uses inside the intro, so the product reads
+   the same on the overview as it does in the intro. */
+.product-card.is-vr { position: relative; overflow: hidden; border-color: rgba(155,134,255,.28); }
+.product-card.is-vr::before {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; height: 3px;
+  background: linear-gradient(90deg, rgba(155,134,255,0), #9b86ff 35%, #9b86ff 65%, rgba(155,134,255,0));
+}
+.product-card.is-vr .product-mark { background: rgba(155,134,255,.10); border-color: rgba(155,134,255,.34); color: #bdb0ff; }
+.product-card.is-vr .product-chip { color: #bdb0ff; border-color: rgba(155,134,255,.34); }
+.product-card.is-vr .bullet-list li::before { background: #9b86ff; }
+.product-card.is-vr:hover { border-color: rgba(155,134,255,.5); }
+[data-theme="light"] .product-card.is-vr { border-color: rgba(90,70,214,.28); }
+[data-theme="light"] .product-card.is-vr::before { background: linear-gradient(90deg, rgba(90,70,214,0), #4b37c9 35%, #4b37c9 65%, rgba(90,70,214,0)); }
+[data-theme="light"] .product-card.is-vr .product-mark { background: rgba(90,70,214,.09); border-color: rgba(90,70,214,.3); color: #4b37c9; }
+[data-theme="light"] .product-card.is-vr .product-chip { color: #4b37c9; border-color: rgba(90,70,214,.3); }
+[data-theme="light"] .product-card.is-vr .bullet-list li::before { background: #4b37c9; }
+
 /* Feature card with a line icon */
 .feature-icon {
   width: 40px; height: 40px; border-radius: 11px; margin-bottom: 16px;
