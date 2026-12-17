@@ -20,6 +20,8 @@
   function setLang(l) {
     try { localStorage.setItem("ows-lang", l); } catch (e) {}
   }
+  /* Pages that used to live here and are product detail, not company content. */
+  var PRODUCT_ROUTES = ["overview", "modules", "paths", "start", "grow", "ai-agents", "automation", "commerce", "bi", "integrations", "solutions"];
   function getRoute() {
     var h = (location.hash || "#/home").replace(/^#\//, "").split("?")[0];
     return h || "home";
@@ -128,36 +130,8 @@
                 '<span class="product-chip">' + esc(c.chip) + "</span></div>" +
               "<p>" + esc(c.text) + "</p>" +
               tickList(c.points) +
-              '<div class="card-cta">' + (c.url ? extButton(c.cta, outUrl(c.url, lang), "btn-ghost", true) : ctaButton(c.cta, c.route, "btn-ghost")) + "</div></article>";
+              '<div class="card-cta">' + (c.url ? extButton(c.cta, c.plain ? c.url : outUrl(c.url, lang), "btn-ghost", true) : ctaButton(c.cta, c.route, "btn-ghost")) + "</div></article>";
           }).join("") + "</div>" +
-        "</div></section>" +
-        '<section class="section"><div class="wrap">' +
-          '<div class="section-head"><h2>' + esc(p.pathsTitle) + "</h2></div>" +
-          '<div class="grid grid-2">' +
-            p.paths.map(function (c, i) {
-              return '<div class="card"><h3>' + esc(c.name) + "</h3><p>" + esc(c.text) + "</p>" +
-                '<div class="card-cta">' + ctaButton(c.cta, i === 0 ? "start" : "grow", "btn-primary") + "</div></div>";
-            }).join("") +
-          "</div>" +
-        "</div></section>" +
-        '<section class="section alt"><div class="wrap">' +
-          '<div class="section-head"><h2>' + esc(p.aiTitle) + "</h2>" +
-          '<p class="lead">' + esc(p.aiLead) + "</p></div>" +
-          featureCards(p.aiCards, 3) +
-          (p.aiNote ? '<div class="note-box block-cta">' + esc(p.aiNote) + "</div>" : "") +
-        "</div></section>" +
-        '<section class="section"><div class="wrap">' +
-          '<div class="section-head"><h2>' + esc(p.startTitle) + "</h2></div>" +
-          stepCards(p.startSteps) +
-          '<div class="note-box block-cta">' + esc(p.startNote) + "</div>" +
-        "</div></section>" +
-        '<section class="section alt"><div class="wrap">' +
-          '<div class="section-head"><h2>' + esc(p.growTitle) + "</h2></div>" +
-          stepCards(p.growSteps) +
-        "</div></section>" +
-        '<section class="section"><div class="wrap">' +
-          '<div class="section-head"><h2>' + esc(p.problemsTitle) + "</h2></div>" +
-          gridCards(p.problems, 3, false) +
         "</div></section>" +
         '<section class="cta-band"><div class="wrap">' +
           "<h2>" + esc(p.finalTitle) + "</h2>" +
@@ -508,7 +482,7 @@
       return '<div class="footer-col"><h4>' + esc(title) + "</h4>" +
         links.map(function (l) {
           return l.url
-            ? '<a href="' + esc(outUrl(l.url, lang)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"
+            ? '<a href="' + esc(l.plain ? l.url : outUrl(l.url, lang)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"
             : '<a href="#/' + l.route + '">' + esc(l.label) + "</a>";
         }).join("") + "</div>";
     }
@@ -537,7 +511,7 @@
     var label = (n.short && n.short[lang]) || n[lang];
     var active = n.id === route ? ' class="active"' : "";
     /* A product that lives on its own site opens there; one that lives here keeps a hash route. */
-    if (n.url) return '<a href="' + esc(outUrl(n.url, lang)) + '" target="_blank" rel="noopener"' + active + ">" + esc(label) + "</a>";
+    if (n.url) return '<a href="' + esc(n.plain ? n.url : outUrl(n.url, lang)) + '" target="_blank" rel="noopener"' + active + ">" + esc(label) + "</a>";
     return '<a href="#/' + n.id + '"' + active + ">" + esc(label) + "</a>";
   }
   /* An item with children opens a menu instead of navigating: both products sit under one
@@ -622,6 +596,9 @@
     var route = getRoute();
     /* OWS Tour lives on its own site now, so an old link to its page here hands over to it. */
     if (route === "tour") { location.replace(SITE.tourUrl); return; }
+    /* The company site no longer carries product detail. Old links to those pages go to the
+       product's own site instead of dead-ending, carrying the language the visitor is reading. */
+    if (PRODUCT_ROUTES.indexOf(route) !== -1) { location.replace(outUrl(SITE.intelligenceUrl, lang)); return; }
     /* OWS Intelligence lives on its own site too, so #/platform hands over to it. */
     if (route === "platform") { location.replace(outUrl(SITE.intelligenceUrl, lang)); return; }
     if (!SITE.pages[route]) route = "home";
