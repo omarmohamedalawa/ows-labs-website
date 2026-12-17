@@ -56,6 +56,9 @@
 
   function render(i) { var s = T.slides[i]; tagEl.textContent = s.tag; hEl.textContent = s.h; pEl.textContent = s.p;
     cardEl.classList.toggle("is-vr", s.accent === "vr");
+    /* The wordmark belongs to the company, not to whichever product is on screen, so the
+       VR slide gets a marker the stylesheet can use to keep the title block its own colour. */
+    el.classList.toggle("vr-slide", s.accent === "vr");
     if (s.link) { linkEl.hidden = false; linkEl.href = s.link.url; linkEl.textContent = s.link.label; }
     else { linkEl.hidden = true; linkEl.removeAttribute("href"); linkEl.textContent = ""; } }
   function show(i) {

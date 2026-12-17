@@ -52,6 +52,16 @@ html.intro-on body{overflow:hidden}
 #lampIntro.light .card.is-vr .card-link{color:#4b37c9}
 #lampIntro.light .card.is-vr .tag::after{background:#4b37c9}
 #lampIntro.light .card.is-vr .enter{background:#4b37c9;color:#fff}
+/* The wordmark and its rule are the company's mark. They keep the colour they had before the
+   VR product accent, so violet stays on the lamp, the card, the tag, the link and the button. */
+#lampIntro.vr-slide .ttl-name{color:#ffc94d}
+#lampIntro.vr-slide .ttl-sub em{color:#ffc94d;opacity:.85}
+#lampIntro.vr-slide .ttl-sub span{background:color-mix(in srgb,#ffc94d 45%,#3a4560)}
+#lampIntro.light.vr-slide .ttl-name,
+#lampIntro.light.vr-slide .ttl-sub em{color:color-mix(in srgb,#ffc94d 28%,#2f2405)}
+#lampIntro.light.vr-slide .ttl-sub span{background:color-mix(in srgb,#ffc94d 40%,#8a7748)}
+#lampIntro:not(.light).lightsoff.vr-slide .ttl-name,
+#lampIntro:not(.light).lightsoff.vr-slide .ttl-sub em{color:#ffc94d}
 
 #lampIntro .enter{display:inline-block;background:var(--lc);color:#0a0f1c;border:0;border-radius:10px;padding:12px 22px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;transition:background .45s}
 #lampIntro .enter:focus-visible,#lampIntro .skip:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
