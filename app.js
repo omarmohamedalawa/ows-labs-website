@@ -121,7 +121,7 @@
           "<h2>" + esc(p.productsTitle) + "</h2>" +
           '<p class="body-text">' + esc(p.productsBody) + "</p></div>" +
           '<div class="product-grid">' + p.products.map(function (c) {
-            return '<article class="product-card">' +
+            return '<article class="product-card' + (c.accent ? ' is-' + c.accent : '') + '">' +
               '<div class="product-head"><span class="product-mark">' +
                 '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[c.icon || "spark"]) + "</svg></span>" +
                 '<span class="product-name">' + esc(c.name) + "</span>" +

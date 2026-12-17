@@ -71,6 +71,7 @@ const SITE = {
         products: [
           {
             name: "OWS Intelligence",
+            accent: "intel",
             chip: "Live demo",
             text: "An AI-powered business platform: store, orders, inventory and customers in one connected workspace, with automation and an AI sales agent working from your real data.",
             points: ["Commerce, inventory and orders", "Automation and AI agents", "Reporting on real business data"],
@@ -144,6 +145,7 @@ const SITE = {
         products: [
           {
             name: "OWS Intelligence",
+            accent: "intel",
             chip: "ديمو حي",
             text: "منصة أعمال مدعومة بالذكاء الاصطناعي: المتجر والطلبات والمخزون والعملاء في مساحة واحدة مترابطة، مع أتمتة ووكيل بيع ذكي يعمل من بياناتك الحقيقية.",
             points: ["التجارة والمخزون والطلبات", "الأتمتة ووكلاء الذكاء الاصطناعي", "تقارير من بيانات العمل الحقيقية"],

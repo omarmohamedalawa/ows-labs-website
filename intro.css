@@ -38,6 +38,20 @@ html.intro-on body{overflow:hidden}
 #lampIntro .card-link{display:inline-block;margin:0 0 16px;color:var(--lc);font-weight:700;font-size:.95rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 #lampIntro .card-link[hidden]{display:none}
 #lampIntro .card-link:hover{opacity:.85}
+/* The VR message is its own product, so it carries its own accent: a cool violet that belongs
+   to the same family as the gold but never reads as the tour. Shape, type and spacing stay
+   identical to the other cards; only the accent moves. */
+#lampIntro .card.is-vr{border-color:rgba(155,134,255,.38);box-shadow:0 0 60px -10px #9b86ff,inset 0 1px 0 rgba(155,134,255,.16)}
+#lampIntro .card.is-vr .tag{color:#bdb0ff}
+#lampIntro .card.is-vr .tag::after{background:#bdb0ff}
+#lampIntro .card.is-vr .card-link{color:#bdb0ff}
+#lampIntro .card.is-vr .enter{background:#9b86ff;color:#12101f}
+#lampIntro.light .card.is-vr{border-color:rgba(90,70,214,.34);box-shadow:0 0 60px -18px #7b66f0}
+#lampIntro.light .card.is-vr h1,
+#lampIntro.light .card.is-vr .tag,
+#lampIntro.light .card.is-vr .card-link{color:#4b37c9}
+#lampIntro.light .card.is-vr .tag::after{background:#4b37c9}
+#lampIntro.light .card.is-vr .enter{background:#4b37c9;color:#fff}
 
 #lampIntro .enter{display:inline-block;background:var(--lc);color:#0a0f1c;border:0;border-radius:10px;padding:12px 22px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;transition:background .45s}
 #lampIntro .enter:focus-visible,#lampIntro .skip:focus-visible{outline:3px solid #8ea2ff;outline-offset:2px}
