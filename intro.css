@@ -293,7 +293,9 @@ html.intro-on body{overflow:hidden}
 
 /* Before the first pull the panel is already on screen, empty and unlit: the light and the words
    arrive with the first pull. */
-#lampIntro:not(.used) .card{opacity:1;visibility:visible;transform:none;box-shadow:none;background:#0b1120;border-color:#1b2334}
+/* Before the first pull the lamp is off and the card has nothing to say, so the panel stays out of
+   sight instead of sitting there as an empty box. The card fades in with the first message. */
+#lampIntro:not(.used) .card{opacity:0;visibility:hidden;transform:translateY(10px);box-shadow:none;background:#0b1120;border-color:#1b2334}
 #lampIntro:not(.used) .card::before,#lampIntro:not(.used) .card::after{opacity:0}
 #lampIntro:not(.used) .card .slide{opacity:0;visibility:hidden}
 #lampIntro:not(.used) .card .tag,#lampIntro:not(.used) .card h1,#lampIntro:not(.used) .card p,#lampIntro:not(.used) .card .enter{visibility:hidden}
