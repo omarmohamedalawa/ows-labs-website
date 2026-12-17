@@ -88,7 +88,7 @@
     return '<section class="section"><div class="wrap"><div class="cross-link"><div class="cross-copy">' +
       '<span class="hero-kicker">' + esc(o.crossLabel) + "</span>" +
       "<h3>" + esc(o.crossName) + "</h3><p>" + esc(o.crossText) + "</p></div>" +
-      ctaButton(o.crossCta, route, "btn-ghost") + "</div></div></section>";
+      (o.crossUrl ? extButton(o.crossCta, o.crossUrl, "btn-ghost", true) : ctaButton(o.crossCta, route, "btn-ghost")) + "</div></div></section>";
   }
 
   var renderers = {
@@ -122,7 +122,7 @@
                 '<span class="product-chip">' + esc(c.chip) + "</span></div>" +
               "<p>" + esc(c.text) + "</p>" +
               tickList(c.points) +
-              '<div class="card-cta">' + ctaButton(c.cta, c.route, "btn-ghost") + "</div></article>";
+              '<div class="card-cta">' + (c.url ? extButton(c.cta, c.url, "btn-ghost", true) : ctaButton(c.cta, c.route, "btn-ghost")) + "</div></article>";
           }).join("") + "</div>" +
         "</div></section>" +
         '<section class="section"><div class="wrap">' +
@@ -157,7 +157,7 @@
           "<h2>" + esc(p.finalTitle) + "</h2>" +
           "<p>" + esc(p.finalBody) + "</p>" +
           '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "contact", "btn-light") + ctaButton(p.finalSecondary, "platform", "btn-outline-light") +
-            (p.finalThird ? ctaButton(p.finalThird, "tour", "btn-outline-light") : "") + "</div>" +
+            (p.finalThird ? extButton(p.finalThird, SITE.tourUrl, "btn-outline-light", true) : "") + "</div>" +
         "</div></section>";
     },
 
@@ -500,7 +500,11 @@
       links = links.filter(function (l) { return l.route !== "soon"; });
       if (!links.length) return "";
       return '<div class="footer-col"><h4>' + esc(title) + "</h4>" +
-        links.map(function (l) { return '<a href="#/' + l.route + '">' + esc(l.label) + "</a>"; }).join("") + "</div>";
+        links.map(function (l) {
+          return l.url
+            ? '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"
+            : '<a href="#/' + l.route + '">' + esc(l.label) + "</a>";
+        }).join("") + "</div>";
     }
     /* The product column lists the two products by name, so a visitor looking for OWS Tour
        finds it from any page. Its sub-pages stay in their own column underneath Intelligence. */
@@ -525,7 +529,10 @@
   var NAV_CORE = ["home", "overview", "modules", "paths", "products", "pricing"];
   function navLink(n, route, lang) {
     var label = (n.short && n.short[lang]) || n[lang];
-    return '<a href="#/' + n.id + '"' + (n.id === route ? ' class="active"' : "") + ">" + esc(label) + "</a>";
+    var active = n.id === route ? ' class="active"' : "";
+    /* A product that lives on its own site opens there; one that lives here keeps a hash route. */
+    if (n.url) return '<a href="' + esc(n.url) + '" target="_blank" rel="noopener"' + active + ">" + esc(label) + "</a>";
+    return '<a href="#/' + n.id + '"' + active + ">" + esc(label) + "</a>";
   }
   /* An item with children opens a menu instead of navigating: both products sit under one
      slot, so the bar keeps six items and never clips. Below the drawer breakpoint the same
@@ -607,6 +614,8 @@
   function render() {
     var lang = getLang();
     var route = getRoute();
+    /* OWS Tour lives on its own site now, so an old link to its page here hands over to it. */
+    if (route === "tour") { location.replace(SITE.tourUrl); return; }
     if (!SITE.pages[route]) route = "home";
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";

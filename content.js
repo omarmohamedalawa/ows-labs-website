@@ -6,6 +6,8 @@
 
 const SITE = {
   brand: "OWS Solutions",
+  /* OWS Tour lives on its own site; every OWS Tour link on this site opens it there. */
+  tourUrl: "https://omarmohamedalawa.github.io/ows-tour-site/",
   product: "OWS Intelligence",
   locales: ["en", "ar"],
 
@@ -40,7 +42,7 @@ const SITE = {
        menu item instead of taking two slots in a bar that must not clip. */
     { id: "products", en: "Products", ar: "المنتجات", short: { en: "Products", ar: "المنتجات" }, children: [
       { id: "platform", en: "OWS Intelligence", ar: "OWS Intelligence", short: { en: "OWS Intelligence", ar: "OWS Intelligence" } },
-      { id: "tour", en: "OWS Tour", ar: "OWS Tour", short: { en: "OWS Tour", ar: "OWS Tour" } },
+      { id: "tour", en: "OWS Tour", ar: "OWS Tour", short: { en: "OWS Tour", ar: "OWS Tour" }, url: "https://omarmohamedalawa.github.io/ows-tour-site/" },
     ] },
     { id: "ai-agents", en: "AI Agents", ar: "وكلاء الذكاء الاصطناعي" },
     { id: "automation", en: "Automation", ar: "الأتمتة" },
@@ -80,7 +82,7 @@ const SITE = {
             text: "360° property walkthroughs built from the renders you already produce, opened by a client from a single link on a phone, a laptop or a headset.",
             points: ["2:1 renders, uncropped", "Doorways linked to their rooms", "Your brand on your own domain"],
             cta: "Explore OWS Tour",
-            route: "tour",
+            url: "https://omarmohamedalawa.github.io/ows-tour-site/",
           },
         ],
         pathsTitle: "Choose Your Path",
@@ -151,7 +153,7 @@ const SITE = {
             text: "جولات ٣٦٠° للعقارات تُبنى من الرندرات التي تنتجها، يفتحها العميل من رابط واحد على الهاتف أو الحاسوب أو النظارة.",
             points: ["رندرات 2:1 بلا قصّ", "أبواب موصولة بغرفها", "بعلامتك وعلى دومينك"],
             cta: "اكتشف OWS Tour",
-            route: "tour",
+            url: "https://omarmohamedalawa.github.io/ows-tour-site/",
           },
         ],
         pathsTitle: "اختر طريقك",
@@ -221,6 +223,7 @@ const SITE = {
         crossName: "OWS Tour",
         crossText: "360° property walkthroughs built from the renders you already produce, opened by a client from a single link on a phone, a laptop or a headset.",
         crossCta: "Explore OWS Tour",
+        crossUrl: "https://omarmohamedalawa.github.io/ows-tour-site/",
       },
       ar: {
         heroKicker: "OWS Intelligence",
@@ -245,6 +248,7 @@ const SITE = {
         crossName: "OWS Tour",
         crossText: "جولات ٣٦٠° للعقارات تُبنى من رندراتك، يفتحها العميل من رابط واحد على الهاتف أو الحاسوب أو النظارة.",
         crossCta: "اكتشف OWS Tour",
+        crossUrl: "https://omarmohamedalawa.github.io/ows-tour-site/",
       },
     },
     /* OWS Tour is a second, shipping product with its own pricing. It lives here as a product
@@ -1317,7 +1321,7 @@ const SITE = {
       paths: "Get Started",
       resources: "Resources",
       legal: "Legal",
-      productLinks: [{ label: "OWS Intelligence", route: "platform" }, { label: "OWS Tour", route: "tour" }, { label: "Pricing", route: "pricing" }],
+      productLinks: [{ label: "OWS Intelligence", route: "platform" }, { label: "OWS Tour", url: "https://omarmohamedalawa.github.io/ows-tour-site/" }, { label: "Pricing", route: "pricing" }],
       pathLinks: [{ label: "Solutions", route: "solutions" }, { label: "Start Your Journey", route: "start" }, { label: "Grow Your Business", route: "grow" }],
       companyLinks: [{ label: "About", route: "about" }, { label: "Contact", route: "contact" }, { label: "Careers", route: "careers" }],
       resourceLinks: [{ label: "Documentation", route: "docs" }, { label: "Help Center", route: "help" }, { label: "Blog", route: "blog" }, { label: "System Status", route: "status" }],
@@ -1332,7 +1336,7 @@ const SITE = {
       paths: "ابدأ",
       resources: "الموارد",
       legal: "قانوني",
-      productLinks: [{ label: "OWS Intelligence", route: "platform" }, { label: "OWS Tour", route: "tour" }, { label: "الأسعار", route: "pricing" }],
+      productLinks: [{ label: "OWS Intelligence", route: "platform" }, { label: "OWS Tour", url: "https://omarmohamedalawa.github.io/ows-tour-site/" }, { label: "الأسعار", route: "pricing" }],
       pathLinks: [{ label: "الحلول", route: "solutions" }, { label: "ابدأ رحلتك", route: "start" }, { label: "طوّر مشروعك", route: "grow" }],
       companyLinks: [{ label: "من نحن", route: "about" }, { label: "تواصل معنا", route: "contact" }, { label: "الوظائف", route: "careers" }],
       resourceLinks: [{ label: "التوثيق", route: "docs" }, { label: "مركز المساعدة", route: "help" }, { label: "المدونة", route: "blog" }, { label: "حالة النظام", route: "status" }],

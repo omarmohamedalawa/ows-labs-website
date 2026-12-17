@@ -21,6 +21,7 @@
             { tag: "الذكاء الاصطناعي", h: "ذكاء اصطناعي يعمل على بياناتك الحقيقية.", p: "بيانات المنتجات والطلبات والعملاء في مساحة عمل واحدة مترابطة، فيعمل الذكاء الاصطناعي على عملك الحقيقي لا على التخمين. ويساعد وكيل المبيعات بالإجابة من كتالوجك الفعلي واقتراح البدائل وإتمام الطلب بينما أنت مشغول." },
             { tag: "الأتمتة", h: "العمل المتكرر يمشي لوحده.", p: "تحديثات الطلبات وتنبيهات نقص المخزون والتذكيرات والتقارير الدورية تعمل بقواعد تحددها مرة واحدة. كل قاعدة تراقب حدثًا حقيقيًا في مساحة عملك وتتصرف بناءً عليه، ويمكنك إيقافها أو تعديلها في أي وقت." },
             { tag: "البيانات", h: "تعرف ما يحدث فعلًا في عملك.", p: "تقارير المبيعات والمنتجات والعملاء تُظهر ما يبيع وما يتعطل وأين تتحرك بعد ذلك، فتصبح قراراتك مبنية على أرقامك لا على الإحساس. لوحة واحدة تغطي المبيعات والطلبات والأداء، والبيانات نفسها تغذي الذكاء الاصطناعي والأتمتة." },
+            { tag: "الواقع الافتراضي", h: "امشِ في الشقة قبل أن تُبنى.", p: "يحوّل OWS Tour رندرات شركة التشطيب إلى جولة ٣٦٠° يفتحها العميل من رابط واحد، على الهاتف أو داخل النظارة. بلا تطبيق يُثبَّت ولا ملف يُحمَّل.", link: { label: "افتح عرض الواقع الافتراضي", url: "https://omarmohamedalawa.github.io/apartment-vr-tour/" } },
             { tag: "العمل نفسه", h: "نحن نبني البرمجيات التي تدير العمل.", p: "تبني OWS Solutions برمجيات أعمال ذكية لرواد الأعمال والشركات المتنامية في الشرق الأوسط وشمال أفريقيا. تبدأ من فكرة، أو تنقل عملياتك القائمة إلى منصة واحدة: المنتجات والأسعار والطلبات والعملاء في المكان نفسه." },
           ]
         }
@@ -32,25 +33,28 @@
             { tag: "AI", h: "AI that works from your real data.", p: "Product, order and customer data live in one connected workspace, so the AI works from your real business instead of guessing. Our sales agent answers from your actual catalog, suggests alternatives and helps finish the order while you are busy." },
             { tag: "Automation", h: "The routine work runs itself.", p: "Order updates, low-stock alerts, follow-up reminders and scheduled reports run on rules you set once. Each rule watches a real event in your workspace and acts on it, and you can pause or change any rule at any time." },
             { tag: "Data", h: "You see what is really happening.", p: "Sales, product and customer reports show what sells, what stalls and where to act next, so decisions come from your numbers and not from a feeling. One dashboard covers sales, orders and performance, and the same data feeds the AI and the automations." },
+            { tag: "VR", h: "Walk the apartment before it is built.", p: "OWS Tour turns a finishing company's renders into a 360\u00b0 walkthrough a client opens from one link, on a phone or inside a headset. Nothing to install, nothing to download.", link: { label: "Open the VR demo", url: "https://omarmohamedalawa.github.io/apartment-vr-tour/" } },
             { tag: "The business", h: "We build the software that runs the business.", p: "OWS Solutions builds intelligent business software for entrepreneurs and growing companies across the Middle East and North Africa. Start from an idea, or bring the operations you already run into one platform: products, prices, orders and customers in the same place." },
           ]
         };
   }
 
   var q = function (s) { return el.querySelector(s); };
-  var slideEl = q(".slide"), tagEl = q(".tag"), hEl = q(".card h1"), pEl = q(".card p");
+  var slideEl = q(".slide"), tagEl = q(".tag"), hEl = q(".card h1"), pEl = q(".card p"), linkEl = q(".card-link");
   var btn = q(".pull-btn"), cordG = q(".cord-g"), cordLine = q(".cord"), knobG = q(".knob-g");
   var sceneEl = q(".scene"), cardEl = q(".card");
   var langBtn = q("[data-intro-lang]"), themeBtn = q("[data-intro-theme]");
   var AR = isAR(), T = copy(AR);
-  /* One colour per step: AI blue, automation green, data white, business gold. */
-  var hues = ["#6f86ff", "#34d399", "#e6f0ff", "#ffc94d"];
+  /* One colour per step: AI blue, automation green, data white, VR tour gold, business gold. */
+  var hues = ["#6f86ff", "#34d399", "#e6f0ff", "#e0a45a", "#ffc94d"];
   var step = -1, finished = false, idx = 0, swapTimer = null, autoTimer = null;
   var introLight = false; /* the intro is always dark first; light is opt-in from its own toggle */
   var app = document.getElementById("app");
   var reduce = function () { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 
-  function render(i) { var s = T.slides[i]; tagEl.textContent = s.tag; hEl.textContent = s.h; pEl.textContent = s.p; }
+  function render(i) { var s = T.slides[i]; tagEl.textContent = s.tag; hEl.textContent = s.h; pEl.textContent = s.p;
+    if (s.link) { linkEl.hidden = false; linkEl.href = s.link.url; linkEl.textContent = s.link.label; }
+    else { linkEl.hidden = true; linkEl.removeAttribute("href"); linkEl.textContent = ""; } }
   function show(i) {
     if (i === idx) return;
     idx = i;
