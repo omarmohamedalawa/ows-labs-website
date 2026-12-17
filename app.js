@@ -28,6 +28,12 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
   function t(page, lang) { return SITE.pages[page][lang]; }
+  /* A product site that takes ?lang= gets the language the visitor is reading, so a click
+     through from the Arabic site lands in Arabic instead of dropping them into English. */
+  function outUrl(url, lang) {
+    if (!url || url.indexOf(SITE.intelligenceUrl) !== 0) return url;
+    return SITE.intelligenceUrl + "?lang=" + (lang === "ar" ? "ar" : "en");
+  }
 
   function pageHero(p) {
     var s = '<section class="page-hero"><div class="wrap">' + (p.heroKicker ? '<span class="hero-kicker">' + esc(p.heroKicker) + "</span>" : "") + "<h1>" + esc(p.heroTitle) + "</h1>";
@@ -99,7 +105,7 @@
           "<h1>" + esc(p.heroTitle) + "</h1>" +
           (p.heroSupport ? '<p class="lead" style="font-weight:600;color:var(--ink)">' + esc(p.heroSupport) + "</p>" : "") +
           '<p class="lead">' + esc(p.heroLead) + "</p>" +
-          '<div class="hero-ctas">' + extButton(p.ctaPrimary, SITE.intelligenceUrl, "btn-primary", true) + ctaButton(p.ctaSecondary, "contact", "btn-ghost") +
+          '<div class="hero-ctas">' + extButton(p.ctaPrimary, outUrl(SITE.intelligenceUrl, lang), "btn-primary", true) + ctaButton(p.ctaSecondary, "contact", "btn-ghost") +
             (SITE.saasSignupUrl && SITE.ctaDemo
               ? '<a class="hero-demo" href="' + esc(SITE.saasSignupUrl) + '" target="_blank" rel="noopener">' +
                 esc(SITE.ctaDemo[lang]) + '<span class="hero-demo-arw" aria-hidden="true">\u2197</span></a>'
@@ -122,7 +128,7 @@
                 '<span class="product-chip">' + esc(c.chip) + "</span></div>" +
               "<p>" + esc(c.text) + "</p>" +
               tickList(c.points) +
-              '<div class="card-cta">' + (c.url ? extButton(c.cta, c.url, "btn-ghost", true) : ctaButton(c.cta, c.route, "btn-ghost")) + "</div></article>";
+              '<div class="card-cta">' + (c.url ? extButton(c.cta, outUrl(c.url, lang), "btn-ghost", true) : ctaButton(c.cta, c.route, "btn-ghost")) + "</div></article>";
           }).join("") + "</div>" +
         "</div></section>" +
         '<section class="section"><div class="wrap">' +
@@ -156,7 +162,7 @@
         '<section class="cta-band"><div class="wrap">' +
           "<h2>" + esc(p.finalTitle) + "</h2>" +
           "<p>" + esc(p.finalBody) + "</p>" +
-          '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "contact", "btn-light") + extButton(p.finalSecondary, SITE.intelligenceUrl, "btn-outline-light", true) +
+          '<div class="hero-ctas">' + ctaButton(p.finalPrimary, "contact", "btn-light") + extButton(p.finalSecondary, outUrl(SITE.intelligenceUrl, lang), "btn-outline-light", true) +
             (p.finalThird ? extButton(p.finalThird, SITE.tourUrl, "btn-outline-light", true) : "") + "</div>" +
         "</div></section>";
     },
@@ -179,24 +185,24 @@
         crossLink(p, "tour");
     },
 
-    overview: function (p) {
+    overview: function (p, lang) {
       /* Bullets over prose: each block is a heading, a few short points and a link to the page
          that covers it in full. */
       function block(b) {
         return '<div class="card"><h3>' + esc(b.title) + "</h3>" +
           '<ul class="bullet-list">' + b.points.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-          '<div class="card-cta">' + (b.url ? extButton(b.link, b.url, "btn-ghost", true) : ctaButton(b.link, b.route, "btn-ghost")) + "</div></div>";
+          '<div class="card-cta">' + (b.url ? extButton(b.link, outUrl(b.url, lang), "btn-ghost", true) : ctaButton(b.link, b.route, "btn-ghost")) + "</div></div>";
       }
       return pageHero(p) + '<section class="section"><div class="wrap">' +
         '<div class="grid grid-2">' + p.sections.map(block).join("") + "</div></div></section>";
     },
 
-    modules: function (p) {
+    modules: function (p, lang) {
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
           '<div class="grid grid-3">' + p.items.map(function (m) {
             return '<div class="card"><h3>' + esc(m.name) + "</h3><p>" + esc(m.one) + "</p>" +
-              '<div class="card-cta">' + (m.url ? extButton(p.openLabel || m.name, m.url, "btn-ghost", true) : ctaButton(p.openLabel || m.name, m.route, "btn-ghost")) + "</div></div>";
+              '<div class="card-cta">' + (m.url ? extButton(p.openLabel || m.name, outUrl(m.url, lang), "btn-ghost", true) : ctaButton(p.openLabel || m.name, m.route, "btn-ghost")) + "</div></div>";
           }).join("") + "</div>" +
           '<div class="note-box block-cta">' + esc(p.note) + ' <a href="#/' + p.noteRoute + '" style="text-decoration:underline">' + esc(p.noteLink) + "</a></div>" +
         "</div></section>";
@@ -502,7 +508,7 @@
       return '<div class="footer-col"><h4>' + esc(title) + "</h4>" +
         links.map(function (l) {
           return l.url
-            ? '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"
+            ? '<a href="' + esc(outUrl(l.url, lang)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"
             : '<a href="#/' + l.route + '">' + esc(l.label) + "</a>";
         }).join("") + "</div>";
     }
@@ -531,7 +537,7 @@
     var label = (n.short && n.short[lang]) || n[lang];
     var active = n.id === route ? ' class="active"' : "";
     /* A product that lives on its own site opens there; one that lives here keeps a hash route. */
-    if (n.url) return '<a href="' + esc(n.url) + '" target="_blank" rel="noopener"' + active + ">" + esc(label) + "</a>";
+    if (n.url) return '<a href="' + esc(outUrl(n.url, lang)) + '" target="_blank" rel="noopener"' + active + ">" + esc(label) + "</a>";
     return '<a href="#/' + n.id + '"' + active + ">" + esc(label) + "</a>";
   }
   /* An item with children opens a menu instead of navigating: both products sit under one
@@ -617,7 +623,7 @@
     /* OWS Tour lives on its own site now, so an old link to its page here hands over to it. */
     if (route === "tour") { location.replace(SITE.tourUrl); return; }
     /* OWS Intelligence lives on its own site too, so #/platform hands over to it. */
-    if (route === "platform") { location.replace(SITE.intelligenceUrl); return; }
+    if (route === "platform") { location.replace(outUrl(SITE.intelligenceUrl, lang)); return; }
     if (!SITE.pages[route]) route = "home";
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
