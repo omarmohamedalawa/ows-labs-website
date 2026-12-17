@@ -521,6 +521,9 @@ html[dir="rtl"] .split-title { letter-spacing: 0; }
 .cross-link .btn { margin-inline-start: auto; }
 
 .btn-arw { margin-inline-start: 7px; font-size: 14px; line-height: 1; }
+/* An outward arrow points away from the reading direction, so it mirrors in Arabic like the
+   hero's own demo arrow does. */
+html[dir="rtl"] .btn-arw { transform: scaleX(-1); }
 .inline-link { color: var(--accent-text); font-weight: 600; border-bottom: 1px solid var(--accent-line); white-space: nowrap; }
 .inline-link:hover { border-bottom-width: 2px; }
 .nav-more-btn.active { color: var(--ink); font-weight: 600; }
