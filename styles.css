@@ -177,9 +177,17 @@ html[data-theme="dark"] .btn-primary:hover { color: var(--on-gold); box-shadow: 
   padding: 96px 0 72px;
   background: radial-gradient(1100px 420px at 78% -8%, var(--accent-soft), transparent 62%);
 }
+/* In Arabic the copy sits on the right, so the light pool mirrors to the open left side.
+   Without this the glow lands on the text in one language and beside it in the other. */
+html[dir="rtl"] .hero {
+  background: radial-gradient(1100px 420px at 22% -8%, var(--accent-soft), transparent 62%);
+}
 /* Dark theme carries the intro's lamp light into the page: a warm pool at the top, not a blue one. */
 html[data-theme="dark"] .hero {
   background: radial-gradient(1100px 420px at 78% -8%, rgba(255,201,77,.10), transparent 62%);
+}
+html[dir="rtl"][data-theme="dark"] .hero {
+  background: radial-gradient(1100px 420px at 22% -8%, rgba(255,201,77,.10), transparent 62%);
 }
 .hero-kicker {
   display: inline-block; font-size: 13px; font-weight: 600;
