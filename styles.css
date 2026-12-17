@@ -457,6 +457,11 @@ html[dir="rtl"] .page-hero h1 { letter-spacing: 0; }
 .product-card p { color: var(--muted); font-size: 15.5px; }
 .product-card .bullet-list { margin-top: 18px; }
 .product-card .card-cta { margin-top: auto; padding-top: 24px; }
+.product-card .card-sub { display: inline-block; margin-top: 16px; font-size: 14.5px; font-weight: 700;
+  color: var(--accent-text); text-decoration: none; border-bottom: 1px solid currentColor; align-self: flex-start; }
+.product-card .card-sub:hover { opacity: .85; }
+.product-card .card-sub-arw { display: inline-block; margin-inline-start: 6px; font-size: 13px; }
+html[dir="rtl"] .product-card .card-sub-arw { transform: scaleX(-1); }
 
 /* A product with its own colour identity.
    The site's accent is gold, which is OWS Tour's colour; a second product reads

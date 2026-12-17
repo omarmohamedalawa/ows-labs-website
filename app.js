@@ -130,6 +130,7 @@
                 '<span class="product-chip">' + esc(c.chip) + "</span></div>" +
               "<p>" + esc(c.text) + "</p>" +
               tickList(c.points) +
+              (c.sub ? '<a class="card-sub" href="' + esc(c.sub.url) + '" target="_blank" rel="noopener">' + esc(c.sub.label) + '<span class="card-sub-arw" aria-hidden="true">\u2197</span></a>' : "") +
               '<div class="card-cta">' + (c.url ? extButton(c.cta, c.plain ? c.url : outUrl(c.url, lang), "btn-ghost", true) : ctaButton(c.cta, c.route, "btn-ghost")) + "</div></article>";
           }).join("") + "</div>" +
         "</div></section>" +
