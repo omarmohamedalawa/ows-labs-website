@@ -142,6 +142,12 @@ img { max-width: 100%; }
 .lang-toggle:hover { background: var(--bg-alt); }
 .menu-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .menu-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 4px 0; border-radius: 2px; }
+/* On a phone the name comes off the bar and the wordmark carries it: at this width
+   the name is what gets squeezed, and a name cut to "Test acc..." reads as broken.
+   The wordmark and every control stay, and the bar keeps its height. */
+@media (max-width: 420px) {
+  .site-header .brand-name { display: none; }
+}
 
 /* Buttons */
 .btn {
