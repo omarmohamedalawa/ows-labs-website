@@ -562,7 +562,7 @@
        call to action. Built into the same string: assigning innerHTML twice would throw away
        the element the dropdown listener is attached to. */
     if (SITE.saasSignupUrl) {
-      html += '<a class="nav-cta-mobile" href="' + esc(SITE.saasSignupUrl) + '" target="_blank" rel="noopener">' +
+      html += '<a class="nav-cta" href="' + esc(SITE.saasSignupUrl) + '" target="_blank" rel="noopener">' +
         esc(SITE.ctaSignup[lang]) + "</a>";
     }
     nav.innerHTML = html;
@@ -634,7 +634,6 @@
   var themeToggle = document.getElementById("themeToggle");
   function paintTheme() {
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
-    themeToggle.textContent = dark ? "\u2600" : "\u263E";
     var ar = getLang() === "ar";
     themeToggle.setAttribute("aria-label", dark ? (ar ? "الوضع الفاتح" : "Switch to light mode") : (ar ? "الوضع الداكن" : "Switch to dark mode"));
     themeToggle.title = themeToggle.getAttribute("aria-label");

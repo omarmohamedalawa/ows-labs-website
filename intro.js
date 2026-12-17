@@ -71,7 +71,7 @@
   }
   function paintTheme() {
     el.classList.toggle("light", introLight);
-    themeBtn.textContent = introLight ? "\u263E" : "\u2600";
+    themeBtn.textContent = introLight ? "\u2600" : "\u263E";
     themeBtn.setAttribute("aria-label", introLight ? T.themeDark : T.themeLight);
     themeBtn.title = themeBtn.getAttribute("aria-label");
   }

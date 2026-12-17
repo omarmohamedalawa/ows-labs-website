@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("ows-theme"),s=localStorage.getItem("ows-theme-set");if(s!=="1"||(t!=="dark"&&t!=="light"))t="dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.background=t==="dark"?"#070b16":"#fff"}catch(e){}</script>
 <link rel="stylesheet" href="styles.css?v=ec159441">
+<link rel="stylesheet" href="ows-header.css?v=3bf9a124">
 <script>try{var q=new URLSearchParams(location.search),h=location.hash.replace(/^#\/?/,"")||"home",ok=!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&(h==="home"||h==="")&&(q.get("intro")==="1"||!sessionStorage.getItem("ows-intro-seen"));if(ok){document.documentElement.classList.add("intro-on");document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 <link rel="stylesheet" href="intro.css?v=ce1d64d8">
 
@@ -72,9 +73,12 @@
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Main"></nav>
     <div class="header-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"></button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+      </button>
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language"></button>
-      <a href="#/contact" class="btn btn-primary btn-nav" id="navCta"></a>
+      <a href="#/contact" class="nav-cta" id="navCta"></a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
