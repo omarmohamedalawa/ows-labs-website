@@ -1328,6 +1328,7 @@ const SITE = {
       companyLinks: [{ label: "About", route: "about" }, { label: "Contact", route: "contact" }, { label: "Careers", route: "careers" }],
       resourceLinks: [{ label: "Documentation", route: "docs" }, { label: "Help Center", route: "help" }, { label: "Blog", route: "blog" }, { label: "System Status", route: "status" }],
       legalLinks: [{ label: "Privacy Policy", route: "privacy" }, { label: "Terms of Service", route: "terms" }, { label: "Cookie Policy", route: "cookies" }],
+      supportLabel: "Support",
       rights: "© OWS Solutions. All rights reserved.",
     },
     ar: {
@@ -1343,6 +1344,7 @@ const SITE = {
       companyLinks: [{ label: "من نحن", route: "about" }, { label: "تواصل معنا", route: "contact" }, { label: "الوظائف", route: "careers" }],
       resourceLinks: [{ label: "التوثيق", route: "docs" }, { label: "مركز المساعدة", route: "help" }, { label: "المدونة", route: "blog" }, { label: "حالة النظام", route: "status" }],
       legalLinks: [{ label: "سياسة الخصوصية", route: "privacy" }, { label: "شروط الخدمة", route: "terms" }, { label: "سياسة ملفات تعريف الارتباط", route: "cookies" }],
+      supportLabel: "الدعم",
       rights: "© OWS Solutions. جميع الحقوق محفوظة.",
     },
   },

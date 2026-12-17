@@ -6,6 +6,12 @@
   var app = document.getElementById("app");
   var nav = document.getElementById("mainNav");
   var footer = document.getElementById("siteFooter");
+  /* One support address for the whole company, printed the same way on every site. */
+  var SUPPORT_MAIL = "owssolutions.support@gmail.com";
+  function supportLine(label) {
+    return '<p class="support-line"><span>' + esc(label) + ":</span> " +
+      '<a href="mailto:' + SUPPORT_MAIL + '" dir="ltr">' + SUPPORT_MAIL + "</a></p>";
+  }
   var langToggle = document.getElementById("langToggle");
   var menuToggle = document.getElementById("menuToggle");
   var navCta = document.getElementById("navCta");
@@ -323,6 +329,7 @@
       }
       return pageHero(p) +
         '<section class="section"><div class="wrap">' +
+          supportLine(SITE.footer[lang].supportLabel) +
           '<form class="card form-card" id="contactForm" novalidate>' +
             '<div class="form-grid">' +
               field("name", f.name, "text") +
@@ -437,6 +444,7 @@
     doc: function (p) {
       return pageHero(p) +
         '<section class="section"><div class="wrap doc-body">' +
+        supportLine(SITE.footer[getLang()].supportLabel) +
         p.sections.map(function (s) {
           return '<div class="doc-sec card"><h3>' + esc(s.title) + "</h3>" +
             (s.body ? "<p>" + esc(s.body) + "</p>" : "") +
@@ -500,7 +508,8 @@
         col(f.intelligence, intelligenceLinks) +
         '<div class="footer-col-stack">' + col(f.legal, f.legalLinks) + col(f.resources, f.resourceLinks) + "</div>" +
       "</div>" +
-      '<div class="footer-bottom"><span>' + esc(f.rights) + '</span><div class="footer-social" id="footerSocial"></div></div></div>';
+      '<div class="footer-bottom"><span>' + esc(f.rights) + '</span>' + supportLine(f.supportLabel) +
+        '<div class="footer-social" id="footerSocial"></div></div></div>';
     loadSocial();
   }
 
